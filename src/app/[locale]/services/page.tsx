@@ -18,6 +18,7 @@ import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/cn'
 import { staticPageMetadata } from '@/lib/seo'
 import { serviceThemeClass, studioList, toneClasses, type StudioKey } from '@/lib/studios'
+import { getPriceSheets } from '@/lib/price-sheets'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/services'>) {
   const { locale } = await params
@@ -38,6 +39,8 @@ const images: Record<StudioKey, { src: typeof photoImg; alt: (t: Translator) => 
 }
 
 export default async function ServicesPage({ params }: PageProps<'/[locale]/services'>) {
+  // Studio "from" prices follow the prices published in the ERP.
+  await getPriceSheets()
   const { locale } = await params
   setRequestLocale(locale as Locale)
   const [t, tStudios, tCommon, tAll] = await Promise.all([

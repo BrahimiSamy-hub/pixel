@@ -12,7 +12,7 @@ Website of Pixel Creative Agency (Batna, Algeria): six studios, a portfolio and 
 ## Scripts
 
 ```bash
-npm run dev        # http://localhost:3000
+npm run dev        # http://localhost:3001 (3000 is the ERP dashboard)
 npm run build      # production build (all pages are statically generated)
 npm run start
 npm run lint
@@ -28,16 +28,37 @@ npm run typecheck  # regenerates route types, then tsc
 | `src/components/` | `ui/` primitives, `layout/` header/footer/consent, `sections/` shared blocks, feature folders. |
 | `src/messages/{fr,en,ar}.json` | All copy. `fr.json` is the reference: keys are type-checked against it. |
 | `src/lib/` | Site constants, SEO/metadata helpers, shop API client, cart store, formatting. |
-| `src/data/` | Portfolio items, wedding packs, wilayas with delivery fees. |
+| `src/data/` | Types and helpers for portfolio, reviews and team (the data comes from the API); sign mockup images. |
 | `src/assets/` | Images imported statically (sizes and blur placeholders come for free). |
 
 ## Content and data
 
-- **Shop** data comes from `https://api.pixeldz.store` (`src/lib/api.ts`), cached for an hour (ISR).
-- **Orders** are re-priced on the server from the API before being sent, so a modified cart cannot change prices.
-- **Delivery fees** come from `src/data/wilayas.json`.
+Business data comes from the **Pixel API** (`../pixelErp_Backend`) and is managed in the ERP
+dashboard. Server-side only (`src/lib/pixel-api.ts`, `PIXEL_API_URL`), cached 5 minutes; the
+dashboard refreshes the cache at once through `src/app/api/revalidate` (`REVALIDATE_SECRET`).
+
+- **Shop** (`src/lib/api.ts`): categories, products, designs and sizes (dashboard: Boutique). Old
+  product and category URLs (former shop ids) still work.
+- **Orders** (`src/app/actions/order.ts`): sent to the API, which prices them; they land in Commandes.
+- **Delivery fees** (`src/lib/delivery.ts`): per wilaya, passed to the cart by the layout.
+- **Quote builders and contact form** (`src/app/actions/lead.ts`, `contact.ts`): saved as requests
+  (Demandes) before WhatsApp opens, with a reference (DEM-…) in the message.
+- **Quote builder prices** (`src/lib/price-sheets.ts`): published sheets (Tarifs) replace the
+  defaults in `src/shared/catalog` (see "Shared catalog" below).
+- **Portfolio, reviews, rating, team** (`src/lib/content.ts`, dashboard: Contenu).
 - **Contact details, rating, GA id**: `src/lib/site.ts`.
-- **Portfolio**: add an item to `src/data/portfolio.ts` with a static image import.
+
+## Shared catalog
+
+`src/shared/catalog/*` holds the quote builders' offers, prices and pricing rules; the mobile app
+copies it (`npm run sync:catalog` there). Each priced file ends with `apply<Service>Sheet()`: the
+values published from the dashboard replace the defaults (ES module live bindings, so every
+function reads them). Pages wrap a builder in `<PriceSheets {...await getPriceSheets()}>`.
+After changing a catalog file's structure (new offer, new field), run
+`npx tsx scripts/export-price-sheets.ts` to update the API's templates.
+
+Prices still written in message texts (Metadata descriptions, Dev FAQ) do not follow the sheets:
+update them by hand when a price changes.
 
 ## Translations
 
@@ -64,34 +85,25 @@ The identity follows the new Pixel logo (V1 "Nouvelle identité"). Tokens live i
 
 ## Digital cards (Pixel Cards)
 
-The site is also the backend of the mobile app (`../pixel-mobile`). Pixel creates client accounts; each client gets a landing page at `/c/<username>` and a QR code that points to it. Clients edit their page from the app.
-
-### First run
-
-```bash
-cp .env.example .env.local       # DATABASE_URL, CARD_BASE_URL
-npm run db:migrate               # creates ./data/pixel.db (SQLite)
-npm run admin:create -- <username> <password>
-npm run dev                      # back office at http://localhost:3000/admin
-```
-
-**`CARD_BASE_URL` is printed into every QR code.** Set it to the final domain before any business card is printed: changing it later changes every QR code.
-
-### Pieces
+Cards, client accounts and the mobile app's API live in the **Pixel API** (`../pixelErp_Backend`,
+section "Pixel Cards"); they are managed from the ERP dashboard (client page → "Pixel Card").
+This site only renders the public page:
 
 | Path | What |
 | --- | --- |
-| `src/server/db/schema.ts` | Drizzle schema: `users`, `cards` (page content as JSON), `media` (images), `sessions`. After a change: `npm run db:generate` then `npm run db:migrate`. |
-| `src/server/card-schema.ts` | zod schema of a card, themes, social networks. Mirrored by `pixel-mobile/src/lib/types.ts`: keep both in sync. |
-| `src/server/auth.ts` | Username + password (scrypt), opaque session tokens (only their SHA-256 is stored), login throttling. App: `Authorization: Bearer`. Back office: `pixel_admin` cookie. |
-| `src/app/admin/` | Back office (French, not indexed): create clients (the QR code exists from creation), download SVG/PNG, reset passwords, disable, delete. No public sign-up. |
-| `src/app/api/v1/` | App API: `auth/login`, `auth/logout`, `me`, `me/card` (PUT), `me/media` (POST multipart: logo / avatar / cover), `me/qr`, `me/password`. |
-| `src/app/c/[slug]/[[...lang]]/` | Public page. `/c/<user>` uses the client's default language, `/c/<user>/ar` forces one. Own `<html>`: no site header/footer. |
+| `src/app/c/[slug]/[[...lang]]/` | Public page. `/c/<user>` uses the client's default language, `/c/<user>/ar` forces one. Own `<html>`: no site header/footer. Loads `GET /v1/public/cards/<user>` and counts the view after the response. |
 | `src/components/card/` | Page markup and its five themes (`aurora`, `minimal`, `bold`, `card`, `elegant`) in `card-page.module.css`. `theme-vars.ts` adjusts the client's colours until text keeps WCAG AA contrast on each theme. |
-| `src/server/images.ts` | Uploads are re-encoded to WebP with sharp (SVG refused). Logo uploads also return a palette of brand colours, which the app applies to the page. |
+| `src/lib/card-types.ts` | Type-only copy of the API's card schema (also mirrored by the mobile app). |
+| `src/lib/pixel-api.ts` | Server-only client for the Pixel API (`PIXEL_API_URL`). |
 
-### Production notes
+Images and the vCard are served by the API (absolute URLs). The QR code holds
+`<CARD_BASE_URL>/c/<user>`, where `CARD_BASE_URL` is set **on the API** and must be this site's
+final domain.
 
-- **Database:** a local SQLite file only works on a host with a persistent disk. On serverless hosting (Vercel), use Turso: `DATABASE_URL=libsql://…` plus `DATABASE_AUTH_TOKEN`, then `npm run db:migrate`.
-- **Images** are stored in the database, so there is no upload folder to back up.
-- **Login throttling** is kept in memory, so the limit applies per server instance.
+### Local setup
+
+```bash
+cp .env.example .env.local   # PIXEL_API_URL=http://localhost:4000
+# in ../pixelErp_Backend: npm run dev, and npm run seed:cards:demo for /c/demo
+npm run dev
+```

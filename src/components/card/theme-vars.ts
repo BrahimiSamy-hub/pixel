@@ -1,5 +1,5 @@
 import { ensureContrast, mix, onColor } from '@/lib/color'
-import type { CardTheme } from '@/server/card-schema'
+import type { CardTheme } from '@/lib/card-types'
 
 /**
  * CSS custom properties for a client page. Each theme has its own background, and the

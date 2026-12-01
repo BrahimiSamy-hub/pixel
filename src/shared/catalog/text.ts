@@ -73,6 +73,16 @@ export const quoteText = {
     "en": "Hello Pixel, quote request: {service}",
     "ar": "السلام عليكم Pixel، طلب عرض سعر: {service}"
   },
+  "msgRef": {
+    "fr": "Référence : {reference}",
+    "en": "Reference: {reference}",
+    "ar": "المرجع: {reference}"
+  },
+  "sending": {
+    "fr": "Envoi…",
+    "en": "Sending…",
+    "ar": "جارٍ الإرسال…"
+  },
   "msgTotal": {
     "fr": "Total estimé : {total}",
     "en": "Estimated total: {total}",

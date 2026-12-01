@@ -1,12 +1,18 @@
 import 'server-only'
 import { cache } from 'react'
 import type { Locale } from '@/i18n/routing'
-import { site } from './site'
+import { PixelApiError, pixelApi } from './pixel-api'
+
+// Shop data from the Pixel API (pixelErp_Backend, /v1/public/shop), managed in the ERP dashboard
+// (Boutique). The shapes below are the ones the pages were written for; `toProduct` maps the
+// API's answer onto them. `_id` is the former shop's id when the item was imported from it, so
+// links indexed before the move (/product/<id>, /boutique/<id>) keep working.
 
 export type ApiImage = { _id: string; url: string }
 
 export type ShopCategory = {
   _id: string
+  slug: string
   frName: string
   engName: string
   arName: string
@@ -23,11 +29,16 @@ export type ProductVariant = {
 export type ProductSize = { _id: string; name: string; price: number; isAvailable: boolean }
 
 export type Product = {
+  /** URL id: the former shop's id for imported products, the API id otherwise. */
   _id: string
+  /** The API's own id, the one orders reference. */
+  apiId: string
   name: string
+  names: { fr: string; en: string; ar: string }
   material?: string
   price?: number
-  stock?: boolean
+  /** At least one size can be ordered. */
+  stock: boolean
   mainImage?: ApiImage
   sideImage?: ApiImage
   heroes: ProductVariant[]
@@ -36,26 +47,84 @@ export type Product = {
   createdAt?: string
 }
 
-const REVALIDATE_SECONDS = 60 * 60
+type ApiImageRef = { url: string; thumbnailUrl: string | null } | null
+type ApiCategory = {
+  id: string
+  legacyId: string | null
+  slug: string
+  name: { fr: string; en: string; ar: string }
+  image: ApiImageRef
+}
+type ApiProduct = {
+  id: string
+  legacyId: string | null
+  category: ApiCategory
+  name: { fr: string; en: string; ar: string }
+  material: string | null
+  mainImage: ApiImageRef
+  sideImage: ApiImageRef
+  priceFrom: number | null
+  sizes: { id: string; name: string; price: number; available: boolean }[]
+  designs: { id: string; name: string; mainImage: ApiImageRef; cardImage: ApiImageRef; available: boolean }[]
+  createdAt: string
+}
 
-async function getJson<T>(path: string, tags: string[]): Promise<T | null> {
+/** Five minutes, and the dashboard refreshes the `shop` tag at once on every change. */
+const REVALIDATE_SECONDS = 300
+const SHOP_TAG = 'shop'
+
+const image = (ref: ApiImageRef): ApiImage | undefined => (ref ? { _id: ref.url, url: ref.url } : undefined)
+
+function toCategory(category: ApiCategory): ShopCategory {
+  return {
+    _id: category.legacyId ?? category.id,
+    slug: category.slug,
+    frName: category.name.fr,
+    engName: category.name.en,
+    arName: category.name.ar,
+    image: image(category.image),
+  }
+}
+
+function toProduct(product: ApiProduct): Product {
+  return {
+    _id: product.legacyId ?? product.id,
+    apiId: product.id,
+    name: product.name.fr,
+    names: product.name,
+    material: product.material ?? undefined,
+    price: product.priceFrom ?? undefined,
+    stock: product.sizes.some((size) => size.available),
+    mainImage: image(product.mainImage),
+    sideImage: image(product.sideImage),
+    heroes: product.designs
+      .filter((design) => design.available)
+      .map((design) => ({ _id: design.id, name: design.name, mainImage: image(design.mainImage), cardImage: image(design.cardImage) })),
+    sizes: product.sizes.map((size) => ({ _id: size.id, name: size.name, price: size.price, isAvailable: size.available })),
+    category: toCategory(product.category),
+    createdAt: product.createdAt,
+  }
+}
+
+async function get<T>(path: string): Promise<T | null> {
   try {
-    const res = await fetch(`${site.api}${path}`, { next: { revalidate: REVALIDATE_SECONDS, tags } })
-    if (!res.ok) return null
-    return (await res.json()) as T
-  } catch {
-    // The shop API being down must not take the whole site down.
+    return await pixelApi<T>(path, { next: { revalidate: REVALIDATE_SECONDS, tags: [SHOP_TAG] } })
+  } catch (error) {
+    // The API being down must not take the whole site down; a 404 is simply "no such product".
+    if (!(error instanceof PixelApiError && error.status === 404)) console.error(`Shop API ${path}`, error)
     return null
   }
 }
 
-export const getCategories = cache(async () => (await getJson<ShopCategory[]>('/categories', ['categories'])) ?? [])
+export const getCategories = cache(async () => ((await get<ApiCategory[]>('/v1/public/shop/categories')) ?? []).map(toCategory))
 
-export const getProducts = cache(async () => (await getJson<Product[]>('/posters', ['products'])) ?? [])
+export const getProducts = cache(async () => ((await get<ApiProduct[]>('/v1/public/shop/products')) ?? []).map(toProduct))
 
+/** By URL id: the API id or the former shop's id. */
 export const getProduct = cache(async (id: string) => {
-  if (!/^[a-f0-9]{24}$/i.test(id)) return null
-  return getJson<Product>(`/posters/${id}`, ['products', `product-${id}`])
+  if (!/^[a-z0-9-]{1,64}$/i.test(id)) return null
+  const product = await get<ApiProduct>(`/v1/public/shop/products/${encodeURIComponent(id)}`)
+  return product ? toProduct(product) : null
 })
 
 export function apiImageUrl(image?: ApiImage) {
@@ -73,17 +142,16 @@ export function productCategoryId(product: Product) {
   return product.category?._id ?? null
 }
 
-// The API stores the same Arabic name for every category, so map known categories ourselves.
-const categorySlugs: Record<string, 'posters' | 'games' | 'neons'> = {
-  posters: 'posters',
-  games: 'games',
-  neons: 'neons',
-}
-
+/** Categories with their own copy in the messages (Shop.categories). */
 export function categorySlug(category: ShopCategory) {
-  return categorySlugs[category.engName.trim().toLowerCase()] ?? null
+  return (['posters', 'games', 'neons'] as const).find((slug) => slug === category.slug) ?? null
 }
 
 export function categoryFallbackName(category: ShopCategory, locale: Locale) {
-  return locale === 'en' ? category.engName : category.frName
+  return locale === 'ar' ? category.arName : locale === 'en' ? category.engName : category.frName
+}
+
+/** The product's name in the page language. */
+export function productName(product: Product, locale: Locale) {
+  return product.names[locale] || product.name
 }

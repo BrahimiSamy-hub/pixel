@@ -5,6 +5,8 @@ import { Container } from '@/components/ui/container'
 import { HexDot } from '@/components/ui/hex'
 import type { Locale } from '@/i18n/routing'
 import { staticPageMetadata } from '@/lib/seo'
+import { PriceSheets } from '@/components/quote/price-sheets'
+import { getPriceSheets } from '@/lib/price-sheets'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/developpement/devis'>) {
   const { locale } = await params
@@ -13,6 +15,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/developp
 
 /** Pixel Development quote request, step by step. `?offre=<id>` pre-ticks an offer. */
 export default async function DevQuotePage({ params, searchParams }: PageProps<'/[locale]/developpement/devis'>) {
+  const prices = await getPriceSheets()
   const { locale: raw } = await params
   const locale = raw as Locale
   setRequestLocale(locale)
@@ -31,7 +34,7 @@ export default async function DevQuotePage({ params, searchParams }: PageProps<'
           <h1 className="text-balance text-h1">{t('title')}</h1>
           <p className="max-w-2xl text-lead text-lavender">{t('lead')}</p>
         </div>
-        <DevWizard initialOffer={typeof offre === 'string' ? offre : undefined} />
+        <PriceSheets {...prices}><DevWizard initialOffer={typeof offre === 'string' ? offre : undefined} /></PriceSheets>
       </Container>
     </section>
   )

@@ -26,14 +26,23 @@ const legacySlugs: Array<[from: string, to: string]> = [
   ['wedding', 'mariage'],
 ]
 
+// Images uploaded in the ERP (shop, portfolio…) are served by the Pixel API's file server.
+const filesUrl = new URL(process.env.PIXEL_FILES_URL ?? 'http://localhost:4000/files')
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
   poweredByHeader: false,
-  serverExternalPackages: ['@libsql/client', 'sharp'],
   images: {
     formats: ['image/avif', 'image/webp'],
+    // Development reads images from the API on localhost, which Next blocks by default.
+    dangerouslyAllowLocalIP: process.env.NODE_ENV !== 'production',
     remotePatterns: [
-      { protocol: 'https', hostname: 'api.pixeldz.store', pathname: '/uploads/**' },
+      {
+        protocol: filesUrl.protocol.replace(':', '') as 'http' | 'https',
+        hostname: filesUrl.hostname,
+        ...(filesUrl.port && { port: filesUrl.port }),
+        pathname: `${filesUrl.pathname.replace(/\/$/, '')}/**`,
+      },
       { protocol: 'https', hostname: 'img.youtube.com', pathname: '/vi/**' },
     ],
   },
@@ -47,17 +56,6 @@ const nextConfig: NextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
           { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
-        ],
-      },
-      {
-        // The app API authenticates with bearer tokens, never cookies, so allowing any
-        // origin is safe (browsers do not attach the token on their own). Needed for Expo web.
-        source: '/api/v1/:path*',
-        headers: [
-          { key: 'Access-Control-Allow-Origin', value: '*' },
-          { key: 'Access-Control-Allow-Methods', value: 'GET, POST, PUT, OPTIONS' },
-          { key: 'Access-Control-Allow-Headers', value: 'Authorization, Content-Type, Accept' },
-          { key: 'Access-Control-Max-Age', value: '86400' },
         ],
       },
       {

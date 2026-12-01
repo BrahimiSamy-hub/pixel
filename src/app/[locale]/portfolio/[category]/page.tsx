@@ -1,14 +1,16 @@
 import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { PortfolioPage } from '@/components/portfolio/portfolio-page'
-import { isPortfolioCategory, portfolioCategoriesWithWork } from '@/data/portfolio'
+import { isPortfolioCategory } from '@/data/portfolio'
+import { getPortfolioCategoriesWithWork } from '@/lib/content'
 import { routing, type Locale } from '@/i18n/routing'
 import { pageMetadata } from '@/lib/seo'
 
 export const dynamicParams = false
 
-export function generateStaticParams() {
-  return routing.locales.flatMap((locale) => portfolioCategoriesWithWork.map((category) => ({ locale, category })))
+export async function generateStaticParams() {
+  const categories = await getPortfolioCategoriesWithWork()
+  return routing.locales.flatMap((locale) => categories.map((category) => ({ locale, category })))
 }
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/portfolio/[category]'>) {
@@ -27,5 +29,5 @@ export default async function Page({ params }: PageProps<'/[locale]/portfolio/[c
   const { locale, category } = await params
   if (!isPortfolioCategory(category)) notFound()
   setRequestLocale(locale as Locale)
-  return <PortfolioPage category={category} />
+  return <PortfolioPage category={category} locale={locale as Locale} />
 }

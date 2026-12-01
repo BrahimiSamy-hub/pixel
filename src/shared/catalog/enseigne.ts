@@ -168,7 +168,7 @@ export type Material = {
 
 const plain = l('Couleurs unies', 'Plain colours', 'ألوان سادة')
 
-export const materials: readonly Material[] = [
+export let materials: readonly Material[] = [
   { id: 'FX-01', label: l('Forex blanc 5 mm', 'White Forex 5 mm', 'فوركس أبيض 5 مم'), spec: l('Feuille 122 × 244 cm', '122 × 244 cm sheet', 'لوح 122 × 244 سم'), perM2: 2500, charts: [{ title: plain, swatches: forexWhite }] },
   { id: 'FX-02', label: l('Forex blanc 8 mm', 'White Forex 8 mm', 'فوركس أبيض 8 مم'), spec: l('Feuille 122 × 244 cm', '122 × 244 cm sheet', 'لوح 122 × 244 سم'), perM2: 3500, charts: [{ title: plain, swatches: forexWhite }] },
   { id: 'FX-03', label: l('Forex blanc 10 mm', 'White Forex 10 mm', 'فوركس أبيض 10 مم'), spec: l('Feuille 122 × 244 cm', '122 × 244 cm sheet', 'لوح 122 × 244 سم'), perM2: 4000, charts: [{ title: plain, swatches: forexWhite }] },
@@ -192,10 +192,10 @@ export const materials: readonly Material[] = [
 // LED modules (7.5 × 2 cm; 1 sheet = 20 pieces; 1 bag = 10 sheets = 200 pieces)
 // ---------------------------------------------------------------------------
 
-export const LED_PER_SHEET = 20
-export const LED_PER_BAG = 200
+export let LED_PER_SHEET = 20
+export let LED_PER_BAG = 200
 
-export const leds = [
+export let leds = [
   { id: 'LED-01', name: name('Blanc'), glow: '#F4F7FF', price: 50 },
   { id: 'LED-02', name: l('Rouge', 'Red', 'أحمر'), glow: '#FF2A2A', price: 60 },
   { id: 'LED-03', name: l('Rose', 'Pink', 'وردي'), glow: '#F23FD3', price: 60 },
@@ -324,4 +324,28 @@ export const enseigne = {
   night: l('Allumer (nuit)', 'Lights on (night)', 'تشغيل (ليلًا)'),
   nightHint: l('Choisissez une couleur LED pour voir l’enseigne allumée.', 'Pick an LED colour to see the sign lit.', 'اختر لون LED لرؤية اللافتة مضاءة.'),
   previewNote: l('Aperçu indicatif : le rendu final est validé sur maquette.', 'Indicative preview: the final look is approved on a mock-up.', 'معاينة تقريبية: الشكل النهائي يُعتمد على نموذج.'),
+}
+
+// ---------------------------------------------------------------------------
+// Price sheet: the prices and offers above are the defaults. The ERP dashboard (Tarifs) can
+// publish new values; the website and the app apply them with this function before rendering,
+// and every function in this file then reads the new values (ES module live bindings).
+// Shape rules: see pixelErp_Backend/src/features/site/lib/price-sheets.ts.
+// ---------------------------------------------------------------------------
+
+const defaultCharts = new Map(materials.map((m) => [m.id, m.charts]))
+
+export const enseigneSheetKeys = ['materials', 'leds', 'LED_PER_SHEET', 'LED_PER_BAG'] as const
+
+export type EnseigneSheet = Partial<{ materials: readonly Omit<Material, 'charts'>[], leds: typeof leds, LED_PER_SHEET: typeof LED_PER_SHEET, LED_PER_BAG: typeof LED_PER_BAG }>
+
+export function applyEnseigneSheet(sheet: EnseigneSheet | null | undefined) {
+  if (!sheet) return
+  if (sheet.materials !== undefined) {
+    // Colour charts are not in the sheet: each material keeps its own from this file.
+    materials = sheet.materials.map((m) => ({ ...m, charts: defaultCharts.get(m.id) ?? [] }))
+  }
+  if (sheet.leds !== undefined) leds = sheet.leds
+  if (sheet.LED_PER_SHEET !== undefined) LED_PER_SHEET = sheet.LED_PER_SHEET
+  if (sheet.LED_PER_BAG !== undefined) LED_PER_BAG = sheet.LED_PER_BAG
 }

@@ -175,7 +175,7 @@ export const devFeatures: Readonly<Record<string, readonly L10n[]>> = {
   ],
 }
 
-export const devProjects: readonly DevProject[] = [
+export let devProjects: readonly DevProject[] = [
   // Web
   {
     id: 'vitrine',
@@ -322,7 +322,7 @@ export const devProjects: readonly DevProject[] = [
 ]
 
 /** Professional email packs, per year. The domain is included the first year on a first order. */
-export const devEmailPacks = [
+export let devEmailPacks = [
   { boxes: 5, price: 5000 },
   { boxes: 30, price: 10000 },
   { boxes: 100, price: 30000 },
@@ -331,7 +331,7 @@ export const devEmailPacks = [
 export type DevEmailBoxes = (typeof devEmailPacks)[number]['boxes']
 
 /** Options shown under an offer once it is picked. */
-export const devAddons = {
+export let devAddons = {
   dashboard: { label: l('+ Tableau de bord d’administration', '+ Admin dashboard', '+ لوحة تحكم إدارية'), price: 16000 },
   /** With the app the subscription is 3 000 DA / month in total (instead of 2 000). */
   ecomApp: { label: l('+ Application mobile de gestion', '+ Mobile management app', '+ تطبيق جوال للتسيير'), monthlyTotal: 3000 },
@@ -432,4 +432,22 @@ export function devLines(s: DevState, lang: Lang): QuoteLine[] {
     }
   }
   return lines
+}
+
+// ---------------------------------------------------------------------------
+// Price sheet: the prices and offers above are the defaults. The ERP dashboard (Tarifs) can
+// publish new values; the website and the app apply them with this function before rendering,
+// and every function in this file then reads the new values (ES module live bindings).
+// Shape rules: see pixelErp_Backend/src/features/site/lib/price-sheets.ts.
+// ---------------------------------------------------------------------------
+
+export const devSheetKeys = ['devProjects', 'devEmailPacks', 'devAddons'] as const
+
+export type DevSheet = Partial<{ devProjects: typeof devProjects, devEmailPacks: typeof devEmailPacks, devAddons: typeof devAddons }>
+
+export function applyDevSheet(sheet: DevSheet | null | undefined) {
+  if (!sheet) return
+  if (sheet.devProjects !== undefined) devProjects = sheet.devProjects
+  if (sheet.devEmailPacks !== undefined) devEmailPacks = sheet.devEmailPacks
+  if (sheet.devAddons !== undefined) devAddons = sheet.devAddons
 }

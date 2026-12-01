@@ -6,6 +6,10 @@ import devImg from '@/assets/portfolio/landingPage/BeleghniMockup.jpg'
 import soundImg from '@/assets/services/audio.png'
 import adsImg from '@/assets/portfolio/wall/wall6.jpg'
 import tapiniImg from '@/assets/portfolio/carte-visite/carte5.jpg'
+import { devProjects } from '@/shared/catalog/dev'
+import { packs } from '@/shared/catalog/events'
+import { soundOffers } from '@/shared/catalog/sounds'
+import { tapiniProducts } from '@/shared/catalog/tapini'
 import creativeLogo from '@/assets/services/logos/creative.svg'
 import devLogo from '@/assets/services/logos/dev.svg'
 import enseigneLogo from '@/assets/services/logos/enseigne.svg'
@@ -70,17 +74,63 @@ export type Studio = {
   priceFrom: number | null
 }
 
+/** Lowest set price of a list ("sur devis" items left out). */
+const lowest = (prices: (number | null)[]) => {
+  const set = prices.filter((p): p is number => p !== null && p > 0)
+  return set.length ? Math.min(...set) : null
+}
+
+// Read from the catalog, so prices published in the ERP (Tarifs) show here too: call
+// getPriceSheets() in the page first (lib/price-sheets.ts).
+export const weddingFrom = () => lowest(packs.map((p) => p.price))
+export const devFrom = () => lowest(devProjects.map((p) => p.price))
+export const soundsFrom = () => lowest(soundOffers.map((o) => o.price))
+export const tapiniFrom = () => lowest(tapiniProducts.map((p) => p.price))
+
 export const studios: Record<StudioKey, Studio> = {
   photo: { key: 'photo', href: '/photo-lab', tone: 'photo', image: photoImg, logo: serviceLogos.photo, priceFrom: 4000 },
   design: { key: 'design', href: '/design-graphique', tone: 'creative', image: designImg, logo: serviceLogos.creative, priceFrom: 1000 },
-  wedding: { key: 'wedding', href: '/mariage', tone: 'events', image: weddingImg, logo: serviceLogos.events, priceFrom: 29000 },
-  // Landing page from 5 000 DA (dev price list, Nov 2026).
-  dev: { key: 'dev', href: '/developpement', tone: 'dev', image: devImg, logo: serviceLogos.dev, priceFrom: 5000 },
-  // VoiceOver from 5 000 DA (Sounds.pdf).
-  sound: { key: 'sound', href: '/sons', tone: 'sounds', image: soundImg, logo: serviceLogos.sounds, priceFrom: 5000 },
+  wedding: {
+    key: 'wedding',
+    href: '/mariage',
+    tone: 'events',
+    image: weddingImg,
+    logo: serviceLogos.events,
+    get priceFrom() {
+      return weddingFrom()
+    },
+  },
+  dev: {
+    key: 'dev',
+    href: '/developpement',
+    tone: 'dev',
+    image: devImg,
+    logo: serviceLogos.dev,
+    get priceFrom() {
+      return devFrom()
+    },
+  },
+  sound: {
+    key: 'sound',
+    href: '/sons',
+    tone: 'sounds',
+    image: soundImg,
+    logo: serviceLogos.sounds,
+    get priceFrom() {
+      return soundsFrom()
+    },
+  },
   ads: { key: 'ads', href: '/publicite', tone: 'enseigne', image: adsImg, logo: serviceLogos.enseigne, priceFrom: null },
-  // NFC sticker from 2 000 DA (Tapini.pdf).
-  tapini: { key: 'tapini', href: '/tapini', tone: 'tapini', image: tapiniImg, logo: serviceLogos.tapini, priceFrom: 2000 },
+  tapini: {
+    key: 'tapini',
+    href: '/tapini',
+    tone: 'tapini',
+    image: tapiniImg,
+    logo: serviceLogos.tapini,
+    get priceFrom() {
+      return tapiniFrom()
+    },
+  },
 }
 
 export const studioList = studioKeys.map((k) => studios[k])

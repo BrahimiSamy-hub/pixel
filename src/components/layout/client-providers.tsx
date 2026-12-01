@@ -4,16 +4,17 @@ import { useEffect } from 'react'
 import { Toaster } from 'sonner'
 import { CartDrawer } from '@/components/shop/cart-drawer'
 import { useCart } from '@/lib/cart-store'
+import type { Wilaya } from '@/lib/wilayas'
 
 /** Client-only bits of the shell: cart rehydration, the cart sidebar and the toast host. */
-export function ClientProviders({ dir }: { dir: 'ltr' | 'rtl' }) {
+export function ClientProviders({ dir, wilayas }: { dir: 'ltr' | 'rtl'; wilayas: Wilaya[] }) {
   useEffect(() => {
     void useCart.persist.rehydrate()
   }, [])
 
   return (
     <>
-      <CartDrawer />
+      <CartDrawer wilayas={wilayas} />
       <Toaster
         dir={dir}
         theme="dark"

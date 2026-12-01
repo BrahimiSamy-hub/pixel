@@ -11,5 +11,5 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/portfoli
 export default async function Page({ params }: PageProps<'/[locale]/portfolio'>) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
-  return <PortfolioPage />
+  return <PortfolioPage locale={locale as Locale} />
 }

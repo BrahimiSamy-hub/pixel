@@ -8,7 +8,7 @@ import { placeOrder, type OrderField } from '@/app/actions/order'
 import { describedBy, Field, FormStatusMessage, inputClass, TextInput } from '@/components/forms/field'
 import { Button, ButtonLink } from '@/components/ui/button'
 import { usePriceFormatter } from '@/components/ui/price'
-import { findWilaya, wilayaLabel, wilayas, type DeliveryMethod } from '@/data/wilayas'
+import { findWilaya, wilayaLabel, type DeliveryMethod, type Wilaya } from '@/lib/wilayas'
 import { trackPurchase } from '@/lib/analytics'
 import { selectCount, selectSubtotal, useCart } from '@/lib/cart-store'
 import { cn } from '@/lib/cn'
@@ -37,7 +37,7 @@ function useHydrated() {
  * The cart as a sidebar (there is no cart page): items, then delivery details and cash-on-delivery
  * order, then the confirmation, all in the panel. A modal <dialog> gives focus trapping and Esc.
  */
-export function CartDrawer() {
+export function CartDrawer({ wilayas }: { wilayas: Wilaya[] }) {
   const t = useTranslations('Checkout')
   const tCommon = useTranslations('Common')
   const open = useCart((s) => s.drawerOpen)
@@ -128,19 +128,21 @@ export function CartDrawer() {
             <X size={18} aria-hidden />
           </button>
         </header>
-        <DrawerBody key={formKey} step={step} setStep={setStep} done={done} setDone={setDone} close={close} />
+        <DrawerBody key={formKey} wilayas={wilayas} step={step} setStep={setStep} done={done} setDone={setDone} close={close} />
       </div>
     </dialog>
   )
 }
 
 function DrawerBody({
+  wilayas,
   step,
   setStep,
   done,
   setDone,
   close,
 }: {
+  wilayas: Wilaya[]
   step: 'cart' | 'delivery'
   setStep: (s: 'cart' | 'delivery') => void
   done: boolean
@@ -157,9 +159,15 @@ function DrawerBody({
   const { setQuantity, remove, clear } = useCart.getState()
   const [state, action, pending] = useActionState(placeOrder, initial)
   const [wilayaId, setWilayaId] = useState<number | null>(null)
-  const [method, setMethod] = useState<DeliveryMethod>('desk')
+  const [chosenMethod, setMethod] = useState<DeliveryMethod>('desk')
 
-  const wilaya = wilayaId ? findWilaya(wilayaId) : undefined
+  const wilaya = wilayaId ? findWilaya(wilayas, wilayaId) : undefined
+  // A method not offered in the chosen wilaya falls back to the other one.
+  const otherMethod: DeliveryMethod = chosenMethod === 'desk' ? 'home' : 'desk'
+  const method =
+    wilaya && wilaya.deliveryMethods[chosenMethod] === null && wilaya.deliveryMethods[otherMethod] !== null
+      ? otherMethod
+      : chosenMethod
   const delivery = wilaya ? wilaya.deliveryMethods[method] : null
 
   useEffect(() => {
@@ -302,22 +310,35 @@ function DrawerBody({
         <fieldset>
           <legend className="mb-3 text-sm font-semibold">{t('method.legend')}</legend>
           <div className="grid gap-3">
-            {(['desk', 'home'] as const).map((m) => (
-              <label
-                key={m}
-                className={cn(
-                  'flex cursor-pointer flex-col gap-1 rounded-2xl border-2 px-5 py-4 has-focus-visible:outline-2 has-focus-visible:outline-orange',
-                  method === m ? 'border-orange bg-orange-tint' : 'border-line bg-ink hover:border-line-strong',
-                )}
-              >
-                <span className="flex items-center justify-between font-semibold">
-                  {t(`method.${m}.label`)}
-                  <input type="radio" name="method" value={m} checked={method === m} onChange={() => setMethod(m)} className="size-4.5 accent-orange" />
-                </span>
-                <span className="text-sm text-mist">{t(`method.${m}.text`)}</span>
-                {wilaya ? <span className="text-sm font-semibold">{price(wilaya.deliveryMethods[m])}</span> : null}
-              </label>
-            ))}
+            {(['desk', 'home'] as const).map((m) => {
+              const fee = wilaya ? wilaya.deliveryMethods[m] : undefined
+              const unavailable = fee === null
+              return (
+                <label
+                  key={m}
+                  className={cn(
+                    'flex flex-col gap-1 rounded-2xl border-2 px-5 py-4 has-focus-visible:outline-2 has-focus-visible:outline-orange',
+                    unavailable ? 'cursor-not-allowed border-line bg-ink opacity-50' : 'cursor-pointer',
+                    !unavailable && (method === m ? 'border-orange bg-orange-tint' : 'border-line bg-ink hover:border-line-strong'),
+                  )}
+                >
+                  <span className="flex items-center justify-between font-semibold">
+                    {t(`method.${m}.label`)}
+                    <input
+                      type="radio"
+                      name="method"
+                      value={m}
+                      checked={method === m}
+                      disabled={unavailable}
+                      onChange={() => setMethod(m)}
+                      className="size-4.5 accent-orange"
+                    />
+                  </span>
+                  <span className="text-sm text-mist">{t(`method.${m}.text`)}</span>
+                  {typeof fee === 'number' ? <span className="text-sm font-semibold">{price(fee)}</span> : null}
+                </label>
+              )
+            })}
           </div>
         </fieldset>
 

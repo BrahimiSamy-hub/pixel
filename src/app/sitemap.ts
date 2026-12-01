@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { portfolioCategoriesWithWork } from '@/data/portfolio'
+import { getPortfolioCategoriesWithWork } from '@/lib/content'
 import { routing } from '@/i18n/routing'
 import { getCategories, getProducts } from '@/lib/api'
 import { cities } from '@/lib/nav'
@@ -28,15 +28,15 @@ const staticPaths: Array<{ path: string; priority: number; changeFrequency: Meta
   { path: '/conditions-dutilisation', priority: 0.2, changeFrequency: 'yearly' },
   { path: '/politique-de-confidentialite', priority: 0.2, changeFrequency: 'yearly' },
   ...cities.map((c) => ({ path: c.href, priority: 0.7, changeFrequency: 'monthly' as const })),
-  ...portfolioCategoriesWithWork.map((c) => ({ path: `/portfolio/${c}`, priority: 0.6, changeFrequency: 'monthly' as const })),
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [categories, products] = await Promise.all([getCategories(), getProducts()])
+  const [categories, products, portfolioCategories] = await Promise.all([getCategories(), getProducts(), getPortfolioCategoriesWithWork()])
   const now = new Date()
 
   const paths = [
     ...staticPaths.map((p) => ({ ...p, lastModified: now })),
+    ...portfolioCategories.map((c) => ({ path: `/portfolio/${c}`, priority: 0.6, changeFrequency: 'monthly' as const, lastModified: now })),
     ...categories.map((c) => ({ path: `/boutique/${c._id}`, priority: 0.6, changeFrequency: 'weekly' as const, lastModified: now })),
     ...products.map((p) => ({
       path: `/product/${p._id}`,

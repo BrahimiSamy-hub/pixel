@@ -27,7 +27,7 @@ export type LogoTypeOption = Option & { examples?: readonly LogoExample[] }
 // 01 · Logo & identité visuelle
 // ---------------------------------------------------------------------------
 
-export const logo = {
+export let logo = {
   title: l('Logo & identité visuelle', 'Logo & visual identity', 'الشعار والهوية البصرية'),
   intro: l(
     'Décrivez votre marque, choisissez un style de logo et indiquez les usages prévus.',
@@ -202,7 +202,7 @@ export function logoLines(s: LogoState, lang: Lang): QuoteLine[] {
 /** How a print service is billed: per m² of the entered size, or on quote (with an indicative text). */
 type Billing = { perM2: number } | { indicative?: L10n }
 
-export const print = {
+export let print = {
   title: l('Impression & découpe', 'Print & cut', 'الطباعة والقص'),
   intro: l(
     'Supports imprimés, découpes sur matériaux rigides et impression UV. La conception graphique est facturée séparément.',
@@ -312,7 +312,7 @@ export function printLines(s: PrintState, lang: Lang): QuoteLine[] {
 /** Design fee family of a menu type (PDF p.10). */
 type DesignFee = 'a4' | 'a3' | 'book' | 'quote'
 
-export const menus = {
+export let menus = {
   title: l('Menus de restaurant', 'Restaurant menus', 'قوائم المطاعم'),
   intro: l(
     'Choisissez le support et la finition. Les prix de fabrication n’incluent pas la conception graphique.',
@@ -388,7 +388,7 @@ export function menuLines(s: MenuState, lang: Lang): QuoteLine[] {
 // Travaux publicitaires
 // ---------------------------------------------------------------------------
 
-export const ads = {
+export let ads = {
   title: l('Travaux publicitaires', 'Advertising works', 'الأعمال الإشهارية'),
   intro: l(
     'Cochez les supports souhaités et précisez les quantités. Tarifs sur devis, sauf les stickers A3+.',
@@ -420,4 +420,23 @@ export function adsLines(s: AdsState, lang: Lang): QuoteLine[] {
     const qty = Math.max(item.min, pick.qty)
     return [{ label: item.label[lang], detail: [pick.format, `× ${qty}`].filter(Boolean).join(' · '), amount: item.price === null ? null : item.price * qty }]
   })
+}
+
+// ---------------------------------------------------------------------------
+// Price sheet: the prices and offers above are the defaults. The ERP dashboard (Tarifs) can
+// publish new values; the website and the app apply them with this function before rendering,
+// and every function in this file then reads the new values (ES module live bindings).
+// Shape rules: see pixelErp_Backend/src/features/site/lib/price-sheets.ts.
+// ---------------------------------------------------------------------------
+
+export const creativeSheetKeys = ['logo', 'print', 'menus', 'ads'] as const
+
+export type CreativeSheet = Partial<{ logo: typeof logo, print: typeof print, menus: typeof menus, ads: typeof ads }>
+
+export function applyCreativeSheet(sheet: CreativeSheet | null | undefined) {
+  if (!sheet) return
+  if (sheet.logo !== undefined) logo = sheet.logo
+  if (sheet.print !== undefined) print = sheet.print
+  if (sheet.menus !== undefined) menus = sheet.menus
+  if (sheet.ads !== undefined) ads = sheet.ads
 }

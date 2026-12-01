@@ -7,7 +7,7 @@ import shoes from '@/assets/portfolio/wedding/wedding9.jpg'
 import hands from '@/assets/portfolio/wedding/wedding11.jpg'
 import groom from '@/assets/portfolio/wedding/wedding3.jpg'
 import bouquet from '@/assets/portfolio/wedding/wedding7.jpg'
-import { reviews } from '@/data/reviews'
+import { getReviews } from '@/lib/content'
 import { Breadcrumbs } from '@/components/ui/breadcrumbs'
 import { ButtonLink } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
@@ -18,6 +18,9 @@ import type { Locale } from '@/i18n/routing'
 import { staticPageMetadata } from '@/lib/seo'
 import { serviceJsonLd } from '@/lib/structured-data'
 import { EventsBuilder } from '@/components/quote/events-builder'
+import { PriceSheets } from '@/components/quote/price-sheets'
+import { getPriceSheets } from '@/lib/price-sheets'
+import { packs } from '@/shared/catalog/events'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/mariage'>) {
   const { locale } = await params
@@ -25,6 +28,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/mariage'
 }
 
 export default async function WeddingPage({ params }: PageProps<'/[locale]/mariage'>) {
+  const prices = await getPriceSheets()
   const { locale: raw } = await params
   const locale = raw as Locale
   setRequestLocale(locale)
@@ -37,11 +41,12 @@ export default async function WeddingPage({ params }: PageProps<'/[locale]/maria
   ])
 
   // A real Google review about Pixel's photo and video work.
-  const review = reviews.find((r) => r.key === 'hmani')!
+  // The wedding review, when it is published (dashboard: Contenu → Avis).
+  const review = (await getReviews()).find((r) => r.key === 'hmani')
 
   return (
     <>
-      <JsonLd data={serviceJsonLd({ locale, path: '/mariage', name: tStudios('wedding.name'), description: tMeta('description'), price: 29000 })} />
+      <JsonLd data={serviceJsonLd({ locale, path: '/mariage', name: tStudios('wedding.name'), description: tMeta('description'), price: Math.min(...packs.map((p) => p.price)) })} />
       <section className="relative flex min-h-160 items-end border-b border-line">
         <Image src={couple} alt={t('heroAlt')} fill preload placeholder="blur" sizes="100vw" className="object-cover object-[center_30%]" />
         <div aria-hidden className="absolute inset-0 bg-linear-to-r from-ink/95 via-ink/75 to-ink/15 rtl:bg-linear-to-l" />
@@ -65,7 +70,7 @@ export default async function WeddingPage({ params }: PageProps<'/[locale]/maria
       <section id="packs" className="section-y scroll-mt-6">
         <Container>
           <SectionHeader index="01" tone="red" eyebrow={t('packs.eyebrow')} title={t('packs.title')} />
-          <EventsBuilder />
+          <PriceSheets {...prices}><EventsBuilder /></PriceSheets>
         </Container>
       </section>
 
@@ -94,6 +99,7 @@ export default async function WeddingPage({ params }: PageProps<'/[locale]/maria
         </Container>
       </section>
 
+      {review ? (
       <section className="section-y">
         <Container className="flex max-w-275 flex-col items-center gap-7 text-center">
           <Quote size={44} fill="currentColor" strokeWidth={0} aria-hidden className="flip-rtl text-red" />
@@ -103,6 +109,7 @@ export default async function WeddingPage({ params }: PageProps<'/[locale]/maria
           </p>
         </Container>
       </section>
+      ) : null}
     </>
   )
 }

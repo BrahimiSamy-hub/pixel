@@ -8,6 +8,9 @@ import type { Locale } from '@/i18n/routing'
 import { pageMetadata } from '@/lib/seo'
 import { serviceJsonLd } from '@/lib/structured-data'
 import { servicesText } from '@/shared/catalog/text'
+import { PriceSheets } from '@/components/quote/price-sheets'
+import { getPriceSheets } from '@/lib/price-sheets'
+import { tapiniFrom } from '@/lib/studios'
 
 const tapini = servicesText.items.tapini
 const titles = { fr: 'Cartes de visite NFC en Algérie — Tapini', en: 'NFC business cards in Algeria — Tapini', ar: 'بطاقات زيارة NFC في الجزائر — Tapini' } as const
@@ -20,6 +23,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/tapini'>
 
 /** Tapini: Pixel's NFC cards and connected supports, with their quote builder. */
 export default async function TapiniPage({ params }: PageProps<'/[locale]/tapini'>) {
+  const prices = await getPriceSheets()
   const { locale: raw } = await params
   const locale = raw as Locale
   setRequestLocale(locale)
@@ -27,7 +31,7 @@ export default async function TapiniPage({ params }: PageProps<'/[locale]/tapini
 
   return (
     <>
-      <JsonLd data={serviceJsonLd({ locale, path: '/tapini', name: 'Tapini', description: tapini.desc[locale], price: 2000 })} />
+      <JsonLd data={serviceJsonLd({ locale, path: '/tapini', name: 'Tapini', description: tapini.desc[locale], price: tapiniFrom() ?? undefined })} />
       <section className="border-b border-line">
         <Container className="flex flex-col gap-6.5 pt-12 pb-14 md:pt-20 md:pb-20">
           <Breadcrumbs items={[{ label: tNav('services'), href: '/services' }, { label: 'Tapini' }]} />
@@ -37,7 +41,7 @@ export default async function TapiniPage({ params }: PageProps<'/[locale]/tapini
         </Container>
       </section>
       <QuoteSection index="01">
-        <TapiniBuilder />
+        <PriceSheets {...prices}><TapiniBuilder /></PriceSheets>
       </QuoteSection>
     </>
   )

@@ -7,6 +7,7 @@ import { quoteText } from '@/shared/catalog/text'
 import { inputClass } from '@/components/forms/field'
 import { buttonClass } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
+import { sendLead } from '@/app/actions/lead'
 import { site } from '@/lib/site'
 
 // ---------------------------------------------------------------------------
@@ -279,8 +280,10 @@ export function ContactBlock({ value, onChange }: { value: Contact; onChange: (c
 export type QuoteRequest = { service: string; answers: { label: string; value: string }[]; lines: QuoteLine[]; notes?: string; contact: Contact }
 
 /** Readable WhatsApp text, same layout as the app's. */
-function requestText(req: QuoteRequest, L: ReturnType<typeof useL>) {
-  const out = [L(quoteText.msgHello, { service: req.service }), '']
+function requestText(req: QuoteRequest, L: ReturnType<typeof useL>, reference: string | null) {
+  const out = [L(quoteText.msgHello, { service: req.service })]
+  if (reference) out.push(L(quoteText.msgRef, { reference }))
+  out.push('')
   for (const line of req.lines) {
     const price = line.amount === null ? L(quoteText.onQuote) : L(quoteText.price, { amount: formatDA(line.amount) })
     out.push(`• ${line.label}${line.detail ? ` (${line.detail})` : ''} : ${price}`)
@@ -303,14 +306,31 @@ function requestText(req: QuoteRequest, L: ReturnType<typeof useL>) {
 export function Ticket({ request }: { request: QuoteRequest }) {
   const L = useL()
   const { amount, onQuote } = summarize(request.lines)
+  const lang = useLang()
   const [missing, setMissing] = useState<string[]>([])
+  const [sending, setSending] = useState(false)
 
-  const send = () => {
+  const send = async () => {
     const c = request.contact
     const miss = (['name', 'phone', 'city'] as const).filter((k) => !c[k].trim()).map((k) => L(quoteText[k]))
     setMissing(miss)
-    if (miss.length) return
-    window.open(`${site.whatsapp.href}?text=${encodeURIComponent(requestText(request, L))}`, '_blank', 'noopener')
+    if (miss.length || sending) return
+    // Opened now, while the click still counts as a user gesture (popup blockers refuse a
+    // window.open after an await), then pointed at WhatsApp once the request is saved.
+    const tab = window.open('', '_blank')
+    setSending(true)
+    // Saved in the ERP first ("Demandes"), so nothing is lost if the visitor never sends the
+    // WhatsApp message. If the API is down, WhatsApp still opens, without a reference.
+    const { reference } = await sendLead({ ...request, lang })
+    setSending(false)
+    const url = `${site.whatsapp.href}?text=${encodeURIComponent(requestText(request, L, reference))}`
+    if (tab) {
+      tab.opener = null
+      tab.location.href = url
+    } else {
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- external wa.me link, not a Next.js page
+      window.location.href = url
+    }
   }
 
   return (
@@ -347,8 +367,8 @@ export function Ticket({ request }: { request: QuoteRequest }) {
           {L(quoteText.missingTitle)} : {missing.join(', ')}
         </p>
       ) : null}
-      <button type="button" onClick={send} className={buttonClass({ className: 'self-start' })}>
-        {L(quoteText.send)}
+      <button type="button" onClick={send} disabled={sending} aria-busy={sending} className={buttonClass({ className: 'self-start' })}>
+        {sending ? L(quoteText.sending) : L(quoteText.send)}
       </button>
     </div>
   )

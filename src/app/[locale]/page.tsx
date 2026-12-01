@@ -9,7 +9,7 @@ import mic from '@/assets/services/audio.png'
 import elRiadh from '@/assets/signs/elriadh.jpg'
 import { HomeHeroV1, HomeHeroV2 } from '@/components/sections/home-hero'
 import { FeaturedReview, ReviewCard } from '@/components/sections/review-card'
-import { homeReviews } from '@/data/reviews'
+import { getHomeReviews, getPortfolio, getRating } from '@/lib/content'
 import { ProductCard } from '@/components/shop/product-card'
 import { ButtonLink } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
@@ -26,7 +26,8 @@ import { site } from '@/lib/site'
 import { ProjectCarousel } from '@/components/sections/project-carousel'
 import { ServiceLogo } from '@/components/sections/service-logo'
 import { serviceThemeClass, studioList, studios, toneClasses, type StudioKey } from '@/lib/studios'
-import { portfolioItems, type PortfolioSub } from '@/data/portfolio'
+import type { PortfolioSub } from '@/data/portfolio'
+import { getPriceSheets } from '@/lib/price-sheets'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>) {
   const { locale } = await params
@@ -56,6 +57,8 @@ const faqKeys = ['price', 'photo', 'ads', 'ecommerce', 'outside'] as const
 const featuredProductNames = ['Collector', 'Music Nostalgia', 'LES LOUPS GAROUS DE THIERCELIEUX', 'One Piece Wanted']
 
 export default async function HomePage({ params }: PageProps<'/[locale]'>) {
+  // Studio "from" prices follow the prices published in the ERP.
+  await getPriceSheets()
   const { locale: raw } = await params
   const locale = raw as Locale
   setRequestLocale(locale)
@@ -67,12 +70,13 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
     getTranslations('Common'),
     getProducts(),
   ])
+  const [homeReviews, portfolio, rating] = await Promise.all([getHomeReviews(), getPortfolio(locale), getRating()])
 
   const featured = featuredProductNames
     .map((name) => products.find((p) => p.name === name))
     .filter((p) => p !== undefined)
   const shopPicks = featured.length >= 4 ? featured : products.slice(0, 4)
-  const projectCount = Math.floor(portfolioItems.length / 10) * 10
+  const projectCount = Math.floor(portfolio.length / 10) * 10
 
   const label = 'font-mono text-[0.9375rem] font-semibold tracking-[0.24em] uppercase'
   const arrowLink = 'flex min-h-11 items-center gap-2.5 font-mono text-[1.0625rem] font-bold tracking-[0.16em] text-orange uppercase'
@@ -108,7 +112,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
             { value: String(site.foundingYear), label: t('stats.founded') },
             { value: String(studioList.length).padStart(2, '0'), label: t('stats.studios') },
             { value: formatNumber(projectCount, locale), label: t('stats.projects'), plus: true },
-            { value: formatDecimal(site.rating.value, locale), label: t('stats.rating'), suffix: '/5' },
+            { value: formatDecimal(rating.value, locale), label: t('stats.rating'), suffix: '/5' },
           ].map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse gap-2.5 py-12 pe-8">
               <dt className="text-[0.9375rem] text-mist">{stat.label}</dt>

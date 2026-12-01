@@ -145,7 +145,7 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
                           alt={label(item)}
                           width={item.type === 'video' ? 480 : item.image.width}
                           height={item.type === 'video' ? 360 : item.image.height}
-                          placeholder={item.type === 'video' ? 'empty' : 'blur'}
+                          placeholder={item.type !== 'video' && item.image.blurDataURL ? 'blur' : 'empty'}
                           sizes={isPair(item) ? '(min-width: 1280px) 640px, (min-width: 768px) 66vw, 100vw' : '(min-width: 1280px) 320px, (min-width: 768px) 33vw, 50vw'}
                           className={cn(
                             'transition-transform duration-500 group-hover:scale-[1.02]',
@@ -226,7 +226,8 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
                 src={active.image}
                 alt={label(active)}
                 sizes="(min-width: 1200px) 1152px, 100vw"
-                placeholder="blur"
+                // Remote images (from the API) have no blur preview.
+                placeholder={active.image.blurDataURL ? 'blur' : 'empty'}
                 className="mx-auto h-auto max-h-[80dvh] w-auto rounded-tile"
               />
             )}

@@ -1,7 +1,9 @@
 import { getTranslations } from 'next-intl/server'
 import { PageHero } from '@/components/sections/page-hero'
 import { Container } from '@/components/ui/container'
-import { portfolioCategoriesWithWork, portfolioItems, type PortfolioCategory } from '@/data/portfolio'
+import { portfolioCategories, type PortfolioCategory } from '@/data/portfolio'
+import type { Locale } from '@/i18n/routing'
+import { getPortfolio } from '@/lib/content'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/cn'
 import { PortfolioGrid } from './portfolio-grid'
@@ -19,12 +21,11 @@ function interleave<T extends { category: string }>(list: T[]) {
   return out
 }
 
-const allItems = interleave(portfolioItems)
-
 /** Shared by /portfolio and /portfolio/[category]: the category is part of the URL so each view is indexable. */
-export async function PortfolioPage({ category }: { category?: PortfolioCategory }) {
-  const [t, tNav] = await Promise.all([getTranslations('Portfolio'), getTranslations('Nav')])
-  const items = category ? portfolioItems.filter((i) => i.category === category) : allItems
+export async function PortfolioPage({ category, locale }: { category?: PortfolioCategory; locale: Locale }) {
+  const [t, tNav, portfolioItems] = await Promise.all([getTranslations('Portfolio'), getTranslations('Nav'), getPortfolio(locale)])
+  const items = category ? portfolioItems.filter((i) => i.category === category) : interleave(portfolioItems)
+  const portfolioCategoriesWithWork = portfolioCategories.filter((c) => portfolioItems.some((i) => i.category === c))
 
   const chips = [{ key: 'all', href: '/portfolio', label: t('all'), count: portfolioItems.length }].concat(
     portfolioCategoriesWithWork.map((c) => ({ key: c, href: `/portfolio/${c}`, label: t(`categories.${c}`), count: portfolioItems.filter((i) => i.category === c).length })),

@@ -36,7 +36,7 @@ export type Pack = {
   drone: boolean
 }
 
-export const packs: readonly Pack[] = [
+export let packs: readonly Pack[] = [
   { id: 'rose', name: 'Rose', price: 29000, photographers: 2, prep: 'none', studio: false, video: 'FHD', retouch: false, photobook: false, frames: 0, usb: 16, drone: false },
   { id: 'jasmin', name: 'Jasmin', price: 39000, photographers: 4, prep: 'none', studio: false, video: 'FHD', retouch: true, photobook: true, frames: 0, usb: 16, drone: false },
   { id: 'iris', name: 'Iris', price: 48000, photographers: 4, prep: 'one', studio: false, video: 'FHD', retouch: true, photobook: true, frames: 2, usb: 32, drone: false },
@@ -48,8 +48,8 @@ export const packs: readonly Pack[] = [
 export type ExtraId = 'drone' | 'shooting' | 'prep'
 export type PhotobookFormat = 'A4' | 'A5'
 
-export const extraPrices: Record<ExtraId, number> = { drone: 14000, shooting: 5000, prep: 3000 }
-export const photobookPrices: Record<PhotobookFormat, number> = { A4: 7000, A5: 4800 }
+export let extraPrices: Record<ExtraId, number> = { drone: 14000, shooting: 5000, prep: 3000 }
+export let photobookPrices: Record<PhotobookFormat, number> = { A4: 7000, A5: 4800 }
 
 /** Extras offered with this pack: only what it doesn't already include (rule 3). */
 export function availableExtras(pack: Pack): ExtraId[] {
@@ -101,3 +101,21 @@ export type OtherEvent = (typeof otherEvents)[number]
 
 /** Re-exported for older imports. */
 export { formatDA } from './core'
+
+// ---------------------------------------------------------------------------
+// Price sheet: the prices and offers above are the defaults. The ERP dashboard (Tarifs) can
+// publish new values; the website and the app apply them with this function before rendering,
+// and every function in this file then reads the new values (ES module live bindings).
+// Shape rules: see pixelErp_Backend/src/features/site/lib/price-sheets.ts.
+// ---------------------------------------------------------------------------
+
+export const eventsSheetKeys = ['packs', 'extraPrices', 'photobookPrices'] as const
+
+export type EventsSheet = Partial<{ packs: typeof packs, extraPrices: typeof extraPrices, photobookPrices: typeof photobookPrices }>
+
+export function applyEventsSheet(sheet: EventsSheet | null | undefined) {
+  if (!sheet) return
+  if (sheet.packs !== undefined) packs = sheet.packs
+  if (sheet.extraPrices !== undefined) extraPrices = sheet.extraPrices
+  if (sheet.photobookPrices !== undefined) photobookPrices = sheet.photobookPrices
+}

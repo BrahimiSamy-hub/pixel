@@ -4,6 +4,7 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import { Archivo, Barlow_Condensed, Readex_Pro } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import { ClientProviders } from '@/components/layout/client-providers'
+import { getWilayas } from '@/lib/delivery'
 import { ConsentAndAnalytics } from '@/components/layout/cookie-consent'
 import { Footer } from '@/components/layout/footer'
 import { Header } from '@/components/layout/header'
@@ -71,7 +72,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
 
-  const messages = await getMessages()
+  const [messages, wilayas] = await Promise.all([getMessages(), getWilayas(locale)])
   const clientMessages = Object.fromEntries(clientNamespaces.map((ns) => [ns, messages[ns]]))
   const t = await getTranslations('Common')
   const tApp = await getTranslations('Home.projectsCarousel.pixelApp')
@@ -100,7 +101,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             <Footer />
           </RouteTheme>
           <ConsentAndAnalytics />
-          <ClientProviders dir={dir} />
+          <ClientProviders dir={dir} wilayas={wilayas} />
         </NextIntlClientProvider>
         <JsonLd
           data={{

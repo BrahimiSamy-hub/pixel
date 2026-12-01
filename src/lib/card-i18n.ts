@@ -1,4 +1,4 @@
-import type { CardLang } from '@/server/card-schema'
+import type { CardLang } from '@/lib/card-types'
 
 // Landing pages live outside the next-intl tree (/c/…), so their few labels live here.
 const dict = {

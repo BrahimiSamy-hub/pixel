@@ -12,7 +12,7 @@ import {
   siX,
   siYoutube,
 } from 'simple-icons'
-import type { SocialPlatform } from '@/server/card-schema'
+import type { SocialPlatform } from '@/lib/card-types'
 
 // LinkedIn was removed from simple-icons at the brand's request; this is the public "in" mark.
 const linkedinPath =

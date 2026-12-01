@@ -22,6 +22,8 @@ import { cn } from '@/lib/cn'
 import { staticPageMetadata } from '@/lib/seo'
 import { serviceJsonLd } from '@/lib/structured-data'
 import { devAddons, devFeatures, devGroups, devPriceText, devProjects } from '@/shared/catalog/dev'
+import { getPriceSheets } from '@/lib/price-sheets'
+import { devFrom } from '@/lib/studios'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/developpement'>) {
   const { locale } = await params
@@ -43,6 +45,7 @@ const projects = [
 ] as const
 
 export default async function DevPage({ params }: PageProps<'/[locale]/developpement'>) {
+  await getPriceSheets()
   const { locale: raw } = await params
   const locale = raw as Locale
   setRequestLocale(locale)
@@ -61,7 +64,7 @@ export default async function DevPage({ params }: PageProps<'/[locale]/developpe
           path: '/developpement',
           name: tStudios('dev.name'),
           description: tMeta('description'),
-          price: 5000,
+          price: devFrom() ?? undefined,
           catalog: devProjects.map((p) => ({ name: p.label[locale], description: p.desc[locale], price: p.price })),
         })}
       />

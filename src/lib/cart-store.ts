@@ -60,7 +60,18 @@ export const useCart = create<CartState>()(
     }),
     {
       name: 'pixel-cart',
-      version: 1,
+      // v2: the shop moved from api.pixeldz.store to the Pixel API. Saved items keep working (old
+      // product ids still resolve), but their image URLs point at the former shop: dropped, the
+      // cart shows a placeholder until the item is added again.
+      version: 2,
+      migrate: (persisted, version) => {
+        const state = (persisted ?? {}) as { items?: CartItem[] }
+        const items = state.items ?? []
+        if (version < 2) {
+          return { items: items.map((item) => (item.image?.includes('pixeldz.store') ? { ...item, image: null } : item)) }
+        }
+        return { items }
+      },
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => ({ items: s.items }),
       // Rehydrated from <CartHydrator /> after mount so server and first client render match.

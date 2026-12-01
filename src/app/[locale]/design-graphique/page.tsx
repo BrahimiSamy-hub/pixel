@@ -22,6 +22,8 @@ import { staticPageMetadata } from '@/lib/seo'
 import { serviceJsonLd } from '@/lib/structured-data'
 import { CreativeBuilder } from '@/components/quote/creative-builder'
 import { QuoteSection } from '@/components/quote/quote-section'
+import { PriceSheets } from '@/components/quote/price-sheets'
+import { getPriceSheets } from '@/lib/price-sheets'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/design-graphique'>) {
   const { locale } = await params
@@ -38,6 +40,7 @@ const work = [
 ] as const
 
 export default async function DesignPage({ params }: PageProps<'/[locale]/design-graphique'>) {
+  const prices = await getPriceSheets()
   const { locale: raw } = await params
   const locale = raw as Locale
   setRequestLocale(locale)
@@ -165,7 +168,7 @@ export default async function DesignPage({ params }: PageProps<'/[locale]/design
       </section>
 
       <QuoteSection index="05">
-        <CreativeBuilder />
+        <PriceSheets {...prices}><CreativeBuilder /></PriceSheets>
       </QuoteSection>
     </>
   )

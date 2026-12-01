@@ -1,16 +1,16 @@
 'use server'
 
 import { z } from 'zod'
-import { findWilaya } from '@/data/wilayas'
 import { getProduct } from '@/lib/api'
-import { site } from '@/lib/site'
+import { PixelApiError, pixelApi, visitorIp } from '@/lib/pixel-api'
 import { algerianPhone, fieldErrorsOf, formValues, type FormState } from '@/lib/validation'
 
 const orderFields = ['name', 'phone', 'wilaya', 'method', 'items'] as const
 export type OrderField = (typeof orderFields)[number]
 
 const lineSchema = z.object({
-  productId: z.string().regex(/^[a-f0-9]{24}$/i),
+  // The product's URL id: the former shop's id or the API's (carts saved before the move work).
+  productId: z.string().regex(/^[a-z0-9-]{1,64}$/i),
   variant: z.string().max(120).optional(),
   size: z.string().max(40).optional(),
   quantity: z.number().int().min(1).max(20),
@@ -35,57 +35,42 @@ const orderSchema = z.object({
 })
 
 /**
- * Prices are recomputed from the shop API: the browser only says what it wants,
- * never how much it costs.
+ * The cart says what the visitor wants (product, design and size names, quantities); the Pixel
+ * API prices it from the shop and the delivery rates, and stores it in the ERP (Commandes).
  */
 export async function placeOrder(_prev: FormState<OrderField>, formData: FormData): Promise<FormState<OrderField>> {
   const values = formValues(formData, orderFields)
   const parsed = orderSchema.safeParse(values)
   if (!parsed.success) return { status: 'error', fieldErrors: fieldErrorsOf<OrderField>(parsed.error), values }
 
-  const { name, phone, wilaya: wilayaId, method, items } = parsed.data
-  const wilaya = findWilaya(wilayaId)
-  if (!wilaya) return { status: 'error', fieldErrors: { wilaya: 'wilaya' }, values }
-
-  const orderItems = []
+  const { name, phone, wilaya, method, items } = parsed.data
+  const lines = []
   for (const line of items) {
     const product = await getProduct(line.productId)
     if (!product) return { status: 'error', fieldErrors: { items: 'cart' }, values }
-    const size = line.size ? product.sizes.find((s) => s.name === line.size && s.isAvailable) : undefined
-    const price = size?.price ?? (line.size ? undefined : product.price ?? product.sizes.find((s) => s.isAvailable)?.price)
-    const variantOk = !line.variant || product.heroes.some((h) => h.name === line.variant)
-    if (!price || !variantOk) return { status: 'error', fieldErrors: { items: 'cart' }, values }
-    orderItems.push({
-      name: line.variant ? `${product.name} — ${line.variant}` : product.name,
-      size: line.size ?? '',
-      quantity: line.quantity,
-      price,
-      total: price * line.quantity,
-    })
+    const size = line.size !== undefined ? product.sizes.find((s) => s.name === line.size && s.isAvailable) : undefined
+    const design = line.variant ? product.heroes.find((h) => h.name === line.variant) : undefined
+    if ((line.size && !size) || (line.variant && !design)) return { status: 'error', fieldErrors: { items: 'cart' }, values }
+    lines.push({ productId: product.apiId, sizeId: size?._id, designId: design?._id, quantity: line.quantity })
   }
 
-  const shippingPrice = wilaya.deliveryMethods[method]
-  const subtotal = orderItems.reduce((n, i) => n + i.total, 0)
-
   try {
-    const res = await fetch(`${site.api}/orders`, {
+    const order = await pixelApi<{ reference: string | null }>('/v1/public/orders', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
       cache: 'no-store',
+      clientIp: await visitorIp(),
       body: JSON.stringify({
-        shippingType: method,
-        shippingPrice,
         fullName: name,
-        wilaya: wilaya.name,
         phone,
-        total: subtotal + shippingPrice,
-        orderItems,
+        wilayaCode: String(wilaya).padStart(2, '0'),
+        method: method === 'home' ? 'HOME' : 'DESK',
+        items: lines,
       }),
     })
-    if (!res.ok) throw new Error(`Orders API responded ${res.status}`)
-    const body = (await res.json().catch(() => null)) as { _id?: string } | null
-    return { status: 'success', reference: body?._id ?? `PX-${Date.now()}` }
+    return { status: 'success', reference: order.reference ?? undefined }
   } catch (error) {
+    // 422: an item is no longer available, or no delivery with this method to this wilaya.
+    if (error instanceof PixelApiError && error.status === 422) return { status: 'error', fieldErrors: { items: 'cart' }, values }
     console.error('placeOrder failed', error)
     return { status: 'error', values }
   }

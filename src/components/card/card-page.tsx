@@ -1,16 +1,15 @@
-/* eslint-disable @next/next/no-img-element -- media is already resized WebP served from our own API with immutable caching */
+/* eslint-disable @next/next/no-img-element -- media is already resized WebP served by the Pixel API's file server with immutable caching */
 import { ChevronRight, Download, Globe, Link2, Mail, MapPin, Navigation, Phone } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 import { cardDict, langNames } from '@/lib/card-i18n'
-import { cardLangs, type CardData, type CardLang } from '@/server/card-schema'
+import { cardLangs, type CardData, type CardLang, type CardMedia } from '@/lib/card-types'
 import styles from './card-page.module.css'
 import { ShareButton } from './share-button'
 import { SocialIcon, socialMeta } from './social-icon'
 import { themeVars } from './theme-vars'
 
-type Props = { username: string; card: CardData; lang: CardLang; pageUrl: string }
+type Props = { username: string; card: CardData; media: CardMedia; lang: CardLang; pageUrl: string; vcardUrl: string }
 
-const media = (id?: string) => (id ? `/api/media/${id}` : undefined)
 const digits = (phone: string) => phone.replace(/[^+0-9]/g, '')
 const waNumber = (phone: string) => {
   // Local Algerian numbers (0X XX…) become international for wa.me.
@@ -32,11 +31,9 @@ const initials = (name: string) =>
     .map((w) => w[0]?.toUpperCase())
     .join('')
 
-export function CardPage({ username, card, lang, pageUrl }: Props) {
+export function CardPage({ username, card, media, lang, pageUrl, vcardUrl }: Props) {
   const t = cardDict(lang)
-  const logo = media(card.logoId)
-  const avatar = media(card.avatarId)
-  const cover = media(card.coverId)
+  const { logo, avatar, cover } = media
   const firstPhone = card.phones[0]
   const firstEmail = card.emails[0]
   const directions =
@@ -106,7 +103,7 @@ export function CardPage({ username, card, lang, pageUrl }: Props) {
           </nav>
         )}
 
-        <a href={`/api/cards/${username}/vcard`} className={styles.save}>
+        <a href={vcardUrl} className={styles.save}>
           <Download size={18} aria-hidden />
           <span>{t.saveContact}</span>
         </a>

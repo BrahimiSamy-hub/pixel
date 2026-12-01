@@ -17,6 +17,8 @@ import { staticPageMetadata } from '@/lib/seo'
 import { serviceJsonLd } from '@/lib/structured-data'
 import { EnseigneBuilder, SignsGallery } from '@/components/quote/enseigne-builder'
 import { QuoteSection } from '@/components/quote/quote-section'
+import { PriceSheets } from '@/components/quote/price-sheets'
+import { getPriceSheets } from '@/lib/price-sheets'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/publicite'>) {
   const { locale } = await params
@@ -31,6 +33,7 @@ const gallery = [
 ] as const
 
 export default async function AdsPage({ params }: PageProps<'/[locale]/publicite'>) {
+  const prices = await getPriceSheets()
   const { locale: raw } = await params
   const locale = raw as Locale
   setRequestLocale(locale)
@@ -122,7 +125,7 @@ export default async function AdsPage({ params }: PageProps<'/[locale]/publicite
       </section>
 
       <QuoteSection index="03">
-        <EnseigneBuilder />
+        <PriceSheets {...prices}><EnseigneBuilder /></PriceSheets>
       </QuoteSection>
     </>
   )

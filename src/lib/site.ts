@@ -1,7 +1,6 @@
 export const site = {
   name: 'Pixel Creative Agency',
   url: 'https://pixelcreativeagency.net',
-  api: 'https://api.pixeldz.store',
   email: 'contact@pixeldz.store',
   // One number for calls and WhatsApp.
   phone: { display: '0770 69 69 82', href: 'tel:+213770696982', e164: '+213770696982' },
@@ -34,7 +33,5 @@ export const site = {
     ios: { id: '6832631315', url: 'https://apps.apple.com/app/pixel-creative-agency/id6832631315', minOs: '16.4' },
   },
   gaId: 'G-86F35330NS',
-  // Shown in the UI and in structured data — keep in sync with the Google Business profile.
-  rating: { value: 4.8, best: 5, count: 34 },
   privacyUpdatedAt: '2026-11-13',
 } as const

@@ -13,7 +13,8 @@ import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/cn'
 import { staticPageMetadata } from '@/lib/seo'
 import { serviceThemeClass, toneClasses } from '@/lib/studios'
-import { initials, team, teamLinkKeys } from '@/data/team'
+import { initials, teamLinkKeys } from '@/data/team'
+import { getTeam } from '@/lib/content'
 import { BehanceIcon, GitHubIcon, LinkedInIcon, WaslaIcon } from '@/components/ui/brand-icons'
 
 /** Each network's logo in its official colour, no tile. */
@@ -40,7 +41,7 @@ const tools = ['Photoshop', 'Lightroom', 'Illustrator', 'After Effects', 'Premie
 export default async function AboutPage({ params }: PageProps<'/[locale]/a-propos'>) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
-  const [t, tNav] = await Promise.all([getTranslations('About'), getTranslations('Nav')])
+  const [t, tNav, team] = await Promise.all([getTranslations('About'), getTranslations('Nav'), getTeam(locale as Locale)])
 
   return (
     <>
@@ -121,7 +122,7 @@ export default async function AboutPage({ params }: PageProps<'/[locale]/a-propo
                 {/* Photo when there is one; until then, the initials on a tile in the member's service colour. */}
                 <div className={cn('group relative flex aspect-4/5 items-center justify-center overflow-hidden rounded-card border border-line', toneClasses[member.service ?? 'orange'].soft)}>
                   {member.photo ? (
-                    <Image src={member.photo} alt={member.name} fill placeholder="blur" sizes="(min-width: 1280px) 300px, (min-width: 768px) 33vw, 100vw" className="object-cover" />
+                    <Image src={member.photo} alt={member.name} fill sizes="(min-width: 1280px) 300px, (min-width: 768px) 33vw, 100vw" className="object-cover" />
                   ) : (
                     <span aria-hidden className={cn('text-[clamp(3.5rem,6vw,5rem)] font-extrabold tracking-[-0.04em] [font-stretch:112%]', toneClasses[member.service ?? 'orange'].text)}>
                       {initials(member.name)}
@@ -157,7 +158,7 @@ export default async function AboutPage({ params }: PageProps<'/[locale]/a-propo
                 </div>
                 <div className="flex flex-col gap-1">
                   <h3 className="text-xl font-semibold tracking-[-0.02em]">{member.name}</h3>
-                  <p className="text-[0.9375rem] leading-snug text-lavender">{t(`team.roles.${member.role}`)}</p>
+                  <p className="text-[0.9375rem] leading-snug text-lavender">{member.role}</p>
                   {member.studio ? (
                     <p className="flex items-center gap-1.5 text-sm text-mist">
                       <MapPin size={14} aria-hidden className={toneClasses[member.service ?? 'orange'].text} />

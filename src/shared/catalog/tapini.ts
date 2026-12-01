@@ -8,7 +8,7 @@ import { l, type L10n, type Price, type QuoteLine, type Lang } from './core'
 
 export type TapiniProduct = { id: string; label: L10n; hint: L10n; price: Price }
 
-export const tapiniProducts: readonly TapiniProduct[] = [
+export let tapiniProducts: readonly TapiniProduct[] = [
   { id: 'TP-01', label: l('Carte de visite PVC', 'PVC business card', 'بطاقة زيارة PVC'), hint: l('Un geste du téléphone partage vos contacts', 'One tap shares your contact details', 'لمسة هاتف تشارك معلوماتك'), price: 3500 },
   { id: 'TP-02', label: l('Carte de visite PVC personnalisée', 'Custom PVC business card', 'بطاقة زيارة PVC مخصصة'), hint: l('Votre design, votre logo, la puce NFC', 'Your design, your logo, the NFC chip', 'تصميمك وشعارك مع شريحة NFC'), price: 4000 },
   { id: 'TP-03', label: l('Menu statique personnalisé', 'Custom static menu', 'قائمة ثابتة مخصصة'), hint: l('Le client approche son téléphone, le menu s’ouvre', 'Customers tap their phone, the menu opens', 'يقرّب الزبون هاتفه فتفتح القائمة'), price: null },
@@ -45,4 +45,20 @@ export const tapini = {
     'يمكن لبطاقة NFC أن تفتح مباشرة بطاقتك الرقمية الموجودة في التطبيق.',
   ),
   notes: l('Texte, liens ou design à mettre sur vos supports', 'Text, links or design for your products', 'النص أو الروابط أو التصميم المطلوب'),
+}
+
+// ---------------------------------------------------------------------------
+// Price sheet: the prices and offers above are the defaults. The ERP dashboard (Tarifs) can
+// publish new values; the website and the app apply them with this function before rendering,
+// and every function in this file then reads the new values (ES module live bindings).
+// Shape rules: see pixelErp_Backend/src/features/site/lib/price-sheets.ts.
+// ---------------------------------------------------------------------------
+
+export const tapiniSheetKeys = ['tapiniProducts'] as const
+
+export type TapiniSheet = Partial<{ tapiniProducts: typeof tapiniProducts }>
+
+export function applyTapiniSheet(sheet: TapiniSheet | null | undefined) {
+  if (!sheet) return
+  if (sheet.tapiniProducts !== undefined) tapiniProducts = sheet.tapiniProducts
 }

@@ -1,7 +1,8 @@
 'use server'
 
 import { z } from 'zod'
-import { site } from '@/lib/site'
+import { getLocale } from 'next-intl/server'
+import { pixelApi, visitorIp } from '@/lib/pixel-api'
 import { algerianPhone, fieldErrorsOf, formValues, type FormState } from '@/lib/validation'
 
 const contactFields = ['name', 'email', 'phone', 'message', 'studio'] as const
@@ -15,27 +16,21 @@ const contactSchema = z.object({
   studio: z.string().trim().max(60).optional(),
 })
 
-const quoteFields = ['type', 'size', 'quantity', 'wilaya', 'phone', 'email'] as const
-export type QuoteField = (typeof quoteFields)[number]
-
-const quoteSchema = z.object({
-  type: z.string().trim().min(1).max(60),
-  size: z.string().trim().max(60).optional(),
-  quantity: z.coerce.number().int().min(1).max(9999),
-  wilaya: z.string().trim().max(60).optional(),
-  phone: algerianPhone,
-  email: z.email('email'),
-})
-
-/** The legacy API endpoint behind the contact form. */
-async function postContact(payload: { fullName: string; email: string; phone: string; message: string }) {
-  const res = await fetch(`${site.api}/contact`, {
+/** The contact form lands in the ERP inbox ("Demandes"), like the quote builders. */
+async function postContact(payload: { name: string; email: string; phone: string; message: string; service?: string; lang: string }) {
+  await pixelApi('/v1/public/leads', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
     cache: 'no-store',
+    clientIp: await visitorIp(),
+    body: JSON.stringify({
+      source: 'WEBSITE',
+      kind: 'CONTACT',
+      service: payload.service,
+      lang: payload.lang,
+      contact: { name: payload.name, phone: payload.phone, email: payload.email },
+      message: payload.message,
+    }),
   })
-  if (!res.ok) throw new Error(`Contact API responded ${res.status}`)
 }
 
 // Bots fill every field; humans never see the "company" input.
@@ -52,37 +47,10 @@ export async function sendContact(_prev: FormState<ContactField>, formData: Form
 
   const { name, email, phone, message, studio } = parsed.data
   try {
-    await postContact({ fullName: name, email, phone, message: studio ? `[${studio}] ${message}` : message })
+    await postContact({ name, email, phone, message, service: studio, lang: await getLocale() })
     return { status: 'success' }
   } catch (error) {
     console.error('sendContact failed', error)
-    return { status: 'error', values }
-  }
-}
-
-export async function sendQuote(_prev: FormState<QuoteField>, formData: FormData): Promise<FormState<QuoteField>> {
-  const values = formValues(formData, quoteFields)
-  if (isSpam(formData)) return { status: 'success' }
-
-  const parsed = quoteSchema.safeParse(values)
-  if (!parsed.success) return { status: 'error', fieldErrors: fieldErrorsOf<QuoteField>(parsed.error), values }
-
-  const q = parsed.data
-  const message = [
-    'Devis express — Pixel Advertisement',
-    `Support : ${q.type}`,
-    q.size ? `Dimensions : ${q.size}` : null,
-    `Quantité : ${q.quantity}`,
-    q.wilaya ? `Wilaya : ${q.wilaya}` : null,
-  ]
-    .filter(Boolean)
-    .join('\n')
-
-  try {
-    await postContact({ fullName: 'Devis express', email: q.email, phone: q.phone, message })
-    return { status: 'success' }
-  } catch (error) {
-    console.error('sendQuote failed', error)
     return { status: 'error', values }
   }
 }
