@@ -3,6 +3,7 @@ import { getPortfolioCategoriesWithWork } from '@/lib/content'
 import { routing } from '@/i18n/routing'
 import { getCategories, getProducts } from '@/lib/api'
 import { landings } from '@/data/landings'
+import { posts } from '@/data/posts'
 import { cities } from '@/lib/nav'
 import { languageAlternates, localizedUrl } from '@/lib/seo'
 
@@ -30,6 +31,7 @@ const staticPaths: Array<{ path: string; priority: number; changeFrequency: Meta
   { path: '/politique-de-confidentialite', priority: 0.2, changeFrequency: 'yearly' },
   ...cities.map((c) => ({ path: c.href, priority: 0.7, changeFrequency: 'monthly' as const })),
   ...landings.map((l) => ({ path: l.path, priority: 0.8, changeFrequency: 'monthly' as const })),
+  ...posts.map((p) => ({ path: `/blog/${p.slug}`, priority: 0.6, changeFrequency: 'yearly' as const })),
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

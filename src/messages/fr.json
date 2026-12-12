@@ -1112,20 +1112,7 @@
       "web": "Web",
       "design": "Design"
     },
-    "posts": {
-      "wedding": {
-        "title": "Comment choisir un photographe de mariage en Algérie",
-        "excerpt": "Découvrez nos conseils pour trouver le photographe idéal pour votre journée spéciale…"
-      },
-      "ecommerce": {
-        "title": "Les meilleures pratiques pour un site e-commerce algérien",
-        "excerpt": "Optimisez vos ventes en ligne avec nos recommandations techniques et design…"
-      },
-      "photo": {
-        "title": "Pourquoi investir dans la photographie professionnelle pour votre entreprise",
-        "excerpt": "L'impact des visuels de haute qualité sur votre image de marque et vos conversions…"
-      }
-    },
+    "more": "À lire aussi",
     "empty": "Aucun article dans cette catégorie pour le moment.",
     "instagram": {
       "eyebrow": "Coulisses",

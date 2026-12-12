@@ -1112,20 +1112,7 @@
       "web": "Web",
       "design": "Design"
     },
-    "posts": {
-      "wedding": {
-        "title": "How to choose a wedding photographer in Algeria",
-        "excerpt": "Our tips to find the ideal photographer for your big day…"
-      },
-      "ecommerce": {
-        "title": "Best practices for an Algerian online store",
-        "excerpt": "Boost your online sales with our technical and design recommendations…"
-      },
-      "photo": {
-        "title": "Why invest in professional photography for your business",
-        "excerpt": "The impact of high-quality visuals on your brand image and your conversions…"
-      }
-    },
+    "more": "Read next",
     "empty": "No articles in this category yet.",
     "instagram": {
       "eyebrow": "Behind the scenes",
