@@ -1,3 +1,4 @@
+import { LandingLinks } from '@/components/landing/landing-page'
 import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import banner from '@/assets/portfolio/bache/bache4.jpg'
@@ -135,6 +136,7 @@ export default async function AdsPage({ params }: PageProps<'/[locale]/publicite
         title={t('faq.title')}
         items={(['price', 'materials', 'install', 'delivery'] as const).map((k) => ({ q: t(`faq.${k}.q`), a: t(`faq.${k}.a`) }))}
       />
+      <LandingLinks locale={locale as Locale} parent="/publicite" />
     </>
   )
 }

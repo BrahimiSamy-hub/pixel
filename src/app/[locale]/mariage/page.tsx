@@ -1,3 +1,4 @@
+import { LandingLinks } from '@/components/landing/landing-page'
 import { Quote } from 'lucide-react'
 import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -118,6 +119,7 @@ export default async function WeddingPage({ params }: PageProps<'/[locale]/maria
         title={t('faq.title')}
         items={(['price', 'where', 'delivery', 'booking'] as const).map((k) => ({ q: t(`faq.${k}.q`), a: t(`faq.${k}.a`) }))}
       />
+      <LandingLinks locale={locale as Locale} parent="/mariage" />
     </>
   )
 }

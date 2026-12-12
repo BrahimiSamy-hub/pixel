@@ -1,3 +1,4 @@
+import { LandingLinks } from '@/components/landing/landing-page'
 import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import fashionWeek from '@/assets/portfolio/Shooting/shooting10.jpg'
@@ -144,6 +145,7 @@ export default async function PhotoLabPage({ params }: PageProps<'/[locale]/phot
       <QuoteSection index="05">
         <PhotoBuilder />
       </QuoteSection>
+      <LandingLinks locale={locale as Locale} parent="/photo-lab" />
     </>
   )
 }

@@ -1,3 +1,4 @@
+import { LandingLinks } from '@/components/landing/landing-page'
 import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import cardZahra from '@/assets/portfolio/carte-visite/carte.jpg'
@@ -178,6 +179,7 @@ export default async function DesignPage({ params }: PageProps<'/[locale]/design
         title={t('faq.title')}
         items={(['price', 'delay', 'files', 'print'] as const).map((k) => ({ q: t(`faq.${k}.q`), a: t(`faq.${k}.a`) }))}
       />
+      <LandingLinks locale={locale as Locale} parent="/design-graphique" />
     </>
   )
 }
