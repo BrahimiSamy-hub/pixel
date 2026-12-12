@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { PageHero } from '@/components/sections/page-hero'
 import { CategoryFilters, type FilterableItem } from '@/components/shop/category-filters'
@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 
 async function load(categoryId: string, locale: Locale) {
   const [categories, t] = await Promise.all([getCategories(), getTranslations({ locale, namespace: 'Shop' })])
-  const category = categories.find((c) => c._id === categoryId)
+  const category = categories.find((c) => c._id === categoryId || c.aliases.includes(categoryId))
   if (!category) return null
   const slug = categorySlug(category)
   return { category, slug, name: slug ? t(`categories.${slug}`) : categoryFallbackName(category, locale) }
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/boutique
   const data = await load(categoryId, locale)
   if (!data) return {}
   const t = await getTranslations({ locale, namespace: 'Metadata.shopCategory' })
-  return pageMetadata({ locale, path: `/boutique/${categoryId}`, title: t('title', { category: data.name }), description: t('description', { category: data.name }) })
+  return pageMetadata({ locale, path: `/boutique/${data.category._id}`, title: t('title', { category: data.name }), description: t('description', { category: data.name }) })
 }
 
 export default async function CategoryPage({ params }: PageProps<'/[locale]/boutique/[categoryId]'>) {
@@ -39,9 +39,11 @@ export default async function CategoryPage({ params }: PageProps<'/[locale]/bout
   setRequestLocale(locale)
   const data = await load(categoryId, locale)
   if (!data) notFound()
+  // Old links (/boutique/<id>) move to the readable one.
+  if (categoryId !== data.category._id) permanentRedirect(`/${locale}/boutique/${data.category._id}`)
 
   const [t, tNav, products] = await Promise.all([getTranslations('Shop'), getTranslations('Nav'), getProducts()])
-  const inCategory = products.filter((p) => productCategoryId(p) === categoryId)
+  const inCategory = products.filter((p) => productCategoryId(p) === data.category._id)
   const image = apiImageUrl(data.category.image)
 
   const items: FilterableItem[] = inCategory.map((p) => ({

@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { ProductCard, productHref } from '@/components/shop/product-card'
 import { ProductConfigurator, type ConfigurableProduct } from '@/components/shop/product-configurator'
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/product/
   const product = await getProduct(id)
   if (!product) return {}
   const t = await getTranslations({ locale, namespace: 'Metadata.product' })
-  return pageMetadata({ locale, path: `/product/${id}`, title: t('title', { name: product.name }), description: t('description', { name: product.name }) })
+  return pageMetadata({ locale, path: `/product/${product._id}`, title: t('title', { name: product.name }), description: t('description', { name: product.name }) })
 }
 
 export default async function ProductPage({ params }: PageProps<'/[locale]/product/[id]'>) {
@@ -39,6 +39,8 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
     getTranslations('Metadata.product'),
   ])
   if (!product) notFound()
+  // Old links (/product/<id>) move to the readable one.
+  if (decodeURIComponent(id) !== product._id) permanentRedirect(`/${locale}/product/${product._id}`)
 
   const configurable: ConfigurableProduct = {
     id: product._id,

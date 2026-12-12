@@ -9,7 +9,7 @@ import { AddToCartButton } from './add-to-cart-button'
 export const WEREWOLF_PRODUCT_ID = '6745cd66eda1751bb9652b17'
 
 export function productHref(product: Product) {
-  return product._id === WEREWOLF_PRODUCT_ID ? '/loup-garou-regles' : `/product/${product._id}`
+  return product.legacyId === WEREWOLF_PRODUCT_ID ? '/loup-garou-regles' : `/product/${product._id}`
 }
 
 export type MaterialKey = 'canva' | 'frames' | 'pmaa' | 'sticker' | 'card'

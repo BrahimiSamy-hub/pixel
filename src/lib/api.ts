@@ -5,13 +5,16 @@ import { PixelApiError, pixelApi } from './pixel-api'
 
 // Shop data from the Pixel API (pixelErp_Backend, /v1/public/shop), managed in the ERP dashboard
 // (Boutique). The shapes below are the ones the pages were written for; `toProduct` maps the
-// API's answer onto them. `_id` is the former shop's id when the item was imported from it, so
-// links indexed before the move (/product/<id>, /boutique/<id>) keep working.
+// API's answer onto them. `_id` is the URL key: the readable slug (/product/poster-one-piece,
+// /boutique/posters). `aliases` are the ids older links used (the former shop's id, the API id):
+// the pages answer them with a permanent redirect to the slug URL.
 
 export type ApiImage = { _id: string; url: string }
 
 export type ShopCategory = {
   _id: string
+  /** Old URL ids that redirect to `_id`. */
+  aliases: string[]
   slug: string
   frName: string
   engName: string
@@ -29,8 +32,12 @@ export type ProductVariant = {
 export type ProductSize = { _id: string; name: string; price: number; isAvailable: boolean }
 
 export type Product = {
-  /** URL id: the former shop's id for imported products, the API id otherwise. */
+  /** URL key: the slug (falls back to the former shop's id, then the API id). */
   _id: string
+  /** Old URL ids that redirect to `_id`. */
+  aliases: string[]
+  /** Id in the former shop (some pages look a product up by it). */
+  legacyId: string | null
   /** The API's own id, the one orders reference. */
   apiId: string
   name: string
@@ -58,6 +65,8 @@ type ApiCategory = {
 type ApiProduct = {
   id: string
   legacyId: string | null
+  /** Absent from API versions before product slugs. */
+  slug?: string | null
   category: ApiCategory
   name: { fr: string; en: string; ar: string }
   material: string | null
@@ -77,7 +86,8 @@ const image = (ref: ApiImageRef): ApiImage | undefined => (ref ? { _id: ref.url,
 
 function toCategory(category: ApiCategory): ShopCategory {
   return {
-    _id: category.legacyId ?? category.id,
+    _id: category.slug,
+    aliases: [category.id, ...(category.legacyId ? [category.legacyId] : [])],
     slug: category.slug,
     frName: category.name.fr,
     engName: category.name.en,
@@ -88,7 +98,9 @@ function toCategory(category: ApiCategory): ShopCategory {
 
 function toProduct(product: ApiProduct): Product {
   return {
-    _id: product.legacyId ?? product.id,
+    _id: product.slug ?? product.legacyId ?? product.id,
+    aliases: [product.id, ...(product.legacyId ? [product.legacyId] : [])],
+    legacyId: product.legacyId,
     apiId: product.id,
     name: product.name.fr,
     names: product.name,
@@ -120,7 +132,7 @@ export const getCategories = cache(async () => ((await get<ApiCategory[]>('/v1/p
 
 export const getProducts = cache(async () => ((await get<ApiProduct[]>('/v1/public/shop/products')) ?? []).map(toProduct))
 
-/** By URL id: the API id or the former shop's id. */
+/** By URL key: the slug, the API id or the former shop's id. */
 export const getProduct = cache(async (id: string) => {
   if (!/^[a-z0-9-]{1,64}$/i.test(id)) return null
   const product = await get<ApiProduct>(`/v1/public/shop/products/${encodeURIComponent(id)}`)
