@@ -1148,8 +1148,8 @@
     "ctaPrimary": "Devis gratuit",
     "ctaSecondary": "Voir nos réalisations",
     "switcher": "Choisir une ville",
-    "mapLabel": "Pixel est basé à Batna et intervient à {city}",
-    "studioPin": "Studio · Batna",
+    "mapLabel": "Studios Pixel à Alger et Batna ; intervention à {city}",
+    "studioPin": "Studios · Alger & Batna",
     "coverage": "Intervention dans toute l'Algérie",
     "servicesTitle": "Nos services à {city}",
     "inCity": "à {city}",
@@ -1175,6 +1175,161 @@
       "constantine": "Constantine",
       "annaba": "Annaba",
       "setif": "Sétif"
+    },
+    "localTitle": "Pixel à {city}",
+    "faqTitle": "Questions fréquentes à {city}",
+    "studioHere": "Studio · {city}",
+    "local": {
+      "batna": {
+        "intro": [
+          "Pixel est né à Batna en 2018. Notre studio photo, notre atelier d'impression et l'équipe de design y travaillent au quotidien : vous pouvez passer nous voir, valider une maquette ou récupérer vos impressions sur place.",
+          "Commerçants, restaurants, cliniques, écoles et futurs mariés de Batna nous confient leur logo, leur site web, leur enseigne lumineuse ou leur reportage de mariage. Nous livrons aussi Biskra, Khenchela, Oum El Bouaghi et toute la région des Aurès."
+        ],
+        "points": [
+          "Studio photo et atelier d'impression à Batna, ouverts du samedi au jeudi, 9h–18h",
+          "Pose d'enseignes et habillage de vitrines dans toute la wilaya de Batna",
+          "Mariages couverts à Batna et dans les wilayas voisines"
+        ],
+        "faq": [
+          {
+            "q": "Où se trouve votre studio à Batna ?",
+            "a": "Notre studio est à Batna, sur Google Maps sous le nom « Pixel Creative Agency ». Appelez le 0770 69 69 82 pour convenir d'un rendez-vous."
+          },
+          {
+            "q": "Puis-je récupérer mes impressions au studio ?",
+            "a": "Oui, les commandes de Batna peuvent être retirées au studio, ou livrées à domicile."
+          },
+          {
+            "q": "Faites-vous les mariages hors de Batna ?",
+            "a": "Oui, partout en Algérie ; les frais de déplacement éventuels figurent dans le devis."
+          }
+        ]
+      },
+      "alger": {
+        "intro": [
+          "Notre studio d'Alger accueille les shootings photo et vidéo, les tournages de spots publicitaires et les rendez-vous clients de la capitale. Les projets de design, de site web et d'impression sont suivis par la même équipe qu'à Batna.",
+          "Entreprises, marques, start-up et restaurants d'Alger nous confient leurs vidéos publicitaires, leurs shootings produit, leur site e-commerce et leur identité visuelle. Nous intervenons dans toute la wilaya d'Alger et à Blida, Boumerdès et Tipaza."
+        ],
+        "points": [
+          "Studio équipé à Alger pour photo produit, portrait et vidéo",
+          "Tournages sur site : boutiques, bureaux, événements d'entreprise",
+          "Impressions et enseignes fabriquées dans notre atelier, livrées à Alger"
+        ],
+        "faq": [
+          {
+            "q": "Peut-on faire un shooting dans votre studio d'Alger ?",
+            "a": "Oui : photo produit, portrait, mode et vidéo. Réservez votre créneau par WhatsApp au 0770 69 69 82."
+          },
+          {
+            "q": "Vous déplacez-vous dans nos locaux à Alger ?",
+            "a": "Oui, pour les shootings, les tournages et les rendez-vous de lancement de projet."
+          },
+          {
+            "q": "Combien de temps pour livrer une impression à Alger ?",
+            "a": "Le délai dépend du support et de la quantité ; il est indiqué dans votre devis."
+          }
+        ]
+      },
+      "oran": {
+        "intro": [
+          "Pixel n'a pas de studio à Oran : nous y travaillons à distance et en déplacement. Sites web, logos, identités visuelles et voix off se font entièrement en ligne, avec des points d'étape en visio ou sur WhatsApp.",
+          "Les impressions (cartes de visite, flyers, bâches, roll-ups) sont fabriquées dans notre atelier et livrées à Oran. Pour un mariage ou un tournage, notre équipe se déplace : le déplacement est chiffré dans le devis."
+        ],
+        "points": [
+          "Sites web, e-commerce et logos réalisés 100 % en ligne",
+          "Impressions livrées à Oran par transporteur",
+          "Mariages et tournages : équipe en déplacement, sur devis"
+        ],
+        "faq": [
+          {
+            "q": "Comment travaillez-vous avec un client d'Oran ?",
+            "a": "Tout se fait en ligne : brief, maquettes, validations et paiement. Vous ne vous déplacez pas."
+          },
+          {
+            "q": "Livrez-vous les impressions à Oran ?",
+            "a": "Oui, par transporteur, avec paiement à la livraison."
+          },
+          {
+            "q": "Pouvez-vous couvrir un mariage à Oran ?",
+            "a": "Oui, notre équipe se déplace ; les frais de déplacement figurent dans le devis."
+          }
+        ]
+      },
+      "constantine": {
+        "intro": [
+          "Constantine est à environ deux heures de route de notre studio de Batna : notre équipe y vient régulièrement pour des shootings, des tournages, des poses d'enseignes et des mariages.",
+          "Sites web, logos et identités visuelles se font en ligne, avec un rendez-vous sur place si vous le souhaitez. Les impressions sont fabriquées à Batna et livrées à Constantine."
+        ],
+        "points": [
+          "À environ 2 h du studio de Batna : déplacements fréquents",
+          "Pose d'enseignes et habillage de vitrines à Constantine",
+          "Impressions livrées à Constantine"
+        ],
+        "faq": [
+          {
+            "q": "Venez-vous poser les enseignes à Constantine ?",
+            "a": "Oui, la fabrication et la pose sont faites par notre équipe ; le déplacement est inclus dans le devis."
+          },
+          {
+            "q": "Peut-on se rencontrer avant de commencer ?",
+            "a": "Oui, au studio de Batna, en visio, ou chez vous à Constantine lors d'un de nos déplacements."
+          },
+          {
+            "q": "Faites-vous les mariages à Constantine ?",
+            "a": "Oui, avec les mêmes packs qu'à Batna ; les frais de déplacement sont indiqués dans le devis."
+          }
+        ]
+      },
+      "annaba": {
+        "intro": [
+          "Pixel n'a pas de studio à Annaba : nous y travaillons à distance et en déplacement. Sites web, logos, identités visuelles, menus de restaurant et voix off se font entièrement en ligne.",
+          "Les impressions sont fabriquées dans notre atelier et livrées à Annaba. Pour un mariage, un shooting ou une enseigne à poser, notre équipe se déplace et le déplacement est chiffré dans le devis."
+        ],
+        "points": [
+          "Projets web et design suivis en ligne, étape par étape",
+          "Impressions livrées à Annaba, paiement à la livraison",
+          "Mariages, shootings et poses : équipe en déplacement, sur devis"
+        ],
+        "faq": [
+          {
+            "q": "Comment se passe un projet de site web depuis Annaba ?",
+            "a": "Brief, maquette et validations en ligne ; nous mettons le site en ligne et vous formons à distance."
+          },
+          {
+            "q": "Livrez-vous à Annaba ?",
+            "a": "Oui, les impressions sont livrées par transporteur."
+          },
+          {
+            "q": "Vous déplacez-vous à Annaba ?",
+            "a": "Oui, pour les mariages, les shootings et la pose d'enseignes ; le déplacement est inclus dans le devis."
+          }
+        ]
+      },
+      "setif": {
+        "intro": [
+          "Sétif est à environ deux heures de route de notre studio de Batna : notre équipe y intervient pour des shootings produit, des tournages, des poses d'enseignes et des mariages.",
+          "Les commerces et entreprises de Sétif nous confient aussi leur site web, leur logo et leurs impressions, fabriquées à Batna et livrées à Sétif."
+        ],
+        "points": [
+          "À environ 2 h du studio de Batna : déplacements fréquents",
+          "Enseignes lumineuses fabriquées et posées à Sétif",
+          "Impressions livrées à Sétif"
+        ],
+        "faq": [
+          {
+            "q": "Intervenez-vous à Sétif pour une enseigne ?",
+            "a": "Oui : prise de mesures, fabrication à Batna et pose à Sétif par notre équipe."
+          },
+          {
+            "q": "Peut-on vous rencontrer avant un projet ?",
+            "a": "Oui, au studio de Batna, en visio, ou à Sétif lors d'un déplacement."
+          },
+          {
+            "q": "Faites-vous les mariages à Sétif ?",
+            "a": "Oui ; les frais de déplacement sont indiqués dans le devis."
+          }
+        ]
+      }
     }
   },
   "Legal": {

@@ -1148,8 +1148,8 @@
     "ctaPrimary": "Free quote",
     "ctaSecondary": "See our work",
     "switcher": "Choose a city",
-    "mapLabel": "Pixel is based in Batna and works in {city}",
-    "studioPin": "Studio · Batna",
+    "mapLabel": "Pixel studios in Algiers and Batna; working in {city}",
+    "studioPin": "Studios · Algiers & Batna",
     "coverage": "Working across Algeria",
     "servicesTitle": "Our services in {city}",
     "inCity": "in {city}",
@@ -1175,6 +1175,161 @@
       "constantine": "Constantine",
       "annaba": "Annaba",
       "setif": "Setif"
+    },
+    "localTitle": "Pixel in {city}",
+    "faqTitle": "Frequently asked in {city}",
+    "studioHere": "Studio · {city}",
+    "local": {
+      "batna": {
+        "intro": [
+          "Pixel was born in Batna in 2018. Our photo studio, print workshop and design team work there every day: you can drop by, approve a mock-up or collect your prints in person.",
+          "Shops, restaurants, clinics, schools and couples in Batna trust us with their logo, website, illuminated sign or wedding coverage. We also deliver to Biskra, Khenchela, Oum El Bouaghi and the whole Aurès region."
+        ],
+        "points": [
+          "Photo studio and print workshop in Batna, open Saturday to Thursday, 9 am–6 pm",
+          "Sign installation and shopfront dressing across Batna province",
+          "Weddings covered in Batna and neighbouring provinces"
+        ],
+        "faq": [
+          {
+            "q": "Where is your studio in Batna?",
+            "a": "Our studio is in Batna, on Google Maps as \"Pixel Creative Agency\". Call 0770 69 69 82 to book a visit."
+          },
+          {
+            "q": "Can I collect my prints at the studio?",
+            "a": "Yes, Batna orders can be collected at the studio or delivered to your door."
+          },
+          {
+            "q": "Do you cover weddings outside Batna?",
+            "a": "Yes, anywhere in Algeria; any travel costs are in the quote."
+          }
+        ]
+      },
+      "alger": {
+        "intro": [
+          "Our Algiers studio hosts photo and video shoots, commercial filming and client meetings in the capital. Design, website and print projects are handled by the same team as in Batna.",
+          "Companies, brands, start-ups and restaurants in Algiers trust us with their commercials, product shoots, e-commerce sites and brand identities. We work across Algiers province and in Blida, Boumerdès and Tipaza."
+        ],
+        "points": [
+          "Equipped studio in Algiers for product, portrait and video shoots",
+          "On-site filming: shops, offices, corporate events",
+          "Prints and signs made in our workshop and delivered in Algiers"
+        ],
+        "faq": [
+          {
+            "q": "Can we shoot in your Algiers studio?",
+            "a": "Yes: product, portrait, fashion and video. Book a slot on WhatsApp at 0770 69 69 82."
+          },
+          {
+            "q": "Do you come to our premises in Algiers?",
+            "a": "Yes, for shoots, filming and project kick-off meetings."
+          },
+          {
+            "q": "How long does a print take to reach Algiers?",
+            "a": "It depends on the item and quantity; the timeline is in your quote."
+          }
+        ]
+      },
+      "oran": {
+        "intro": [
+          "Pixel has no studio in Oran: we work there remotely and on location. Websites, logos, brand identities and voice-overs are done entirely online, with check-ins by video call or WhatsApp.",
+          "Prints (business cards, flyers, banners, roll-ups) are made in our workshop and delivered to Oran. For a wedding or a shoot, our team travels, and the travel is priced in the quote."
+        ],
+        "points": [
+          "Websites, e-commerce and logos done 100% online",
+          "Prints delivered to Oran by courier",
+          "Weddings and shoots: our team travels, priced in the quote"
+        ],
+        "faq": [
+          {
+            "q": "How do you work with a client in Oran?",
+            "a": "Everything happens online: brief, mock-ups, approvals and payment. No need to travel."
+          },
+          {
+            "q": "Do you deliver prints to Oran?",
+            "a": "Yes, by courier, with cash on delivery."
+          },
+          {
+            "q": "Can you cover a wedding in Oran?",
+            "a": "Yes, our team travels; travel costs are in the quote."
+          }
+        ]
+      },
+      "constantine": {
+        "intro": [
+          "Constantine is about two hours' drive from our Batna studio: our team comes regularly for shoots, filming, sign installations and weddings.",
+          "Websites, logos and brand identities are done online, with an in-person meeting if you like. Prints are made in Batna and delivered to Constantine."
+        ],
+        "points": [
+          "About 2 hours from the Batna studio: frequent visits",
+          "Sign installation and shopfront dressing in Constantine",
+          "Prints delivered to Constantine"
+        ],
+        "faq": [
+          {
+            "q": "Do you install signs in Constantine?",
+            "a": "Yes, our team makes and installs them; travel is included in the quote."
+          },
+          {
+            "q": "Can we meet before starting?",
+            "a": "Yes, at the Batna studio, by video call, or at your place in Constantine during one of our visits."
+          },
+          {
+            "q": "Do you cover weddings in Constantine?",
+            "a": "Yes, with the same packages as in Batna; travel costs are in the quote."
+          }
+        ]
+      },
+      "annaba": {
+        "intro": [
+          "Pixel has no studio in Annaba: we work there remotely and on location. Websites, logos, brand identities, restaurant menus and voice-overs are done entirely online.",
+          "Prints are made in our workshop and delivered to Annaba. For a wedding, a shoot or a sign to install, our team travels and the travel is priced in the quote."
+        ],
+        "points": [
+          "Web and design projects run online, step by step",
+          "Prints delivered to Annaba, cash on delivery",
+          "Weddings, shoots and installations: our team travels, priced in the quote"
+        ],
+        "faq": [
+          {
+            "q": "How does a website project work from Annaba?",
+            "a": "Brief, mock-up and approvals online; we launch the site and train you remotely."
+          },
+          {
+            "q": "Do you deliver to Annaba?",
+            "a": "Yes, prints are delivered by courier."
+          },
+          {
+            "q": "Do you travel to Annaba?",
+            "a": "Yes, for weddings, shoots and sign installation; travel is included in the quote."
+          }
+        ]
+      },
+      "setif": {
+        "intro": [
+          "Sétif is about two hours' drive from our Batna studio: our team works there on product shoots, filming, sign installations and weddings.",
+          "Shops and companies in Sétif also trust us with their website, logo and prints, made in Batna and delivered to Sétif."
+        ],
+        "points": [
+          "About 2 hours from the Batna studio: frequent visits",
+          "Illuminated signs made and installed in Sétif",
+          "Prints delivered to Sétif"
+        ],
+        "faq": [
+          {
+            "q": "Do you install signs in Sétif?",
+            "a": "Yes: measuring, manufacturing in Batna and installation in Sétif by our team."
+          },
+          {
+            "q": "Can we meet before a project?",
+            "a": "Yes, at the Batna studio, by video call, or in Sétif during a visit."
+          },
+          {
+            "q": "Do you cover weddings in Sétif?",
+            "a": "Yes; travel costs are in the quote."
+          }
+        ]
+      }
     }
   },
   "Legal": {

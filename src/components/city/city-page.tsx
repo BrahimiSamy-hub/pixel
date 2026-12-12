@@ -12,6 +12,12 @@ import { localizedUrl, pageMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
 import { studioList, toneClasses } from '@/lib/studios'
 import { cn } from '@/lib/cn'
+import { FaqSection } from '@/components/sections/faq-section'
+
+/** Cities where Pixel has a studio (the others are served remotely and on location). */
+const studioCities: ReadonlySet<CityKey> = new Set(['batna', 'alger'])
+
+type LocalCopy = { intro: string[]; points: string[]; faq: { q: string; a: string }[] }
 
 // Rough position of each city on a schematic map of northern Algeria (percent of the box).
 const pins: Record<CityKey, { x: number; y: number }> = {
@@ -38,6 +44,12 @@ export async function CityPage({ locale, city }: { locale: Locale; city: CityKey
   const name = tNames(city)
   const pin = pins[city]
   const path = cities.find((c) => c.key === city)!.href
+  const hasStudio = studioCities.has(city)
+  const local: LocalCopy = {
+    intro: t.raw(`local.${city}.intro`) as string[],
+    points: t.raw(`local.${city}.points`) as string[],
+    faq: t.raw(`local.${city}.faq`) as LocalCopy['faq'],
+  }
 
   return (
     <>
@@ -50,6 +62,8 @@ export async function CityPage({ locale, city }: { locale: Locale; city: CityKey
           telephone: site.phone.e164,
           parentOrganization: { '@id': `${site.url}/#organization` },
           areaServed: [{ '@type': 'City', name }, { '@type': 'Country', name: 'Algeria' }],
+          // Only the cities with a studio get an address: the others are served on location.
+          ...(hasStudio ? { address: { '@type': 'PostalAddress', addressLocality: name, addressCountry: 'DZ' } } : {}),
         }}
       />
       <section className="border-b border-line">
@@ -75,7 +89,7 @@ export async function CityPage({ locale, city }: { locale: Locale; city: CityKey
             </nav>
             <p className="text-label text-orange">{t('eyebrow', { city: name })}</p>
             <h1 className="text-display">
-              {t('title')}
+              {t('title')}{' '}
               <br />
               <span className="text-orange">{name}.</span>
             </h1>
@@ -93,15 +107,36 @@ export async function CityPage({ locale, city }: { locale: Locale; city: CityKey
             className="relative mx-auto aspect-square w-full max-w-130 min-w-0 flex-[1_1_22.5rem] rounded-block border border-line bg-ink-2 bg-[radial-gradient(var(--color-line-strong)_1.2px,transparent_1.2px)] bg-size-[22px_22px]"
             dir="ltr"
           >
-            <span className="absolute top-[58%] left-1/2 flex -translate-1/2 flex-col items-center gap-2">
-              <Image src={mark} alt="" unoptimized className="h-auto w-13" />
-              <span className="rounded-lg border border-line bg-ink px-3 py-1.5 text-[0.8125rem] font-semibold">{t('studioPin')}</span>
-            </span>
+            {hasStudio ? null : (
+              <span className="absolute top-[58%] left-1/2 flex -translate-1/2 flex-col items-center gap-2">
+                <Image src={mark} alt="" unoptimized className="h-auto w-13" />
+                <span className="rounded-lg border border-line bg-ink px-3 py-1.5 text-[0.8125rem] font-semibold">{t('studioPin')}</span>
+              </span>
+            )}
             <span className="absolute flex -translate-x-1/2 flex-col items-center gap-1.5" style={{ left: `${pin.x}%`, top: `${pin.y}%` }}>
               <span className="h-6.25 w-5.5 bg-teal clip-hex" />
-              <span className="rounded-lg bg-teal px-3 py-1.5 text-[0.8125rem] font-bold text-ink">{name}</span>
+              <span className="rounded-lg bg-teal px-3 py-1.5 text-[0.8125rem] font-bold text-ink">{hasStudio ? t('studioHere', { city: name }) : name}</span>
             </span>
             <span className="absolute bottom-5 left-6 font-mono text-xs text-mist">{t('coverage')}</span>
+          </div>
+        </Container>
+      </section>
+
+      <section className="section-y border-b border-line">
+        <Container className="flex flex-wrap gap-x-20 gap-y-10">
+          <h2 className="min-w-0 flex-[1_1_20rem] text-[clamp(2rem,3.6vw,3rem)] leading-[1.08] font-semibold tracking-[-0.03em]">{t('localTitle', { city: name })}</h2>
+          <div className="flex min-w-0 flex-[2_1_35rem] flex-col gap-5 text-lg leading-relaxed text-lavender">
+            {local.intro.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <ul className="mt-2 flex flex-col gap-3 text-base text-white">
+              {local.points.map((p) => (
+                <li key={p} className="flex gap-3">
+                  <span aria-hidden className="mt-1.5 h-3 w-2.75 shrink-0 bg-orange clip-hex" />
+                  {p}
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
       </section>
@@ -142,6 +177,8 @@ export async function CityPage({ locale, city }: { locale: Locale; city: CityKey
           </div>
         </Container>
       </section>
+
+      <FaqSection eyebrow="FAQ" title={t('faqTitle', { city: name })} items={local.faq} />
     </>
   )
 }
