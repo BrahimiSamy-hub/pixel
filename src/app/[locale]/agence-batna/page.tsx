@@ -10,5 +10,5 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/agence-b
 export default async function Page({ params }: PageProps<'/[locale]/agence-batna'>) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
-  return <CityPage locale={locale as Locale} city="alger" />
+  return <CityPage locale={locale as Locale} city="batna" />
 }
