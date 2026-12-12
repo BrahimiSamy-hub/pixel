@@ -13,6 +13,7 @@ import { studioList } from '@/lib/studios'
 import { OpenCartLink } from './cart-button'
 import { CookieSettingsButton } from './cookie-consent'
 import { RouteLogo } from './route-theme'
+import type { Contact } from '@/lib/contact'
 
 const socialLinks = [
   { label: 'Instagram', href: site.socials.instagram.href, Icon: InstagramIcon },
@@ -24,7 +25,8 @@ function FooterHeading({ children }: { children: React.ReactNode }) {
   return <h2 className="mb-2 text-label text-orange">{children}</h2>
 }
 
-export function Footer() {
+/** `contact`: set in the ERP dashboard (getContact). */
+export function Footer({ contact }: { contact: Contact }) {
   const t = useTranslations('Footer')
   const tStudios = useTranslations('Studios')
   const tNav = useTranslations('Nav')
@@ -51,7 +53,7 @@ export function Footer() {
                 <ArrowRight size={18} aria-hidden className="flip-rtl" />
               </ButtonLink>
               <a
-                href={site.whatsapp.href}
+                href={contact.whatsapp.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-14 items-center gap-3 border-2 border-ink px-7 font-mono text-lg font-bold tracking-[0.16em] uppercase transition-colors hover:bg-ink hover:text-white"
@@ -143,11 +145,11 @@ export function Footer() {
 
           <div className="flex flex-[1.3_1_14rem] flex-col gap-3 text-[0.9375rem] text-lavender">
             <FooterHeading>{t('contact')}</FooterHeading>
-            <a href={site.phone.href} className="text-[1.375rem] font-extrabold tracking-[-0.02em] text-white [font-stretch:112%]" dir="ltr">
-              {site.phone.display}
+            <a href={contact.phone.href} className="text-[1.375rem] font-extrabold tracking-[-0.02em] text-white [font-stretch:112%]" dir="ltr">
+              {contact.phone.display}
             </a>
-            <a href={`mailto:${site.email}`} className="hover:text-white">
-              {site.email}
+            <a href={`mailto:${contact.email}`} className="hover:text-white">
+              {contact.email}
             </a>
             <span>{tTop('location')}</span>
             <span>{t('hours')}</span>

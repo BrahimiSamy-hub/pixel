@@ -125,7 +125,7 @@ function weddingLanding(city: 'batna' | 'alger'): Landing {
         faqTitle: `Questions sur les mariages à ${fr}`,
         faq: [
           { q: `Combien coûte un photographe de mariage à ${fr} ?`, a: 'De 29 000 à 130 000 DA selon le pack : nombre de photographes, montage FHD, 4K ou 6K, photobook, cadres et drone.' },
-          { q: 'Combien de temps à l\'avance faut-il réserver ?', a: 'Les samedis d\'été partent vite : réservez plusieurs mois avant. Vérifiez votre date sur WhatsApp au 0770 69 69 82.' },
+          { q: 'Combien de temps à l\'avance faut-il réserver ?', a: 'Les samedis d\'été partent vite : réservez plusieurs mois avant. Vérifiez votre date sur WhatsApp.' },
           { q: 'Filmez-vous aussi la préparation de la mariée ?', a: 'Oui, la préparation homme et femme est incluse dans la couverture, avec une équipe adaptée.' },
           { q: 'Vous déplacez-vous dans les autres wilayas ?', a: 'Oui, partout en Algérie ; les frais de déplacement éventuels sont indiqués dans le devis.' },
         ],
@@ -148,7 +148,7 @@ function weddingLanding(city: 'batna' | 'alger'): Landing {
         faqTitle: `Weddings in ${en}: questions`,
         faq: [
           { q: `How much does a wedding photographer cost in ${en}?`, a: 'From 29,000 to 130,000 DA depending on the package: number of photographers, FHD, 4K or 6K edit, photobook, frames and drone.' },
-          { q: 'How far ahead should we book?', a: 'Summer Saturdays go fast: book several months ahead. Check your date on WhatsApp at 0770 69 69 82.' },
+          { q: 'How far ahead should we book?', a: 'Summer Saturdays go fast: book several months ahead. Check your date on WhatsApp.' },
           { q: 'Do you film the bride\'s preparation too?', a: 'Yes, groom and bride preparation is included in the coverage, with a suitable team.' },
           { q: 'Do you travel to other provinces?', a: 'Yes, anywhere in Algeria; any travel costs are shown in the quote.' },
         ],
@@ -171,7 +171,7 @@ function weddingLanding(city: 'batna' | 'alger'): Landing {
         faqTitle: `أسئلة عن الأعراس في ${ar}`,
         faq: [
           { q: `كم يكلف مصور الأعراس في ${ar}؟`, a: 'من 29 000 إلى 130 000 دج حسب الباقة: عدد المصورين، مونتاج FHD أو 4K أو 6K، ألبوم، إطارات ودرون.' },
-          { q: 'كم من الوقت مسبقًا يجب الحجز؟', a: 'أيام السبت في الصيف تُحجز بسرعة: احجز قبل عدة أشهر. تحقق من تاريخك على واتساب 0770 69 69 82.' },
+          { q: 'كم من الوقت مسبقًا يجب الحجز؟', a: 'أيام السبت في الصيف تُحجز بسرعة: احجز قبل عدة أشهر. تحقق من تاريخك على واتساب.' },
           { q: 'هل تصورون تحضير العروس أيضًا؟', a: 'نعم، تحضير العريس والعروس مشمول في التغطية، بفريق مناسب.' },
           { q: 'هل تتنقلون إلى الولايات الأخرى؟', a: 'نعم، في كل الجزائر، وتُذكر مصاريف التنقل إن وُجدت في عرض السعر.' },
         ],

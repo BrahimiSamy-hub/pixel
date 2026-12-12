@@ -11,7 +11,7 @@ import { trackAddToCart } from '@/lib/analytics'
 import { OpenCartLink } from '@/components/layout/cart-button'
 import { openCart, useCart } from '@/lib/cart-store'
 import { cn } from '@/lib/cn'
-import { site } from '@/lib/site'
+import { useContact } from '@/components/providers/contact-provider'
 
 export type ConfigurableProduct = {
   id: string
@@ -24,6 +24,7 @@ export type ConfigurableProduct = {
 }
 
 export function ProductConfigurator({ product, isNew }: { product: ConfigurableProduct; isNew: boolean }) {
+  const contact = useContact()
   const t = useTranslations('Product')
   const tShop = useTranslations('Shop')
   const tCommon = useTranslations('Common')
@@ -164,8 +165,8 @@ export function ProductConfigurator({ product, isNew }: { product: ConfigurableP
           <li className="flex items-center gap-2 border-b border-line py-4">
             <WhatsAppIcon size={18} className="text-whatsapp" />
             {t('perks.question')}{' '}
-            <a href={site.whatsapp.href} className="text-white underline underline-offset-4" dir="ltr">
-              {site.whatsapp.display}
+            <a href={contact.whatsapp.href} className="text-white underline underline-offset-4" dir="ltr">
+              {contact.whatsapp.display}
             </a>
           </li>
         </ul>

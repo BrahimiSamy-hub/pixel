@@ -8,7 +8,7 @@ import { inputClass } from '@/components/forms/field'
 import { buttonClass } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
 import { sendLead } from '@/app/actions/lead'
-import { site } from '@/lib/site'
+import { useContact } from '@/components/providers/contact-provider'
 
 // ---------------------------------------------------------------------------
 // Language helpers: catalog labels are { fr, en, ar }.
@@ -304,6 +304,7 @@ function requestText(req: QuoteRequest, L: ReturnType<typeof useL>, reference: s
 
 /** Request summary with the estimate and the WhatsApp send button. */
 export function Ticket({ request }: { request: QuoteRequest }) {
+  const contact = useContact()
   const L = useL()
   const { amount, onQuote } = summarize(request.lines)
   const lang = useLang()
@@ -323,7 +324,7 @@ export function Ticket({ request }: { request: QuoteRequest }) {
     // WhatsApp message. If the API is down, WhatsApp still opens, without a reference.
     const { reference } = await sendLead({ ...request, lang })
     setSending(false)
-    const url = `${site.whatsapp.href}?text=${encodeURIComponent(requestText(request, L, reference))}`
+    const url = `${contact.whatsapp.href}?text=${encodeURIComponent(requestText(request, L, reference))}`
     if (tab) {
       tab.opener = null
       tab.location.href = url

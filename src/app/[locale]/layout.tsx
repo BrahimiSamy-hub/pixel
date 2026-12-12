@@ -13,6 +13,8 @@ import { JsonLd } from '@/components/ui/json-ld'
 import { getDirection, routing } from '@/i18n/routing'
 import { localizedUrl } from '@/lib/seo'
 import { site } from '@/lib/site'
+import { ContactProvider } from '@/components/providers/contact-provider'
+import { getContact } from '@/lib/content'
 
 // Only the `latin` subset is loaded (it covers French and English): `latin-ext` was preloaded on
 // every page (+110 kB) for characters the site never uses.
@@ -83,7 +85,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
 
-  const [messages, wilayas] = await Promise.all([getMessages(), getWilayas(locale)])
+  const [messages, wilayas, contact] = await Promise.all([getMessages(), getWilayas(locale), getContact()])
   const clientMessages = Object.fromEntries(clientNamespaces.map((ns) => [ns, messages[ns]]))
   const t = await getTranslations('Common')
   const tApp = await getTranslations('Home.projectsCarousel.pixelApp')
@@ -104,15 +106,17 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
           {t('skipToContent')}
         </a>
         <NextIntlClientProvider messages={clientMessages}>
+          <ContactProvider value={contact}>
           <RouteTheme>
-            <Header />
+            <Header contact={contact} />
             <main id="main" className="flex-1">
               {children}
             </main>
-            <Footer />
+            <Footer contact={contact} />
           </RouteTheme>
           <ConsentAndAnalytics />
           <ClientProviders dir={dir} wilayas={wilayas} />
+          </ContactProvider>
         </NextIntlClientProvider>
         <JsonLd
           data={{
@@ -141,8 +145,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             url: localizedUrl(locale),
             logo: `${site.url}/android-chrome-512x512.png`,
             image: `${site.url}/og-image.png`,
-            telephone: site.phone.e164,
-            email: site.email,
+            telephone: contact.phone.e164,
+            email: contact.email,
             foundingDate: String(site.foundingYear),
             address: {
               '@type': 'PostalAddress',
@@ -155,7 +159,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             hasMap: site.mapsUrl,
             priceRange: 'DZD',
             knowsLanguage: ['fr', 'ar', 'en'],
-            contactPoint: { '@type': 'ContactPoint', telephone: site.whatsapp.e164, contactType: 'sales', availableLanguage: ['French', 'Arabic', 'English'] },
+            contactPoint: { '@type': 'ContactPoint', telephone: contact.whatsapp.e164, contactType: 'sales', availableLanguage: ['French', 'Arabic', 'English'] },
             sameAs: [...Object.values(site.socials).map((s) => s.href), site.mapsUrl],
             knowsAbout: ['Graphic design', 'Logo design', 'Web development', 'E-commerce', 'Photography', 'Videography', 'Wedding photography', 'Illuminated signs', 'Printing', 'Voice-over', 'NFC business cards'],
             hasOfferCatalog: {
@@ -171,7 +175,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             department: {
               '@type': 'LocalBusiness',
               name: `${site.name} — Alger`,
-              telephone: site.phone.e164,
+              telephone: contact.phone.e164,
               address: { '@type': 'PostalAddress', addressLocality: 'Alger', addressRegion: 'Alger', addressCountry: 'DZ' },
               openingHoursSpecification: openingHours,
             },

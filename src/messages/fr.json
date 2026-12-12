@@ -753,7 +753,7 @@
       },
       "booking": {
         "q": "Comment réserver notre date ?",
-        "a": "Vérifiez votre date avec le formulaire ou sur WhatsApp au 0770 69 69 82. Les dates d'été partent vite : réservez plusieurs mois à l'avance."
+        "a": "Vérifiez votre date avec le formulaire ou sur WhatsApp. Les dates d'été partent vite : réservez plusieurs mois à l'avance."
       }
     }
   },
@@ -1180,7 +1180,7 @@
         "faq": [
           {
             "q": "Où se trouve votre studio à Batna ?",
-            "a": "Notre studio est à Batna, sur Google Maps sous le nom « Pixel Creative Agency ». Appelez le 0770 69 69 82 pour convenir d'un rendez-vous."
+            "a": "Notre studio est à Batna, sur Google Maps sous le nom « Pixel Creative Agency ». Appelez-nous ou écrivez-nous sur WhatsApp pour convenir d'un rendez-vous."
           },
           {
             "q": "Puis-je récupérer mes impressions au studio ?",
@@ -1205,7 +1205,7 @@
         "faq": [
           {
             "q": "Peut-on faire un shooting dans votre studio d'Alger ?",
-            "a": "Oui : photo produit, portrait, mode et vidéo. Réservez votre créneau par WhatsApp au 0770 69 69 82."
+            "a": "Oui : photo produit, portrait, mode et vidéo. Réservez votre créneau par WhatsApp."
           },
           {
             "q": "Vous déplacez-vous dans nos locaux à Alger ?",

@@ -7,8 +7,8 @@ import { Container } from '@/components/ui/container'
 import { Faq } from '@/components/ui/faq'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { getContact } from '@/lib/content'
 import { staticPageMetadata } from '@/lib/seo'
-import { site } from '@/lib/site'
 import { studioList } from '@/lib/studios'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/contact'>) {
@@ -27,11 +27,12 @@ function HexIcon({ children, onOrange = false }: { children: React.ReactNode; on
 export default async function ContactPage({ params }: PageProps<'/[locale]/contact'>) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
-  const [t, tNav, tStudios, tTop] = await Promise.all([
+  const [t, tNav, tStudios, tTop, contact] = await Promise.all([
     getTranslations('Contact'),
     getTranslations('Nav'),
     getTranslations('Studios'),
     getTranslations('TopBar'),
+    getContact(),
   ])
 
   const studios: StudioOption[] = [
@@ -47,24 +48,24 @@ export default async function ContactPage({ params }: PageProps<'/[locale]/conta
         <ContactForm studios={studios} />
 
         <aside className="flex min-w-0 flex-[1_1_22.5rem] flex-col gap-4">
-          <a href={site.whatsapp.href} className="flex items-center gap-4.5 rounded-card bg-orange p-6 text-ink">
+          <a href={contact.whatsapp.href} className="flex items-center gap-4.5 rounded-card bg-orange p-6 text-ink">
             <HexIcon onOrange>
               <WhatsAppIcon size={22} strokeWidth={2} />
             </HexIcon>
             <span className="flex flex-col gap-1">
               <span className="text-label font-bold">{t('aside.fastest')}</span>
               <span className="text-[1.375rem] font-bold tracking-[-0.01em]" dir="ltr">
-                {site.whatsapp.display}
+                {contact.whatsapp.display}
               </span>
             </span>
           </a>
-          <a href={`mailto:${site.email}`} className="flex items-center gap-4.5 rounded-card border border-line bg-ink-2 p-6 hover:border-line-strong">
+          <a href={`mailto:${contact.email}`} className="flex items-center gap-4.5 rounded-card border border-line bg-ink-2 p-6 hover:border-line-strong">
             <HexIcon>
               <Mail size={22} strokeWidth={2} aria-hidden />
             </HexIcon>
             <span className="flex min-w-0 flex-col gap-1">
               <span className="text-label text-mist">{t('aside.email')}</span>
-              <span className="text-lg font-semibold break-all">{site.email}</span>
+              <span className="text-lg font-semibold break-all">{contact.email}</span>
             </span>
           </a>
           <div className="flex flex-col gap-4 rounded-card border border-line bg-ink-2 p-6">

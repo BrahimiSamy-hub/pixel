@@ -6,6 +6,7 @@ import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/cn'
 import { formatDate } from '@/lib/format'
 import { site } from '@/lib/site'
+import { getContact } from '@/lib/content'
 
 type Doc = 'terms' | 'privacy'
 
@@ -15,7 +16,7 @@ const sectionsOf = {
 } as const
 
 export async function LegalPage({ doc, locale }: { doc: Doc; locale: Locale }) {
-  const t = await getTranslations('Legal')
+  const [t, contact] = await Promise.all([getTranslations('Legal'), getContact()])
   const sections = sectionsOf[doc]
   const title = t(`${doc}.title`)
 
@@ -78,12 +79,12 @@ export async function LegalPage({ doc, locale }: { doc: Doc; locale: Locale }) {
                   {isContact ? (
                     <>
                       {' '}
-                      <a href={`mailto:${site.email}`} className="text-white underline underline-offset-4">
-                        {site.email}
+                      <a href={`mailto:${contact.email}`} className="text-white underline underline-offset-4">
+                        {contact.email}
                       </a>{' '}
                       ·{' '}
-                      <a href={site.phone.href} className="text-white underline underline-offset-4" dir="ltr">
-                        {site.phone.display}
+                      <a href={contact.phone.href} className="text-white underline underline-offset-4" dir="ltr">
+                        {contact.phone.display}
                       </a>
                     </>
                   ) : null}

@@ -11,9 +11,9 @@ import type { Locale } from '@/i18n/routing'
 import { getLanding, landings } from '@/data/landings'
 import { cn } from '@/lib/cn'
 import { pageMetadata } from '@/lib/seo'
-import { site } from '@/lib/site'
 import { serviceJsonLd } from '@/lib/structured-data'
 import { serviceThemeClass, toneClasses } from '@/lib/studios'
+import { getContact } from '@/lib/content'
 
 export function landingMetadata(locale: Locale, path: string) {
   const { copy } = getLanding(path)
@@ -25,7 +25,7 @@ export async function LandingPage({ locale, path }: { locale: Locale; path: stri
   const landing = getLanding(path)
   const c = landing.copy[locale]
   const tone = toneClasses[landing.service]
-  const tNav = await getTranslations('Nav')
+  const [tNav, contact] = await Promise.all([getTranslations('Nav'), getContact()])
 
   return (
     <div className={serviceThemeClass[landing.service]}>
@@ -46,7 +46,7 @@ export async function LandingPage({ locale, path }: { locale: Locale; path: stri
             <h1 className="text-display">{c.h1}</h1>
             <p className="max-w-150 text-lead text-lavender">{c.lead}</p>
             <div className="flex flex-wrap gap-3.5">
-              <ButtonLink href={site.whatsapp.href}>{c.cta}</ButtonLink>
+              <ButtonLink href={contact.whatsapp.href}>{c.cta}</ButtonLink>
               <ButtonLink href={landing.parent} variant="secondary">
                 {c.parentLink}
               </ButtonLink>
@@ -113,7 +113,7 @@ export async function LandingPage({ locale, path }: { locale: Locale; path: stri
         <Container className="flex flex-col items-start gap-6">
           <p className="max-w-180 text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight font-semibold text-balance">{c.lead}</p>
           <div className="flex flex-wrap gap-3.5">
-            <ButtonLink href={site.whatsapp.href}>{c.cta}</ButtonLink>
+            <ButtonLink href={contact.whatsapp.href}>{c.cta}</ButtonLink>
             <ButtonLink href="/contact" variant="secondary">
               {tNav('contact')}
             </ButtonLink>

@@ -14,6 +14,7 @@ import { formatDate } from '@/lib/format'
 import { localizedUrl, pageMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
 import { toneClasses } from '@/lib/studios'
+import { getContact } from '@/lib/content'
 
 export const dynamicParams = false
 
@@ -37,7 +38,7 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
   setRequestLocale(locale)
   const post = getPost(slug)
   if (!post) notFound()
-  const [t, tNav] = await Promise.all([getTranslations('Blog'), getTranslations('Nav')])
+  const [t, tNav, contact] = await Promise.all([getTranslations('Blog'), getTranslations('Nav'), getContact()])
   const c = post.copy[locale]
   const tone = toneClasses[post.service]
   const url = localizedUrl(locale, `/blog/${slug}`)
@@ -99,8 +100,8 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
           ))}
           <div className="flex flex-wrap gap-3.5 rounded-card border border-line bg-ink-2 p-8">
             <ButtonLink href={post.href}>{c.cta}</ButtonLink>
-            <ButtonLink href={site.whatsapp.href} variant="secondary">
-              WhatsApp {site.whatsapp.display}
+            <ButtonLink href={contact.whatsapp.href} variant="secondary">
+              WhatsApp {contact.whatsapp.display}
             </ButtonLink>
           </div>
         </Container>

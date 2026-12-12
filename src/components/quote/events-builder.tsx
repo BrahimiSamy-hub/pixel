@@ -4,11 +4,12 @@ import { availableExtras, type ExtraId, extraPrices, otherEvents, type PackId, p
 import type { QuoteLine } from '@/shared/catalog/core'
 import { eventsText as E } from '@/shared/catalog/text'
 import { cn } from '@/lib/cn'
-import { site } from '@/lib/site'
 import { Chip, type Contact, ContactBlock, emptyContact, formatDA, Group, OptionRow, QSection, Ticket, useDraft, useL } from './kit'
+import { useContact } from '@/components/providers/contact-provider'
 
 /** Wedding packs → extras the pack lacks → live total → WhatsApp (Events.pdf rules, shared with the app). */
 export function EventsBuilder() {
+  const pixel = useContact()
   const L = useL()
   const [packId, setPackId] = useDraft<PackId>('events.pack', 'jasmin')
   const [extras, setExtras] = useDraft<ExtraId[]>('events.extras', [])
@@ -95,7 +96,7 @@ export function EventsBuilder() {
       <QSection title={L(E.otherTitle)}>
         <Group>
           {otherEvents.map((e) => (
-            <a key={e} href={`${site.whatsapp.href}?text=${encodeURIComponent(L(E.msgQuote, { event: L(E.types[e]) }))}`} target="_blank" rel="noopener" className="flex items-center justify-between gap-4 px-5 py-4 hover:bg-ink-3">
+            <a key={e} href={`${pixel.whatsapp.href}?text=${encodeURIComponent(L(E.msgQuote, { event: L(E.types[e]) }))}`} target="_blank" rel="noopener" className="flex items-center justify-between gap-4 px-5 py-4 hover:bg-ink-3">
               <span>{L(E.types[e])}</span>
               <span className="text-sm font-semibold text-orange">{L(E.onQuote)} →</span>
             </a>

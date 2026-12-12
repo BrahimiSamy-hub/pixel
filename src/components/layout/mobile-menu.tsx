@@ -5,12 +5,13 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useRef } from 'react'
 import { ButtonLink } from '@/components/ui/button'
 import { usePathname } from '@/i18n/navigation'
-import { site } from '@/lib/site'
 import { LocaleSwitcher } from './locale-switcher'
 import { NavLinks } from './nav-links'
+import { useContact } from '@/components/providers/contact-provider'
 
 /** Full-screen menu built on <dialog>: focus trap, Esc to close and inert background for free. */
 export function MobileMenu() {
+  const contact = useContact()
   const t = useTranslations('Nav')
   const dialog = useRef<HTMLDialogElement>(null)
   const pathname = usePathname()
@@ -55,8 +56,8 @@ export function MobileMenu() {
           <ButtonLink href="/contact" onClick={close}>
             {t('cta')}
           </ButtonLink>
-          <a href={site.phone.href} className="text-center text-sm text-mist" dir="ltr">
-            {site.phone.display}
+          <a href={contact.phone.href} className="text-center text-sm text-mist" dir="ltr">
+            {contact.phone.display}
           </a>
         </div>
       </dialog>

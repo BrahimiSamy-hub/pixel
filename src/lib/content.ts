@@ -6,7 +6,9 @@ import { portfolioCategories, type PortfolioCategory, type PortfolioItem, type P
 import type { Review } from '@/data/reviews'
 import type { TeamMember } from '@/data/team'
 import type { ServiceId, StudioKey } from './studios'
+import { contactFrom, type Contact } from './contact'
 import { pixelApi } from './pixel-api'
+import { site } from './site'
 
 // Website content managed in the ERP dashboard (Contenu): rating, reviews, team, portfolio.
 // Cached five minutes; the dashboard refreshes the tags at once on every change.
@@ -22,7 +24,13 @@ type ApiMember = {
   studio: string | null
   links: Record<string, string>
 }
-type ApiContent = { rating: { value: number; count: number }; reviews: ApiReview[]; team: ApiMember[] }
+type ApiContent = {
+  rating: { value: number; count: number }
+  /** Absent from API versions before the contact setting. */
+  contact?: { email: string; phone?: string }
+  reviews: ApiReview[]
+  team: ApiMember[]
+}
 type ApiPortfolioItem = {
   id: string
   legacyId: string | null
@@ -47,6 +55,12 @@ const getContent = cache(async (): Promise<ApiContent> => {
     return FALLBACK
   }
 })
+
+/** Email and phone set in the ERP dashboard (Contenu); the ones in site.ts if the API has none. */
+export async function getContact(): Promise<Contact> {
+  const { contact } = await getContent()
+  return contactFrom(contact?.email || site.email, contact?.phone || site.phone.display)
+}
 
 /** Google rating, shown in the UI and in structured data. */
 export async function getRating() {

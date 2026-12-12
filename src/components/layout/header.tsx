@@ -10,8 +10,9 @@ import { LocaleSwitcher } from './locale-switcher'
 import { MobileMenu } from './mobile-menu'
 import { NavLinks } from './nav-links'
 import { HeaderLogo } from './route-theme'
+import type { Contact } from '@/lib/contact'
 
-function TopBar() {
+function TopBar({ contact }: { contact: Contact }) {
   const t = useTranslations('TopBar')
   return (
     <div className="hidden border-b border-ink-3 sm:block">
@@ -21,13 +22,13 @@ function TopBar() {
             <MapPin size={15} className="text-orange" aria-hidden />
             {t('location')} · {t('hours')}
           </span>
-          <a href={site.whatsapp.href} className="flex items-center gap-2 hover:text-white">
+          <a href={contact.whatsapp.href} className="flex items-center gap-2 hover:text-white">
             <WhatsAppIcon size={15} className="text-whatsapp" />
-            WhatsApp <bdi dir="ltr">{site.whatsapp.display}</bdi>
+            WhatsApp <bdi dir="ltr">{contact.whatsapp.display}</bdi>
           </a>
-          <a href={`mailto:${site.email}`} className="hidden items-center gap-2 hover:text-white lg:flex">
+          <a href={`mailto:${contact.email}`} className="hidden items-center gap-2 hover:text-white lg:flex">
             <Mail size={15} className="text-orange" aria-hidden />
-            {site.email}
+            {contact.email}
           </a>
         </div>
         <div className="flex items-center gap-4">
@@ -48,12 +49,13 @@ function TopBar() {
   )
 }
 
-export function Header() {
+/** `contact`: set in the ERP dashboard (getContact). */
+export function Header({ contact }: { contact: Contact }) {
   const t = useTranslations('Nav')
   // The info bar scrolls away; only the navbar stays pinned to the top.
   return (
     <>
-      <TopBar />
+      <TopBar contact={contact} />
       <header className="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur-md">
         <div className="mx-auto flex min-h-20 max-w-[1360px] items-center justify-between gap-6 px-4 sm:px-10">
           <Link href="/" aria-label={t('homeLabel')} className="flex shrink-0 items-center">

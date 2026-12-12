@@ -1,7 +1,8 @@
 export const site = {
   name: 'Pixel Creative Agency',
   url: 'https://pixelcreativeagency.net',
-  email: 'contact@pixeldz.store',
+  /** Fallback only: the email shown is set in the ERP dashboard (getContactEmail). */
+  email: 'pixel.agency05@gmail.com',
   // One number for calls and WhatsApp.
   phone: { display: '0770 69 69 82', href: 'tel:+213770696982', e164: '+213770696982' },
   whatsapp: { display: '0770 69 69 82', href: 'https://wa.me/213770696982', e164: '+213770696982' },

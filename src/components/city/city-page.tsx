@@ -13,6 +13,7 @@ import { site } from '@/lib/site'
 import { studioList, toneClasses } from '@/lib/studios'
 import { cn } from '@/lib/cn'
 import { FaqSection } from '@/components/sections/faq-section'
+import { getContact } from '@/lib/content'
 
 /** Cities where Pixel has a studio (the others are served remotely and on location). */
 const studioCities: ReadonlySet<CityKey> = new Set(['batna', 'alger'])
@@ -40,7 +41,7 @@ export async function cityMetadata(locale: Locale, city: CityKey) {
 }
 
 export async function CityPage({ locale, city }: { locale: Locale; city: CityKey }) {
-  const [t, tNames] = await Promise.all([getTranslations('City'), getTranslations('City.names')])
+  const [t, tNames, contact] = await Promise.all([getTranslations('City'), getTranslations('City.names'), getContact()])
   const name = tNames(city)
   const pin = pins[city]
   const path = cities.find((c) => c.key === city)!.href
@@ -59,7 +60,7 @@ export async function CityPage({ locale, city }: { locale: Locale; city: CityKey
           '@type': 'ProfessionalService',
           name: site.name,
           url: localizedUrl(locale, path),
-          telephone: site.phone.e164,
+          telephone: contact.phone.e164,
           parentOrganization: { '@id': `${site.url}/#organization` },
           areaServed: [{ '@type': 'City', name }, { '@type': 'Country', name: 'Algeria' }],
           // Only the cities with a studio get an address: the others are served on location.
