@@ -5,8 +5,8 @@
       "description": "Agence créative en Algérie depuis 2018 — sites web, e-commerce, shooting photo, design graphique, panneaux publicitaires et production audio. Devis gratuit."
     },
     "home": {
-      "title": "Pixel Creative Agency | Agence de communication à Alger et Batna",
-      "description": "Agence de communication à Alger et Batna depuis 2018 : sites web, logos, shooting photo, mariages, enseignes lumineuses et impression. Devis en ligne partout en Algérie."
+      "title": "Agence de communication à Alger et Batna | Pixel Creative Agency",
+      "description": "Sites web dès 39 000 DA, logos, shooting photo, mariages, enseignes lumineuses et impression. Studios à Alger et Batna, devis gratuit sous 24 h partout en Algérie."
     },
     "services": {
       "title": "Services : site web, logo, photo, enseignes, mariage",
@@ -65,8 +65,8 @@
       "description": "{category} créés à l'atelier Pixel. Livraison partout en Algérie, paiement à la livraison."
     },
     "product": {
-      "title": "{name} — Boutique",
-      "description": "{name} par Pixel Creative Agency. Livraison partout en Algérie, paiement à la livraison."
+      "title": "{name} | Boutique Pixel, livraison en Algérie",
+      "description": "{name} par Pixel Creative Agency, imprimé à Batna. Livraison dans les 58 wilayas, paiement à la livraison."
     },
     "checkout": {
       "title": "Panier & paiement",
@@ -563,7 +563,7 @@
     "mostComplete": "Le plus complet"
   },
   "Photo": {
-    "eyebrow": "Pixel Photo Lab · Photo & vidéo",
+    "eyebrow": "Pixel Photo Lab · Photographe & vidéaste à Alger et Batna",
     "title": "L'art de l'image au service de votre",
     "titleAccent": "vision.",
     "lead": "Portraits, shootings produit, spots vidéo et contenus pour les réseaux — dans notre studio équipé à Batna ou directement chez vous.",
@@ -615,7 +615,7 @@
     }
   },
   "Design": {
-    "eyebrow": "Pixel Creative · Design graphique",
+    "eyebrow": "Pixel Creative · Création de logo & design graphique en Algérie",
     "title": "Transformez vos idées en visuels",
     "titleAccent": "percutants.",
     "lead": "Logo, charte, packaging, menus, réseaux sociaux : une identité cohérente sur chaque support.",
@@ -646,10 +646,30 @@
       "cards": "Cartes de visite",
       "social": "Social",
       "poster": "Affiche"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Bon à savoir.",
+      "price": {
+        "q": "Combien coûte la création d'un logo en Algérie ?",
+        "a": "Le prix dépend du nombre de propositions, des retouches et des fichiers livrés (logo seul ou charte complète). Décrivez votre activité dans le formulaire de devis : vous recevez un prix fixe sous 24 h, sans surprise."
+      },
+      "delay": {
+        "q": "Quel est le délai pour un logo ou une identité visuelle ?",
+        "a": "Comptez quelques jours pour les premières propositions d'un logo, un peu plus pour une charte complète. Le délai exact figure dans votre devis."
+      },
+      "files": {
+        "q": "Quels fichiers vais-je recevoir ?",
+        "a": "Votre logo en vectoriel (AI, PDF, SVG) pour l'impression et en PNG pour le web et les réseaux sociaux, en couleur, noir et blanc et version inversée."
+      },
+      "print": {
+        "q": "Pouvez-vous aussi imprimer mes supports ?",
+        "a": "Oui : cartes de visite, flyers, menus, stickers, bâches et packaging sont imprimés dans notre atelier de Batna, avec livraison partout en Algérie."
+      }
     }
   },
   "Wedding": {
-    "eyebrow": "Pixel Weddings · Photo & film de mariage",
+    "eyebrow": "Pixel Weddings · Photographe de mariage à Batna et Alger",
     "title": "Chaque instant mérite d'être immortalisé.",
     "lead": "Préparatifs, cortège, soirée : une équipe de 2 à 6 photographes et vidéastes, du film FHD au court métrage 6K.",
     "heroAlt": "Couple de mariés front contre front",
@@ -715,10 +735,30 @@
       "procession": "Cortège sous les fumigènes",
       "hands": "Mains de la mariée et bague",
       "groom": "Le marié devant la voiture"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Bon à savoir.",
+      "price": {
+        "q": "Combien coûte un photographe de mariage ?",
+        "a": "Nos six packs vont de 29 000 à 130 000 DA selon le nombre de photographes (2 à 6), la qualité du film (FHD, 4K ou 6K), le photobook, les cadres et le drone."
+      },
+      "where": {
+        "q": "Vous déplacez-vous en dehors de Batna et d'Alger ?",
+        "a": "Oui, nous couvrons les mariages dans toute l'Algérie. Les frais de déplacement éventuels sont indiqués dans le devis."
+      },
+      "delivery": {
+        "q": "Quand recevons-nous les photos et le film ?",
+        "a": "Les photos traitées et le film monté sont livrés sur clé USB, avec le photobook et les cadres selon votre pack. Le délai de livraison vous est donné à la réservation."
+      },
+      "booking": {
+        "q": "Comment réserver notre date ?",
+        "a": "Vérifiez votre date avec le formulaire ou sur WhatsApp au 0770 69 69 82. Les dates d'été partent vite : réservez plusieurs mois à l'avance."
+      }
     }
   },
   "Dev": {
-    "eyebrow": "Pixel Development · Web & mobile",
+    "eyebrow": "Pixel Development · Création de site web en Algérie",
     "title": "Des sites qui",
     "titleAccent": "vendent",
     "titleEnd": ", pas juste qui existent.",
@@ -794,7 +834,7 @@
     }
   },
   "Sound": {
-    "eyebrow": "Pixel Sounds · Production audio",
+    "eyebrow": "Pixel Sounds · Voix off & jingles en Algérie",
     "title": "L'art du son,",
     "titleAccent": "à votre portée.",
     "lead": "Effets sonores, voix off et musique originale pour vos spots, réels, jingles et podcasts.",
@@ -826,10 +866,30 @@
       "title": "Le son qu'on reconnaît avant de voir le logo.",
       "items": ["Spots publicitaires radio & TV", "Jingles de marque", "Réels & vidéos réseaux sociaux", "Podcasts & interviews"]
     },
-    "micAlt": "Microphone de studio"
+    "micAlt": "Microphone de studio",
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Bon à savoir.",
+      "price": {
+        "q": "Combien coûte une voix off ?",
+        "a": "Une voix off commence à 5 000 DA. Le prix final dépend de la durée du texte, de la langue et de l'usage (réseaux sociaux, radio, TV)."
+      },
+      "languages": {
+        "q": "Dans quelles langues enregistrez-vous ?",
+        "a": "En darija, en arabe, en français et en anglais, avec une voix masculine ou féminine."
+      },
+      "formats": {
+        "q": "Dans quel format recevrai-je le fichier ?",
+        "a": "En WAV et en MP3 haute qualité, mixé et prêt à poser sur votre vidéo ou à diffuser."
+      },
+      "jingle": {
+        "q": "Pouvez-vous créer un jingle pour ma marque ?",
+        "a": "Oui : composition originale, arrangement, mixage et mastering, pour vos spots radio, TV et réseaux sociaux."
+      }
+    }
   },
   "Ads": {
-    "eyebrow": "Pixel Advertisement · Publicité & impression",
+    "eyebrow": "Pixel Advertisement · Enseignes lumineuses & impression en Algérie",
     "title": "Votre marque, en",
     "titleAccent": "grand format.",
     "lead": "Néons LED, enseignes, bâches, roll-ups, habillage de vitrine et impressions de toutes tailles — pour booster votre visibilité.",
@@ -880,6 +940,26 @@
       "submit": "Recevoir mon devis",
       "success": "Demande envoyée ! Nous vous rappelons sous 24 h avec un prix.",
       "error": "L'envoi a échoué. Réessayez ou écrivez-nous sur WhatsApp."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Bon à savoir.",
+      "price": {
+        "q": "Combien coûte une enseigne lumineuse ?",
+        "a": "Le prix dépend de la taille, de la matière (Forex, Alucobond, PMMA), des lettres découpées et de l'éclairage LED. Donnez les dimensions dans le devis express : vous recevez un prix sous 24 h."
+      },
+      "materials": {
+        "q": "Quelle matière choisir pour mon enseigne ?",
+        "a": "L'Alucobond résiste bien à l'extérieur, le PMMA (plexiglas) donne un rendu lumineux haut de gamme, le Forex convient aux budgets serrés et à l'intérieur."
+      },
+      "install": {
+        "q": "Posez-vous l'enseigne ?",
+        "a": "Oui, notre équipe s'occupe de la fabrication et de la pose. Pour une pose hors de Batna et d'Alger, les conditions sont précisées dans le devis."
+      },
+      "delivery": {
+        "q": "Livrez-vous les impressions partout en Algérie ?",
+        "a": "Oui : bâches, roll-ups, stickers, flyers et cartes de visite sont livrés dans toute l'Algérie."
+      }
     }
   },
   "Shop": {

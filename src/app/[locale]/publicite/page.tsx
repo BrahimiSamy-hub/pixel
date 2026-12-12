@@ -19,6 +19,7 @@ import { EnseigneBuilder, SignsGallery } from '@/components/quote/enseigne-build
 import { QuoteSection } from '@/components/quote/quote-section'
 import { PriceSheets } from '@/components/quote/price-sheets'
 import { getPriceSheets } from '@/lib/price-sheets'
+import { FaqSection } from '@/components/sections/faq-section'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/publicite'>) {
   const { locale } = await params
@@ -127,6 +128,13 @@ export default async function AdsPage({ params }: PageProps<'/[locale]/publicite
       <QuoteSection index="03">
         <PriceSheets {...prices}><EnseigneBuilder /></PriceSheets>
       </QuoteSection>
+
+      <FaqSection
+        tone="orange"
+        eyebrow={t('faq.eyebrow')}
+        title={t('faq.title')}
+        items={(['price', 'materials', 'install', 'delivery'] as const).map((k) => ({ q: t(`faq.${k}.q`), a: t(`faq.${k}.a`) }))}
+      />
     </>
   )
 }

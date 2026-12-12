@@ -9,7 +9,8 @@ export const site = {
   // Studios in Algiers and Batna; Batna is the registered address used in structured data.
   address: { city: 'Batna', region: 'Batna', country: 'DZ' },
   geo: { latitude: 35.5541, longitude: 6.1731 },
-  mapsUrl: 'https://maps.google.com/?q=Pixel+Creative+Agency+Batna',
+  // The Batna studio's Google Maps place (Google Business Profile).
+  mapsUrl: 'https://www.google.com/maps?cid=17454329220955425276',
   /**
    * The studios' maps (About page toggle). Batna is the agency's Google Maps place; Algiers shows
    * the city until its studio has its own place: swap in its "Share > Embed a map" URL then.

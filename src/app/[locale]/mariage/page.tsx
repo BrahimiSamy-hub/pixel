@@ -21,6 +21,7 @@ import { EventsBuilder } from '@/components/quote/events-builder'
 import { PriceSheets } from '@/components/quote/price-sheets'
 import { getPriceSheets } from '@/lib/price-sheets'
 import { packs } from '@/shared/catalog/events'
+import { FaqSection } from '@/components/sections/faq-section'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/mariage'>) {
   const { locale } = await params
@@ -110,6 +111,13 @@ export default async function WeddingPage({ params }: PageProps<'/[locale]/maria
         </Container>
       </section>
       ) : null}
+
+      <FaqSection
+        tone="red"
+        eyebrow={t('faq.eyebrow')}
+        title={t('faq.title')}
+        items={(['price', 'where', 'delivery', 'booking'] as const).map((k) => ({ q: t(`faq.${k}.q`), a: t(`faq.${k}.a`) }))}
+      />
     </>
   )
 }

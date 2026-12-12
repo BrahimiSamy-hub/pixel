@@ -24,6 +24,7 @@ import { CreativeBuilder } from '@/components/quote/creative-builder'
 import { QuoteSection } from '@/components/quote/quote-section'
 import { PriceSheets } from '@/components/quote/price-sheets'
 import { getPriceSheets } from '@/lib/price-sheets'
+import { FaqSection } from '@/components/sections/faq-section'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/design-graphique'>) {
   const { locale } = await params
@@ -170,6 +171,13 @@ export default async function DesignPage({ params }: PageProps<'/[locale]/design
       <QuoteSection index="05">
         <PriceSheets {...prices}><CreativeBuilder /></PriceSheets>
       </QuoteSection>
+
+      <FaqSection
+        tone="yellow"
+        eyebrow={t('faq.eyebrow')}
+        title={t('faq.title')}
+        items={(['price', 'delay', 'files', 'print'] as const).map((k) => ({ q: t(`faq.${k}.q`), a: t(`faq.${k}.a`) }))}
+      />
     </>
   )
 }

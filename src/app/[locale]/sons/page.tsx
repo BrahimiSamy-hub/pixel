@@ -15,6 +15,7 @@ import { QuoteSection } from '@/components/quote/quote-section'
 import { PriceSheets } from '@/components/quote/price-sheets'
 import { getPriceSheets } from '@/lib/price-sheets'
 import { soundsFrom } from '@/lib/studios'
+import { FaqSection } from '@/components/sections/faq-section'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/sons'>) {
   const { locale } = await params
@@ -90,6 +91,13 @@ export default async function SoundPage({ params }: PageProps<'/[locale]/sons'>)
           </div>
         </Container>
       </section>
+
+      <FaqSection
+        tone="violet"
+        eyebrow={t('faq.eyebrow')}
+        title={t('faq.title')}
+        items={(['price', 'languages', 'formats', 'jingle'] as const).map((k) => ({ q: t(`faq.${k}.q`), a: t(`faq.${k}.a`) }))}
+      />
     </>
   )
 }

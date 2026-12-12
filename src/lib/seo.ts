@@ -13,7 +13,8 @@ export function localizedUrl(locale: Locale, path = '/') {
 export function languageAlternates(path = '/') {
   return {
     ...Object.fromEntries(routing.locales.map((l) => [hreflang[l], localizedUrl(l, path)])),
-    'x-default': localizedUrl(routing.defaultLocale, path),
+    // The unprefixed URL: the proxy sends each visitor to their language.
+    'x-default': `${site.url}${path === '/' ? '' : path}`,
   }
 }
 

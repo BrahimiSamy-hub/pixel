@@ -5,8 +5,8 @@
       "description": "Creative agency in Algeria since 2018 — websites, e-commerce, photo shoots, graphic design, advertising signs and audio production. Free quote."
     },
     "home": {
-      "title": "Pixel Creative Agency | Creative & Web Agency in Algiers and Batna",
-      "description": "Creative agency in Algiers and Batna, Algeria since 2018: websites, logos, photo shoots, weddings, illuminated signs and printing. Online quotes across Algeria."
+      "title": "Creative & Web Agency in Algiers and Batna | Pixel Creative Agency",
+      "description": "Websites from 39,000 DA, logos, photo shoots, weddings, illuminated signs and printing. Studios in Algiers and Batna, free quote within 24 h across Algeria."
     },
     "services": {
       "title": "Services: websites, logos, photo, signage, weddings",
@@ -65,8 +65,8 @@
       "description": "{category} made in the Pixel workshop. Delivery anywhere in Algeria, cash on delivery."
     },
     "product": {
-      "title": "{name} — Shop",
-      "description": "{name} by Pixel Creative Agency. Delivery anywhere in Algeria, cash on delivery."
+      "title": "{name} | Pixel Shop, delivery in Algeria",
+      "description": "{name} by Pixel Creative Agency, printed in Batna. Delivery to all 58 wilayas, cash on delivery."
     },
     "checkout": {
       "title": "Cart & checkout",
@@ -563,7 +563,7 @@
     "mostComplete": "Most complete"
   },
   "Photo": {
-    "eyebrow": "Pixel Photo Lab · Photo & video",
+    "eyebrow": "Pixel Photo Lab · Photographer & videographer in Algiers and Batna",
     "title": "Images that serve your",
     "titleAccent": "vision.",
     "lead": "Portraits, product shoots, video commercials and social content — in our equipped Batna studio or at your place.",
@@ -615,7 +615,7 @@
     }
   },
   "Design": {
-    "eyebrow": "Pixel Creative · Graphic design",
+    "eyebrow": "Pixel Creative · Logo & graphic design in Algeria",
     "title": "Turn your ideas into",
     "titleAccent": "striking visuals.",
     "lead": "Logo, guidelines, packaging, menus, social media: one consistent identity on every medium.",
@@ -646,10 +646,30 @@
       "cards": "Business cards",
       "social": "Social",
       "poster": "Poster"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Good to know.",
+      "price": {
+        "q": "How much does a logo cost in Algeria?",
+        "a": "It depends on the number of concepts, revisions and files delivered (logo only or a full brand guide). Describe your business in the quote form: you get a fixed price within 24 h."
+      },
+      "delay": {
+        "q": "How long does a logo or brand identity take?",
+        "a": "Allow a few days for the first logo concepts, a little longer for a full brand guide. The exact timeline is in your quote."
+      },
+      "files": {
+        "q": "Which files will I receive?",
+        "a": "Your logo as vector files (AI, PDF, SVG) for print and PNG for the web and social media, in colour, black and white and reversed."
+      },
+      "print": {
+        "q": "Can you print my materials too?",
+        "a": "Yes: business cards, flyers, menus, stickers, banners and packaging are printed in our Batna workshop and delivered anywhere in Algeria."
+      }
     }
   },
   "Wedding": {
-    "eyebrow": "Pixel Weddings · Wedding photo & film",
+    "eyebrow": "Pixel Weddings · Wedding photographer in Batna and Algiers",
     "title": "Every moment deserves to be remembered.",
     "lead": "Preparations, procession, reception: a team of 2 to 6 photographers and videographers, from FHD film to a 6K short film.",
     "heroAlt": "Bride and groom forehead to forehead",
@@ -715,10 +735,30 @@
       "procession": "Procession under the flares",
       "hands": "The bride's hands and ring",
       "groom": "The groom in front of the car"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Good to know.",
+      "price": {
+        "q": "How much does a wedding photographer cost?",
+        "a": "Our six packages range from 29,000 to 130,000 DA depending on the number of photographers (2 to 6), film quality (FHD, 4K or 6K), photobook, frames and drone."
+      },
+      "where": {
+        "q": "Do you travel outside Batna and Algiers?",
+        "a": "Yes, we cover weddings anywhere in Algeria. Any travel costs are shown in the quote."
+      },
+      "delivery": {
+        "q": "When do we receive the photos and film?",
+        "a": "Edited photos and the film are delivered on a USB drive, with the photobook and frames depending on your package. The delivery time is given when you book."
+      },
+      "booking": {
+        "q": "How do we book our date?",
+        "a": "Check your date with the form or on WhatsApp at 0770 69 69 82. Summer dates go fast: book several months ahead."
+      }
     }
   },
   "Dev": {
-    "eyebrow": "Pixel Development · Web & mobile",
+    "eyebrow": "Pixel Development · Website design in Algeria",
     "title": "Websites that",
     "titleAccent": "sell",
     "titleEnd": ", not just exist.",
@@ -794,7 +834,7 @@
     }
   },
   "Sound": {
-    "eyebrow": "Pixel Sounds · Audio production",
+    "eyebrow": "Pixel Sounds · Voice-over & jingles in Algeria",
     "title": "Sound,",
     "titleAccent": "made easy.",
     "lead": "Sound effects, voice-overs and original music for your commercials, reels, jingles and podcasts.",
@@ -826,10 +866,30 @@
       "title": "The sound people recognise before they see the logo.",
       "items": ["Radio & TV commercials", "Brand jingles", "Reels & social videos", "Podcasts & interviews"]
     },
-    "micAlt": "Studio microphone"
+    "micAlt": "Studio microphone",
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Good to know.",
+      "price": {
+        "q": "How much does a voice-over cost?",
+        "a": "A voice-over starts at 5,000 DA. The final price depends on script length, language and use (social media, radio, TV)."
+      },
+      "languages": {
+        "q": "Which languages do you record in?",
+        "a": "Darija, Arabic, French and English, with a male or female voice."
+      },
+      "formats": {
+        "q": "What format will I receive?",
+        "a": "High-quality WAV and MP3, mixed and ready for your video or broadcast."
+      },
+      "jingle": {
+        "q": "Can you create a jingle for my brand?",
+        "a": "Yes: original composition, arrangement, mixing and mastering for radio, TV and social media spots."
+      }
+    }
   },
   "Ads": {
-    "eyebrow": "Pixel Advertisement · Advertising & print",
+    "eyebrow": "Pixel Advertisement · Illuminated signs & printing in Algeria",
     "title": "Your brand,",
     "titleAccent": "large format.",
     "lead": "LED neon, signage, banners, roll-ups, shop-window graphics and prints in every size — to boost your visibility.",
@@ -880,6 +940,26 @@
       "submit": "Get my quote",
       "success": "Request sent! We'll call you back within 24 hours with a price.",
       "error": "Sending failed. Try again or message us on WhatsApp."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Good to know.",
+      "price": {
+        "q": "How much does an illuminated sign cost?",
+        "a": "It depends on size, material (Forex, Alucobond, PMMA), cut letters and LED lighting. Give the dimensions in the express quote: you get a price within 24 h."
+      },
+      "materials": {
+        "q": "Which material should I choose for my sign?",
+        "a": "Alucobond holds up well outdoors, PMMA (acrylic) gives a premium lit look, and Forex suits tighter budgets and indoor use."
+      },
+      "install": {
+        "q": "Do you install the sign?",
+        "a": "Yes, our team handles manufacturing and installation. For installation outside Batna and Algiers, the terms are set out in the quote."
+      },
+      "delivery": {
+        "q": "Do you deliver prints anywhere in Algeria?",
+        "a": "Yes: banners, roll-ups, stickers, flyers and business cards are delivered across Algeria."
+      }
     }
   },
   "Shop": {

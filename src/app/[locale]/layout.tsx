@@ -60,6 +60,17 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
   }
 }
 
+/** The services in the business's offer catalog (structured data), with their page. */
+const serviceCatalog = [
+  ['/design-graphique', 'Graphic design & logo'],
+  ['/developpement', 'Website & mobile app development'],
+  ['/photo-lab', 'Photo & video production'],
+  ['/mariage', 'Wedding photography & film'],
+  ['/publicite', 'Illuminated signs & printing'],
+  ['/sons', 'Voice-over & jingles'],
+  ['/tapini', 'NFC business cards'],
+] as const
+
 const openingHours = {
   '@type': 'OpeningHoursSpecification',
   dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
@@ -145,7 +156,16 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             priceRange: 'DZD',
             knowsLanguage: ['fr', 'ar', 'en'],
             contactPoint: { '@type': 'ContactPoint', telephone: site.whatsapp.e164, contactType: 'sales', availableLanguage: ['French', 'Arabic', 'English'] },
-            sameAs: Object.values(site.socials).map((s) => s.href),
+            sameAs: [...Object.values(site.socials).map((s) => s.href), site.mapsUrl],
+            knowsAbout: ['Graphic design', 'Logo design', 'Web development', 'E-commerce', 'Photography', 'Videography', 'Wedding photography', 'Illuminated signs', 'Printing', 'Voice-over', 'NFC business cards'],
+            hasOfferCatalog: {
+              '@type': 'OfferCatalog',
+              name: site.name,
+              itemListElement: serviceCatalog.map(([path, name]) => ({
+                '@type': 'Offer',
+                itemOffered: { '@type': 'Service', name, url: localizedUrl(locale, path), areaServed: { '@type': 'Country', name: 'Algeria' } },
+              })),
+            },
             openingHoursSpecification: openingHours,
             // The Algiers studio (no street address published yet).
             department: {
