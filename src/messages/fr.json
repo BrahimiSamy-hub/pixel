@@ -168,7 +168,15 @@
     "cookies": "Gérer les cookies",
     "mascotAlt": "La mascotte astronaute de Pixel",
     "hours": "Sam–Jeu · 9h–18h",
-    "appStore": "Télécharger sur l’App Store"
+    "appStore": "Télécharger sur l’App Store",
+    "appBanner": {
+      "eyebrow": "L’app Pixel",
+      "title": "Pixel dans votre poche.",
+      "text": "Votre carte digitale, vos devis et nos services, toujours à portée de main.",
+      "appStoreSmall": "Télécharger sur",
+      "googlePlaySmall": "Disponible sur",
+      "iconAlt": "Icône de l’application Pixel"
+    }
   },
   "Cookie": {
     "title": "Cookies",
@@ -429,9 +437,9 @@
       },
       "roles": {
         "owner": "Fondateur & gérant",
-        "photoLead": "Photographe, vidéaste & monteur · Responsable Pixel Photo Lab",
-        "productDeveloper": "Développeur & product designer · Responsable Pixel Development",
-        "soundDeveloper": "Développeur · Responsable Pixel Sounds"
+        "photoLead": "Photographe, vidéaste & monteur",
+        "productDeveloper": "Développeur",
+        "soundDeveloper": "Développeur"
       }
     },
     "tools": "Nos outils",
@@ -539,7 +547,14 @@
       "studio": "Nos studios",
       "days": "Samedi – jeudi",
       "time": "9h – 18h",
-      "map": "Voir le plan d'accès"
+      "map": "Voir le plan d'accès",
+      "teams": "Écrire au bon service",
+      "team": {
+        "commercial": "Devis & partenariats",
+        "pub": "Design graphique & impression",
+        "photo": "Pixel Photo Lab",
+        "dev": "Pixel Development"
+      }
     },
     "faq": {
       "title": "Avant de nous écrire.",
@@ -1468,5 +1483,6 @@
     "contact": "Nous écrire",
     "popular": "Ou filez vers :",
     "mascotAlt": "La mascotte astronaute de Pixel, perdue dans l'espace"
-  }
+  },
+  "AppBar": {"subtitle": "Gratuit · sur Google Play", "view": "Voir", "close": "Fermer"}
 }

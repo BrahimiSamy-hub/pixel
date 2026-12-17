@@ -3,6 +3,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { Archivo, Barlow_Condensed, Readex_Pro } from 'next/font/google'
 import { notFound } from 'next/navigation'
+import { AndroidAppBar } from '@/components/layout/android-app-bar'
 import { ClientProviders } from '@/components/layout/client-providers'
 import { getWilayas } from '@/lib/delivery'
 import { ConsentAndAnalytics } from '@/components/layout/cookie-consent'
@@ -26,7 +27,7 @@ const barlow = Barlow_Condensed({ subsets: ['latin'], weight: ['500', '600', '70
 const readex = Readex_Pro({ subsets: ['arabic', 'latin'], variable: '--font-readex', display: 'swap', preload: false })
 
 /** Only these namespaces are serialised to the browser for client components. */
-const clientNamespaces = ['Common', 'Nav', 'LocaleNames', 'Cookie', 'Portfolio', 'Contact', 'Shop', 'Product', 'Checkout', 'Wedding', 'Ads'] as const
+const clientNamespaces = ['Common', 'Nav', 'LocaleNames', 'Cookie', 'Portfolio', 'Contact', 'Shop', 'Product', 'Checkout', 'Wedding', 'Ads', 'AppBar'] as const
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -49,7 +50,10 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
     robots: { index: true, follow: true },
     // Safari on iPhone shows the Smart App Banner ("Open" / "Get") for the Pixel app.
     itunes: { appId: site.apps.ios.id },
-    appLinks: { ios: { url: site.apps.ios.url, app_store_id: site.apps.ios.id, app_name: site.name } },
+    appLinks: {
+      ios: { url: site.apps.ios.url, app_store_id: site.apps.ios.id, app_name: site.name },
+      android: { package: site.apps.android.package, url: site.apps.android.url, app_name: site.name },
+    },
     icons: {
       // Generated from the brand symbol by scripts/brand-icons.mjs.
       icon: [
@@ -108,6 +112,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
         <NextIntlClientProvider messages={clientMessages}>
           <ContactProvider value={contact}>
           <RouteTheme>
+            <AndroidAppBar />
             <Header contact={contact} />
             <main id="main" className="flex-1">
               {children}

@@ -1,9 +1,10 @@
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
+import appIcon from '@/assets/brand/pixel-app-icon.png'
 import astronaut from '@/assets/astro.png'
 import logo from '@/assets/brand/pixel-logo-dark.svg'
-import { AppleIcon, FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from '@/components/ui/brand-icons'
+import { AppleIcon, FacebookIcon, GooglePlayIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from '@/components/ui/brand-icons'
 import { ButtonLink } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { Link } from '@/i18n/navigation'
@@ -25,6 +26,42 @@ function FooterHeading({ children }: { children: React.ReactNode }) {
   return <h2 className="mb-2 text-label text-orange">{children}</h2>
 }
 
+function StoreBadge({ href, small, store, Icon }: { href: string; small: string; store: string; Icon: typeof AppleIcon }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${small} ${store}`}
+      className="flex min-h-14 items-center gap-3 border border-line bg-ink px-4 text-white transition-colors hover:border-orange hover:text-orange"
+    >
+      <Icon size={24} />
+      <span className="flex flex-col leading-tight">
+        <span className="text-[0.6875rem] text-mist">{small}</span>
+        <span className="text-lg font-bold tracking-[-0.01em]">{store}</span>
+      </span>
+    </a>
+  )
+}
+
+function AppBanner() {
+  const t = useTranslations('Footer.appBanner')
+  return (
+    <div className="flex flex-wrap items-center gap-x-8 gap-y-6 border border-line bg-ink-2 p-6 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)] md:p-8">
+      <Image src={appIcon} alt={t('iconAlt')} sizes="80px" className="size-16 shrink-0 rounded-2xl md:size-20" />
+      <div className="flex min-w-0 flex-[1_1_16rem] flex-col gap-1.5">
+        <p className="text-label text-orange">{t('eyebrow')}</p>
+        <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-white [font-stretch:112%] md:text-3xl">{t('title')}</h2>
+        <p className="text-[0.9375rem] leading-relaxed text-lavender">{t('text')}</p>
+      </div>
+      <div className="flex flex-wrap gap-3">
+        <StoreBadge href={site.apps.ios.url} small={t('appStoreSmall')} store="App Store" Icon={AppleIcon} />
+        <StoreBadge href={site.apps.android.url} small={t('googlePlaySmall')} store="Google Play" Icon={GooglePlayIcon} />
+      </div>
+    </div>
+  )
+}
+
 /** `contact`: set in the ERP dashboard (getContact). */
 export function Footer({ contact }: { contact: Contact }) {
   const t = useTranslations('Footer')
@@ -35,6 +72,13 @@ export function Footer({ contact }: { contact: Contact }) {
 
   return (
     <footer className="mt-auto">
+      {/* App banner: straddles the top edge of the footer, half over the page and half over the CTA band. */}
+      <div className="relative">
+        <div aria-hidden className="brand-fill absolute inset-x-0 top-1/2 bottom-0 bg-orange" />
+        <Container className="relative">
+          <AppBanner />
+        </Container>
+      </div>
       {/* CTA band: a full flame aplat (the sub-brand gradient on service pages), with an amber P symbol bleeding off the edge. */}
       <section className="brand-fill relative overflow-hidden bg-orange text-ink">
         <div aria-hidden className="absolute -inset-e-16 -top-24 aspect-[0.886] w-[34rem] bg-amber clip-mark" />
@@ -92,15 +136,6 @@ export function Footer({ contact }: { contact: Contact }) {
                 </li>
               ))}
             </ul>
-            <a
-              href={site.apps.ios.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-11 items-center gap-2.5 self-start border border-line bg-ink-2 px-4 text-sm font-semibold text-white hover:border-orange hover:text-orange"
-            >
-              <AppleIcon size={17} />
-              {t('appStore')}
-            </a>
           </div>
 
           <nav aria-labelledby="footer-studios" className="flex-[1_1_11rem]">

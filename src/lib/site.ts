@@ -2,7 +2,14 @@ export const site = {
   name: 'Pixel Creative Agency',
   url: 'https://pixelcreativeagency.net',
   /** Fallback only: the email shown is set in the ERP dashboard (getContactEmail). */
-  email: 'pixel.agency05@gmail.com',
+  email: 'contact@pixelcreativeagency.net',
+  /** One mailbox per team, listed on the contact page (the main one is `email`, set in the dashboard). */
+  teamEmails: [
+    { key: 'commercial', email: 'commercial@pixelcreativeagency.net', tone: 'orange' },
+    { key: 'pub', email: 'pub@pixelcreativeagency.net', tone: 'enseigne' },
+    { key: 'photo', email: 'photolab@pixelcreativeagency.net', tone: 'photo' },
+    { key: 'dev', email: 'developpement@pixelcreativeagency.net', tone: 'dev' },
+  ],
   // One number for calls and WhatsApp.
   phone: { display: '0770 69 69 82', href: 'tel:+213770696982', e164: '+213770696982' },
   whatsapp: { display: '0770 69 69 82', href: 'https://wa.me/213770696982', e164: '+213770696982' },
@@ -30,9 +37,10 @@ export const site = {
     tiktok: { href: 'https://www.tiktok.com/@pixel.creativeagency', handle: '@pixel.creativeagency' },
     facebook: { href: 'https://www.facebook.com/pixel.lab.3110', handle: 'pixel.lab' },
   },
-  /** The Pixel app on the App Store (Smart App Banner, App Links, MobileApplication structured data). */
+  /** The Pixel app on the stores (footer banner, Smart App Banner, App Links, MobileApplication structured data). */
   apps: {
     ios: { id: '6832631315', url: 'https://apps.apple.com/app/pixel-creative-agency/id6832631315', minOs: '16.4' },
+    android: { package: 'com.PixelCreativeAgency.app', url: 'https://play.google.com/store/apps/details?id=com.PixelCreativeAgency.app' },
   },
   gaId: 'G-86F35330NS',
   privacyUpdatedAt: '2026-11-13',

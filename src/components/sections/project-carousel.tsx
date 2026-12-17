@@ -53,7 +53,7 @@ const projectVisuals = {
 const projectDestinations: Record<ProjectId, Record<Device, string>> = {
   pixelApp: {
     web: 'https://pixelcreativeagency.net',
-    android: 'https://pixelcreativeagency.net',
+    android: site.apps.android.url,
     ios: site.apps.ios.url,
   },
   wasla: {

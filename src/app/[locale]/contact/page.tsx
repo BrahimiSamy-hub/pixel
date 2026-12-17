@@ -7,9 +7,11 @@ import { Container } from '@/components/ui/container'
 import { Faq } from '@/components/ui/faq'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { cn } from '@/lib/cn'
 import { getContact } from '@/lib/content'
 import { staticPageMetadata } from '@/lib/seo'
-import { studioList } from '@/lib/studios'
+import { site } from '@/lib/site'
+import { studioList, toneClasses } from '@/lib/studios'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/contact'>) {
   const { locale } = await params
@@ -68,6 +70,19 @@ export default async function ContactPage({ params }: PageProps<'/[locale]/conta
               <span className="text-lg font-semibold break-all">{contact.email}</span>
             </span>
           </a>
+          <div className="flex flex-col gap-3 rounded-card border border-line bg-ink-2 p-6">
+            <span className="text-label text-mist">{t('aside.teams')}</span>
+            <ul className="flex flex-col gap-3">
+              {site.teamEmails.map((team) => (
+                <li key={team.key} className="flex flex-col gap-0.5">
+                  <span className={cn('text-sm font-semibold', toneClasses[team.tone].text)}>{t(`aside.team.${team.key}`)}</span>
+                  <a href={`mailto:${team.email}`} className="break-all text-[0.9375rem] text-lavender hover:text-white">
+                    {team.email}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="flex flex-col gap-4 rounded-card border border-line bg-ink-2 p-6">
             <div className="flex items-center gap-4.5">
               <HexIcon>

@@ -168,7 +168,15 @@
     "cookies": "إدارة ملفات تعريف الارتباط",
     "mascotAlt": "تميمة Pixel، رائد الفضاء",
     "hours": "السبت–الخميس · ⁦9:00–18:00⁩",
-    "appStore": "حمّله من App Store"
+    "appStore": "حمّله من App Store",
+    "appBanner": {
+      "eyebrow": "تطبيق Pixel",
+      "title": "Pixel في جيبك.",
+      "text": "بطاقتك الرقمية وطلبات عروض الأسعار وخدماتنا، دائماً في متناول يدك.",
+      "appStoreSmall": "حمّله من",
+      "googlePlaySmall": "متوفر على",
+      "iconAlt": "أيقونة تطبيق Pixel"
+    }
   },
   "Cookie": {
     "title": "ملفات تعريف الارتباط",
@@ -429,9 +437,9 @@
       },
       "roles": {
         "owner": "المؤسس والمسيّر",
-        "photoLead": "مصور فوتوغرافي، مصور فيديو ومونتير · مسؤول Pixel Photo Lab",
-        "productDeveloper": "مطور ومصمم منتجات · مسؤول Pixel Development",
-        "soundDeveloper": "مطور · مسؤول Pixel Sounds"
+        "photoLead": "مصور فوتوغرافي، مصور فيديو ومونتير",
+        "productDeveloper": "مطور",
+        "soundDeveloper": "مطور"
       }
     },
     "tools": "أدواتنا",
@@ -539,7 +547,14 @@
       "studio": "استوديوهاتنا",
       "days": "السبت – الخميس",
       "time": "⁦9:00 – 18:00⁩",
-      "map": "عرض خريطة الوصول"
+      "map": "عرض خريطة الوصول",
+      "teams": "راسل القسم المناسب",
+      "team": {
+        "commercial": "عروض الأسعار والشراكات",
+        "pub": "التصميم الجرافيكي والطباعة",
+        "photo": "Pixel Photo Lab",
+        "dev": "Pixel Development"
+      }
     },
     "faq": {
       "title": "قبل أن تراسلنا.",
@@ -1468,5 +1483,6 @@
     "contact": "راسلنا",
     "popular": "أو توجّه إلى:",
     "mascotAlt": "تميمة Pixel، رائد فضاء تائه في الفضاء"
-  }
+  },
+  "AppBar": {"subtitle": "مجاني · على Google Play", "view": "عرض", "close": "إغلاق"}
 }

@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.PixelCreativeAgency.app",
+      "sha256_cert_fingerprints": [
+        "02:98:2B:67:8B:21:C4:51:AC:86:A5:FC:EC:35:B6:46:8F:BA:D1:A7:04:E0:64:DE:5F:4B:BA:6D:92:17:A3:F0",
+        "B3:AA:D2:0B:5A:A1:EF:2A:A9:65:B3:FD:9B:D1:E9:20:B3:8C:3D:F2:02:C5:90:25:E0:0C:BD:32:CE:ED:DD:4F"
+      ]
+    }
+  }
+]

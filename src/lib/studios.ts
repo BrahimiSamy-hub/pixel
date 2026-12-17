@@ -134,3 +134,7 @@ export const studios: Record<StudioKey, Studio> = {
 }
 
 export const studioList = studioKeys.map((k) => studios[k])
+
+/** Order of the services on the home page (01 · Nos services) and the Services page. */
+const featuredOrder: StudioKey[] = ['ads', 'design', 'photo', 'dev', 'wedding', 'sound', 'tapini']
+export const studioListFeatured = featuredOrder.map((k) => studios[k])

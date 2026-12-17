@@ -17,7 +17,7 @@ import { Price } from '@/components/ui/price'
 import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/cn'
 import { staticPageMetadata } from '@/lib/seo'
-import { serviceThemeClass, studioList, toneClasses, type StudioKey } from '@/lib/studios'
+import { serviceThemeClass, studioListFeatured, toneClasses, type StudioKey } from '@/lib/studios'
 import { getPriceSheets } from '@/lib/price-sheets'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/services'>) {
@@ -54,7 +54,7 @@ export default async function ServicesPage({ params }: PageProps<'/[locale]/serv
     <>
       <PageHero crumbs={[{ label: tAll('Nav.services') }]} title={t('title')} accent={t('titleAccent')} lead={t('lead')} className="border-b border-line pb-14 md:pb-20">
         <ul className="mt-3 flex flex-wrap gap-2.5">
-          {studioList.map((s) => (
+          {studioListFeatured.map((s) => (
             <li key={s.key}>
               <a href={`#${s.key}`} className="flex min-h-11 items-center gap-2.5 rounded-full border border-line bg-ink-2 px-4.5 text-[0.9375rem] hover:border-line-strong">
                 <HexDot tone={s.tone} className="h-2.75 w-2.5" />
@@ -66,7 +66,7 @@ export default async function ServicesPage({ params }: PageProps<'/[locale]/serv
       </PageHero>
 
       <Container>
-        {studioList.map((s, i) => {
+        {studioListFeatured.map((s, i) => {
           const image = images[s.key]
           const alt = image.alt(tAll)
           return (
@@ -77,7 +77,7 @@ export default async function ServicesPage({ params }: PageProps<'/[locale]/serv
                 serviceThemeClass[s.tone],
                 'flex scroll-mt-6 flex-wrap items-center gap-x-16 gap-y-12 py-14 md:py-24',
                 i % 2 === 1 && 'flex-wrap-reverse md:flex-row-reverse',
-                i < studioList.length - 1 && 'border-b border-line',
+                i < studioListFeatured.length - 1 && 'border-b border-line',
               )}
             >
               <div className="relative aspect-4/3 min-w-0 flex-[1_1_28.75rem] overflow-hidden rounded-card bg-ink-2">

@@ -23,9 +23,8 @@ import { cn } from '@/lib/cn'
 import { formatDecimal, formatNumber } from '@/lib/format'
 import { staticPageMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
-import { ProjectCarousel } from '@/components/sections/project-carousel'
 import { ServiceLogo } from '@/components/sections/service-logo'
-import { serviceThemeClass, studioList, studios, toneClasses, type StudioKey } from '@/lib/studios'
+import { serviceThemeClass, studioList, studioListFeatured, studios, toneClasses, type StudioKey } from '@/lib/studios'
 import type { PortfolioSub } from '@/data/portfolio'
 import { getPriceSheets } from '@/lib/price-sheets'
 
@@ -131,7 +130,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         <Container>
           <SectionHeader index="01" eyebrow={t('studios.eyebrow')} title={t('studios.title')} aside={t('studios.lead')} />
           <ol className="border-b border-line">
-            {studioList.map((s, i) => (
+            {studioListFeatured.map((s, i) => (
               <li key={s.key} className="border-t border-line">
                 <Link href={s.href} className={cn('group flex flex-wrap items-center gap-x-10 gap-y-5 py-7 text-white', serviceThemeClass[s.tone])}>
                   <span className={cn('flex-[0_0_3rem] font-mono text-lg font-bold tracking-widest', toneClasses[s.tone].text)}>{String(i + 1).padStart(2, '0')}</span>
@@ -204,47 +203,6 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           </div>
         </Container>
       </section>
-
-      <ProjectCarousel
-        dir={locale === 'ar' ? 'rtl' : 'ltr'}
-        copy={{
-          label: t('projectsCarousel.label'),
-          carouselRole: t('projectsCarousel.carouselRole'),
-          previous: t('projectsCarousel.previous'),
-          next: t('projectsCarousel.next'),
-          pagination: t('projectsCarousel.pagination'),
-          slideLabel: t('projectsCarousel.slideLabel'),
-          pause: t('projectsCarousel.pause'),
-          play: t('projectsCarousel.play'),
-          projects: {
-            pixelApp: {
-              eyebrow: t('projectsCarousel.pixelApp.eyebrow'),
-              brand: 'Pixel Creative Agency',
-              title: t('projectsCarousel.pixelApp.title'),
-              text: t('projectsCarousel.pixelApp.text'),
-              cta: { web: t('projectsCarousel.pixelApp.cta'), android: t('projectsCarousel.pixelApp.cta'), ios: t('projectsCarousel.pixelApp.ctaIos') },
-            },
-            wasla: {
-              eyebrow: t('projectsCarousel.wasla.eyebrow'),
-              brand: 'Wasla Network',
-              title: t('projectsCarousel.wasla.title'),
-              text: t('projectsCarousel.wasla.text'),
-              cta: {
-                web: t('projectsCarousel.wasla.cta.web'),
-                android: t('projectsCarousel.wasla.cta.android'),
-                ios: t('projectsCarousel.wasla.cta.ios'),
-              },
-            },
-            dzEcommerce: {
-              eyebrow: t('projectsCarousel.dzEcommerce.eyebrow'),
-              brand: 'DZ Ecommerce',
-              title: t('projectsCarousel.dzEcommerce.title'),
-              text: t('projectsCarousel.dzEcommerce.text'),
-              cta: { web: t('projectsCarousel.dzEcommerce.cta'), android: t('projectsCarousel.dzEcommerce.cta'), ios: t('projectsCarousel.dzEcommerce.cta') },
-            },
-          },
-        }}
-      />
 
       {/* Process: big numerals, the first filled, the rest outlined. */}
       <section className="section-y">
