@@ -1,13 +1,13 @@
 // SHARED CATALOG: source of truth lives in the website repo (pixel/src/shared/catalog).
 // The mobile app gets a copy with `npm run sync:catalog`; edit here, never in the app copy.
 /**
- * Pixel Photo Lab: "Build Your Project" from "Photography_Video.pdf": 6 main services, their
+ * Pixel Photo Lab: "Build Your Project" from "Photography_Video.pdf": 4 main services, their
  * categories, the questions each one needs, and add-ons shown only where relevant.
  * No prices in the doc: everything is on quote.
  */
 import { l, type L10n, type QuoteLine, type Lang } from './core'
 
-export type PhotoServiceId = 'photography' | 'videography' | 'social' | 'photoEdit' | 'videoEdit' | 'design'
+export type PhotoServiceId = 'photography' | 'videography' | 'social' | 'studio'
 
 type Choice = { id: string; label: L10n }
 
@@ -23,9 +23,9 @@ export type FieldDef = {
 export type PhotoService = {
   id: PhotoServiceId
   label: L10n
-  icon: 'camera-outline' | 'videocam-outline' | 'phone-portrait-outline' | 'color-wand-outline' | 'film-outline' | 'brush-outline'
+  icon: 'camera-outline' | 'videocam-outline' | 'phone-portrait-outline' | 'aperture-outline'
   categories: readonly (Choice & { hint?: L10n })[]
-  /** Several categories can be picked (editing and design lists); one otherwise. */
+  /** Several categories can be picked; one otherwise. */
   multiCategory?: boolean
   fields: readonly FieldDef[]
 }
@@ -113,76 +113,22 @@ export const photoServices: readonly PhotoService[] = [
     ],
   },
   {
-    id: 'photoEdit',
-    label: l('Retouche photo', 'Photo editing & retouching', 'تعديل الصور'),
-    icon: 'color-wand-outline',
+    id: 'studio',
+    label: l('Location studio', 'Studio rental', 'كراء الاستوديو'),
+    icon: 'aperture-outline',
     categories: [
-      c('beauty', 'Retouche beauté', 'Beauty retouching', 'تنقيح التجميل'),
-      c('skin', 'Retouche de peau', 'Skin retouching', 'تنقيح البشرة'),
-      c('product', 'Retouche produit', 'Product retouching', 'تنقيح المنتجات'),
-      c('background', 'Détourage', 'Background removal', 'إزالة الخلفية'),
-      c('manipulation', 'Photomontage', 'Photo manipulation', 'تركيب الصور'),
-      c('color', 'Correction couleur', 'Colour correction', 'تصحيح الألوان'),
-      c('fashion', 'Retouche mode', 'Fashion retouching', 'تنقيح الموضة'),
-      c('restoration', 'Restauration de photos anciennes', 'Old photo restoration', 'ترميم الصور القديمة'),
+      { ...c('photo', 'Shooting photo', 'Photo shoot', 'جلسة تصوير'), hint: l('Portrait, produit, mode', 'Portrait, product, fashion', 'بورتريه، منتجات، موضة') },
+      { ...c('video', 'Tournage vidéo', 'Video shoot', 'تصوير فيديو'), hint: l('Pub, clip, interview', 'Ad, music video, interview', 'إعلان، كليب، مقابلة') },
+      { ...c('podcast', 'Podcast', 'Podcast', 'بودكاست'), hint: l('Enregistrement audio et vidéo', 'Audio and video recording', 'تسجيل صوتي ومرئي') },
+      { ...c('content', 'Contenu réseaux sociaux', 'Social media content', 'محتوى مواقع التواصل'), hint: l('Reels, TikTok, stories', 'Reels, TikTok, stories', 'ريلز، تيك توك، ستوري') },
     ],
-    multiCategory: true,
     fields: [
-      n('photos', 'Nombre de photos', 'Number of photos', 'عدد الصور'),
-      { id: 'level', label: l('Niveau de retouche', 'Retouching level', 'مستوى التنقيح'), kind: 'choice', options: [c('basic', 'Basique', 'Basic', 'أساسي'), c('advanced', 'Avancé', 'Advanced', 'متقدم')] },
-      { id: 'format', label: l('Format de livraison', 'Delivery format', 'صيغة التسليم'), kind: 'multi', options: [c('jpg', 'JPG', 'JPG', 'JPG'), c('png', 'PNG', 'PNG', 'PNG'), c('tiff', 'TIFF', 'TIFF', 'TIFF')] },
-      txt('style', 'Style souhaité', 'Editing style', 'الأسلوب المطلوب'),
-    ],
-  },
-  {
-    id: 'videoEdit',
-    label: l('Montage & post-production', 'Video editing & post-production', 'المونتاج وما بعد الإنتاج'),
-    icon: 'film-outline',
-    categories: [
-      c('basic', 'Montage basique', 'Basic editing', 'مونتاج أساسي'),
-      c('pro', 'Montage professionnel', 'Professional editing', 'مونتاج احترافي'),
-      c('cinematic', 'Montage cinématique', 'Cinematic editing', 'مونتاج سينمائي'),
-      c('correction', 'Correction colorimétrique', 'Colour correction', 'تصحيح الألوان'),
-      c('grading', 'Étalonnage', 'Colour grading', 'تدرج الألوان'),
-      c('motion', 'Motion design', 'Motion graphics', 'موشن جرافيك'),
-      c('logo', 'Animation de logo', 'Logo animation', 'تحريك الشعار'),
-      c('vfx', 'Effets visuels (VFX)', 'Visual effects (VFX)', 'مؤثرات بصرية'),
-      c('sound', 'Sound design', 'Sound design', 'تصميم صوتي'),
-      c('audio', 'Montage audio', 'Audio editing', 'تعديل الصوت'),
-      c('subtitles', 'Sous-titres', 'Subtitles & captions', 'الترجمة'),
-    ],
-    multiCategory: true,
-    fields: [
-      n('videos', 'Nombre de vidéos', 'Number of videos', 'عدد الفيديوهات'),
-      txt('raw', 'Durée des rushes', 'Raw footage length', 'مدة اللقطات الخام'),
-      txt('final', 'Durée finale', 'Final video length', 'المدة النهائية'),
-      txt('style', 'Style de montage', 'Editing style', 'أسلوب المونتاج'),
-      { id: 'subtitles', label: l('Langue des sous-titres', 'Subtitle language', 'لغة الترجمة'), kind: 'multi', options: [c('ar', 'Arabe', 'Arabic', 'العربية'), c('fr', 'Français', 'French', 'الفرنسية'), c('en', 'Anglais', 'English', 'الإنجليزية')] },
-      yes('grading', 'Étalonnage', 'Colour grading', 'تدرج الألوان'),
-      yes('motion', 'Motion design', 'Motion graphics', 'موشن جرافيك'),
-    ],
-  },
-  {
-    id: 'design',
-    label: l('Design graphique', 'Graphic design', 'التصميم الغرافيكي'),
-    icon: 'brush-outline',
-    categories: [
-      c('logo', 'Logo', 'Logo design', 'تصميم الشعار'),
-      c('identity', 'Identité de marque', 'Brand identity', 'الهوية البصرية'),
-      c('social', 'Visuels réseaux sociaux', 'Social media designs', 'تصاميم مواقع التواصل'),
-      c('posters', 'Affiches publicitaires', 'Advertising posters', 'ملصقات إشهارية'),
-      c('flyers', 'Flyers & brochures', 'Flyers & brochures', 'مطويات وكتيبات'),
-      c('cards', 'Cartes de visite', 'Business cards', 'بطاقات الزيارة'),
-      c('menu', 'Menus', 'Menu design', 'تصميم القوائم'),
-      c('packaging', 'Packaging', 'Packaging design', 'تصميم التغليف'),
-      c('banner', 'Bannières', 'Banner design', 'تصميم اللافتات'),
-    ],
-    multiCategory: true,
-    fields: [
-      n('designs', 'Nombre de créations', 'Number of designs', 'عدد التصاميم'),
-      txt('size', 'Dimensions ou formats', 'Sizes or formats', 'المقاسات أو الصيغ'),
-      yes('guidelines', 'Charte graphique disponible', 'Brand guidelines available', 'دليل الهوية متوفر'),
-      yes('content', 'Contenu prêt', 'Content ready', 'المحتوى جاهز'),
+      { id: 'duration', label: l('Durée de location', 'Rental duration', 'مدة الكراء'), kind: 'choice', options: [c('1h', '1 h', '1 h', '1 سا'), c('2h', '2 h', '2 h', '2 سا'), c('half', 'Demi-journée', 'Half day', 'نصف يوم'), c('day', 'Journée', 'Full day', 'يوم كامل')] },
+      txt('date', 'Date souhaitée', 'Preferred date', 'التاريخ المفضل'),
+      n('people', 'Nombre de personnes', 'Number of people', 'عدد الأشخاص'),
+      { id: 'background', label: l('Fond', 'Background', 'الخلفية'), kind: 'choice', options: [c('white', 'Blanc', 'White', 'أبيض'), c('black', 'Noir', 'Black', 'أسود'), c('green', 'Fond vert', 'Green screen', 'شاشة خضراء'), c('color', 'Couleur', 'Coloured', 'ملون')] },
+      yes('equipment', 'Matériel inclus (lumières, trépieds)', 'Equipment included (lights, tripods)', 'المعدات مشمولة (إضاءة، حوامل)'),
+      yes('operator', 'Avec photographe ou technicien', 'With photographer or technician', 'مع مصور أو تقني'),
     ],
   },
 ]
@@ -193,16 +139,15 @@ export const addOns: readonly (Choice & { hint: L10n; for: readonly PhotoService
   { ...c('models', 'Mannequins', 'Professional models', 'عارضون محترفون'), hint: l('Hommes / femmes', 'Male / female', 'رجال / نساء'), for: ['photography', 'videography', 'social'] },
   { ...c('makeup', 'Maquilleuse', 'Makeup artist', 'خبيرة تجميل'), hint: l('Maquillage professionnel', 'Professional makeup', 'مكياج احترافي'), for: ['photography', 'videography', 'social'] },
   { ...c('hair', 'Coiffeur·se', 'Hair stylist', 'مصفف شعر'), hint: l('Coiffure', 'Hair styling', 'تصفيف الشعر'), for: ['photography', 'videography', 'social'] },
-  { ...c('studio', 'Studio pro', 'Professional studio', 'استوديو احترافي'), hint: l('Location de studio', 'Studio rental', 'كراء الاستوديو'), for: ['photography', 'videography', 'social'] },
   { ...c('photographer', 'Photographe supplémentaire', 'Extra photographer', 'مصور إضافي'), hint: l('Un photographe en plus', 'An additional photographer', 'مصور إضافي'), for: ['photography'] },
   { ...c('videographer', 'Vidéaste supplémentaire', 'Extra videographer', 'مصور فيديو إضافي'), hint: l('Un vidéaste en plus', 'An additional videographer', 'مصور فيديو إضافي'), for: ['videography'] },
   { ...c('hours', 'Heures supplémentaires', 'Extra shooting hours', 'ساعات تصوير إضافية'), hint: l('Séance prolongée', 'Extended shooting time', 'جلسة ممددة'), for: ['photography', 'videography'] },
   { ...c('location', 'Lieu supplémentaire', 'Extra location', 'مكان إضافي'), hint: l('Un lieu de tournage en plus', 'An additional shooting location', 'مكان تصوير إضافي'), for: ['photography', 'videography', 'social'] },
   { ...c('props', 'Décor & accessoires', 'Props & decorations', 'ديكور وإكسسوارات'), hint: l('Mise en scène créative', 'Creative set design', 'تصميم مشهد إبداعي'), for: ['photography', 'videography', 'social'] },
   { ...c('lighting', 'Éclairage pro', 'Professional lighting', 'إضاءة احترافية'), hint: l('Matériel et installation', 'Equipment and setup', 'المعدات والتركيب'), for: ['photography', 'videography', 'social'] },
-  { ...c('voiceover', 'Voix off', 'Voice-over', 'تعليق صوتي'), hint: l('Enregistrement professionnel', 'Professional recording', 'تسجيل احترافي'), for: ['videography', 'videoEdit', 'social'] },
+  { ...c('voiceover', 'Voix off', 'Voice-over', 'تعليق صوتي'), hint: l('Enregistrement professionnel', 'Professional recording', 'تسجيل احترافي'), for: ['videography', 'social'] },
   { ...c('script', 'Écriture de script', 'Script writing', 'كتابة السيناريو'), hint: l('Développement créatif', 'Creative script development', 'تطوير إبداعي'), for: ['videography', 'social'] },
-  { ...c('urgent', 'Livraison urgente', 'Urgent delivery', 'تسليم مستعجل'), hint: l('Priorité', 'Priority delivery', 'أولوية'), for: ['photography', 'videography', 'social', 'photoEdit', 'videoEdit', 'design'] },
+  { ...c('urgent', 'Livraison urgente', 'Urgent delivery', 'تسليم مستعجل'), hint: l('Priorité', 'Priority delivery', 'أولوية'), for: ['photography', 'videography', 'social'] },
   { ...c('raw', 'Fichiers bruts', 'Raw files', 'الملفات الخام'), hint: l('Photos et vidéos originales', 'Original photos and videos', 'الصور والفيديوهات الأصلية'), for: ['photography', 'videography'] },
 ]
 
@@ -263,11 +208,13 @@ export function formatValue(f: FieldDef, v: FieldValue | undefined, lang: Lang, 
 }
 
 export function photoLines(s: PhotoState, lang: Lang): QuoteLine[] {
-  const lines: QuoteLine[] = s.services.map((id) => {
-    const svc = photoServices.find((x) => x.id === id)!
+  // Saved drafts can hold services that were since removed: skip them.
+  const lines: QuoteLine[] = s.services.flatMap((id) => {
+    const svc = photoServices.find((x) => x.id === id)
+    if (!svc) return []
     const cats = s.answers[id]?.categories ?? []
     const detail = svc.categories.filter((c) => cats.includes(c.id)).map((c) => c.label[lang]).join(', ')
-    return { label: svc.label[lang], detail: detail || undefined, amount: null }
+    return [{ label: svc.label[lang], detail: detail || undefined, amount: null }]
   })
   for (const a of addOnsFor(s.services)) if (s.addOns.includes(a.id)) lines.push({ label: a.label[lang], amount: null })
   return lines
@@ -275,7 +222,8 @@ export function photoLines(s: PhotoState, lang: Lang): QuoteLine[] {
 
 export function photoAnswers(s: PhotoState, lang: Lang, yesNo: [string, string]) {
   return s.services.flatMap((id) => {
-    const svc = photoServices.find((x) => x.id === id)!
+    const svc = photoServices.find((x) => x.id === id)
+    if (!svc) return []
     const a = s.answers[id]
     return fieldsFor(svc, a?.categories ?? []).map((f) => ({ label: `${svc.label[lang]} · ${f.label[lang]}`, value: formatValue(f, a?.values[f.id], lang, yesNo) }))
   })
