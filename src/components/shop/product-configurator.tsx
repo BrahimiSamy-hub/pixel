@@ -66,7 +66,7 @@ export function ProductConfigurator({ product, isNew }: { product: ConfigurableP
                     aria-pressed={i === variantIndex}
                     className={cn('relative block size-20 overflow-hidden rounded-2xl border-2', i === variantIndex ? 'border-orange' : 'border-line')}
                   >
-                    <Image src={v.image} alt="" fill sizes="80px" className="object-cover" />
+                    <Image src={v.image} alt={`${product.name} – ${v.name}`} fill sizes="80px" className="object-cover" />
                   </button>
                 </li>
               ) : null,

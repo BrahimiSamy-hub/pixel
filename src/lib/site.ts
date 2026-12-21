@@ -15,7 +15,7 @@ export const site = {
   whatsapp: { display: '0770 69 69 82', href: 'https://wa.me/213770696982', e164: '+213770696982' },
   foundingYear: 2018,
   // Studios in Algiers and Batna; Batna is the registered address used in structured data.
-  address: { city: 'Batna', region: 'Batna', country: 'DZ' },
+  address: { city: 'Batna', region: 'Batna', postalCode: '05000', country: 'DZ' },
   geo: { latitude: 35.5541, longitude: 6.1731 },
   // The Batna studio's Google Maps place (Google Business Profile).
   mapsUrl: 'https://www.google.com/maps?cid=17454329220955425276',

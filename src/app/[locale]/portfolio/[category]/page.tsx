@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/portfoli
     getTranslations({ locale, namespace: 'Portfolio.categories' }),
   ])
   const name = tPortfolio(category)
-  return pageMetadata({ locale, path: `/portfolio/${category}`, title: t('title', { category: name }), description: t('description', { category: name }) })
+  return pageMetadata({ locale, path: `/portfolio/${category}`, title: t(`titles.${category}`), description: t(`descriptions.${category}`, { category: name }) })
 }
 
 export default async function Page({ params }: PageProps<'/[locale]/portfolio/[category]'>) {

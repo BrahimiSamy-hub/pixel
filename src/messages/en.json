@@ -2,7 +2,7 @@
   "Metadata": {
     "app": {
       "title": "Pixel mobile app: instant quotes and digital card",
-      "description": "Pixel Creative Agency’s free app for iPhone and Android: instant quotes for logos, printing, signs, weddings, photo, web and NFC, plus your digital business card."
+      "description": "Pixel’s free app for iPhone and Android: instant quotes for logos, printing, signs, weddings, photo, web and NFC, plus your digital business card."
     },
     "default": {
       "title": "Pixel Creative Agency — Creative agency in Algeria",
@@ -25,8 +25,20 @@
       "description": "Banners, menus, posters, roll-ups, websites, signs, photo and video: the work of Pixel Creative Agency, service by service."
     },
     "portfolioCategory": {
-      "title": "{category} — Portfolio",
-      "description": "{category} projects by Pixel Creative Agency, a creative agency in Algeria."
+      "titles": {
+        "events": "Weddings & events portfolio: photo and video",
+        "creative": "Graphic design portfolio: logos, print, packaging",
+        "photo": "Photo & video portfolio: products, food, portraits",
+        "dev": "Websites & apps portfolio in Algeria",
+        "enseigne": "Illuminated signs & LED neon portfolio"
+      },
+      "descriptions": {
+        "events": "Weddings, engagements and events photographed and filmed by Pixel Events in Batna, Algiers and across Algeria: full galleries and films.",
+        "creative": "Logos, brand identities, packaging, menus and social media posts designed by Pixel Creative for brands in Algiers, Batna and across Algeria.",
+        "photo": "Product photos, food photography, portraits and videos shot by Pixel Photo Lab in our Algiers and Batna studios.",
+        "dev": "Showcase websites, e-commerce stores, landing pages and mobile apps built by Pixel Development for Algerian businesses.",
+        "enseigne": "Illuminated signs, cut letters, PMMA light boxes and LED neon made and installed by Pixel Enseigne in Batna, Algiers and across Algeria."
+      }
     },
     "contact": {
       "title": "Contact — free quote within 24 hours",
@@ -41,11 +53,11 @@
       "description": "Logo design, brand identity, restaurant menus, flyers, packaging and social media visuals. Online quotes, printing from 1,800 DA/m²."
     },
     "wedding": {
-      "title": "Wedding photographer & videographer in Algiers and Batna",
+      "title": "Wedding photographer & videographer in Algiers & Batna",
       "description": "Six wedding packages from 29,000 to 130,000 DA: 2 to 6 photographers, FHD, 4K or 6K editing, photobook, frames and drone. Build your package online."
     },
     "dev": {
-      "title": "Website, e-commerce & mobile app development in Algeria",
+      "title": "Website & mobile app development in Algeria",
       "description": "Showcase websites from 39,000 DA, landing pages from 5,000 DA, e-commerce stores at 2,000 DA / month, POS, mobile apps, ERP/CRM and AI. Online quote."
     },
     "devQuote": {
@@ -65,12 +77,12 @@
       "description": "Canvas posters, frames, board games and neon made in the Pixel workshop. 2-day delivery, cash on delivery."
     },
     "shopCategory": {
-      "title": "{category} — Shop",
-      "description": "{category} made in the Pixel workshop. Delivery anywhere in Algeria, cash on delivery."
+      "title": "{category}: online shop, delivery in Algeria",
+      "description": "{category} made in the Pixel workshop in Batna. Delivery to all 58 wilayas in 2 days, cash on delivery. Order online in a few clicks."
     },
     "product": {
-      "title": "{name} | Pixel Shop, delivery in Algeria",
-      "description": "{name} by Pixel Creative Agency, printed in Batna. Delivery to all 58 wilayas, cash on delivery."
+      "title": "{name} – delivery in Algeria",
+      "description": "{name} by Pixel Creative Agency, printed in our Batna workshop. Delivery to all 58 wilayas in 2 days, cash on delivery."
     },
     "checkout": {
       "title": "Cart & checkout",
@@ -78,10 +90,10 @@
     },
     "blog": {
       "title": "Creative blog — tips & trends",
-      "description": "Tips, trends and guides on photography, design and the web in Algeria."
+      "description": "Prices, tips and practical guides on photography, design, signage and website creation in Algeria, from the Pixel team in Algiers and Batna."
     },
     "testimonials": {
-      "title": "Client testimonials",
+      "title": "Client reviews & testimonials: Pixel Creative Agency",
       "description": "Rated 4.8/5 from 34 Google reviews: what our clients say about Pixel Creative Agency, in Algiers, Batna and across Algeria."
     },
     "city": {
@@ -89,15 +101,15 @@
       "description": "Pixel Creative Agency works in {city}: website design, logos, photo shoots, illuminated signs, printing and weddings. Free online quote."
     },
     "terms": {
-      "title": "Terms of use",
-      "description": "The terms of use of the Pixel Creative Agency website."
+      "title": "Terms of use of the Pixel website",
+      "description": "Terms of use of the Pixel Creative Agency website: quotes, shop orders, delivery, cash on delivery and responsibilities."
     },
     "privacy": {
-      "title": "Privacy policy",
-      "description": "How Pixel Creative Agency collects, uses and protects your personal data."
+      "title": "Privacy policy and personal data",
+      "description": "How Pixel Creative Agency collects, uses and protects your personal data: quote forms, orders, cookies and your rights."
     },
     "werewolf": {
-      "title": "Werewolf game rules",
+      "title": "Werewolf card game: rules and roles",
       "description": "The rules of The Werewolves of Millers Hollow and the roles of the card game sold in the Pixel shop."
     },
     "notFound": {

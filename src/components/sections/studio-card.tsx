@@ -19,7 +19,7 @@ export function StudioCard({ studio, index }: { studio: Studio; index: number })
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
           src={studio.image}
-          alt=""
+          alt={`${t(`${studio.key}.name`)} – ${t(`${studio.key}.category`)}`}
           fill
           sizes="(min-width: 1280px) 420px, (min-width: 768px) 50vw, 100vw"
           placeholder="blur"

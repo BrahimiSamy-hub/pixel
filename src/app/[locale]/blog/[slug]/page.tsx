@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/blog/[sl
   const post = getPost(slug)
   if (!post) return {}
   const c = post.copy[locale]
-  const meta = pageMetadata({ locale, path: `/blog/${slug}`, title: c.title, description: c.excerpt })
+  const meta = pageMetadata({ locale, path: `/blog/${slug}`, title: c.seoTitle ?? c.title, description: c.excerpt })
   return { ...meta, openGraph: { ...meta.openGraph, type: 'article', publishedTime: post.date } }
 }
 

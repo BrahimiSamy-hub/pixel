@@ -37,17 +37,18 @@ const staticPaths: Array<{ path: string; priority: number; changeFrequency: Meta
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [categories, products, portfolioCategories] = await Promise.all([getCategories(), getProducts(), getPortfolioCategoriesWithWork()])
-  const now = new Date()
+  // A real date or none: a lastmod that is always 'now' teaches Google to ignore it.
+  const postDates = new Map(posts.map((p) => [`/blog/${p.slug}`, new Date(p.date)]))
 
-  const paths = [
-    ...staticPaths.map((p) => ({ ...p, lastModified: now })),
-    ...portfolioCategories.map((c) => ({ path: `/portfolio/${c}`, priority: 0.6, changeFrequency: 'monthly' as const, lastModified: now })),
-    ...categories.map((c) => ({ path: `/boutique/${c._id}`, priority: 0.6, changeFrequency: 'weekly' as const, lastModified: now })),
+  const paths: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; lastModified?: Date }> = [
+    ...staticPaths.map((p) => ({ ...p, lastModified: postDates.get(p.path) })),
+    ...portfolioCategories.map((c) => ({ path: `/portfolio/${c}`, priority: 0.6, changeFrequency: 'monthly' as const })),
+    ...categories.map((c) => ({ path: `/boutique/${c._id}`, priority: 0.6, changeFrequency: 'weekly' as const })),
     ...products.map((p) => ({
       path: `/product/${p._id}`,
       priority: 0.6,
       changeFrequency: 'weekly' as const,
-      lastModified: p.createdAt ? new Date(p.createdAt) : now,
+      lastModified: p.createdAt ? new Date(p.createdAt) : undefined,
     })),
   ]
 
@@ -55,7 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return paths.flatMap(({ path, priority, changeFrequency, lastModified }) =>
     routing.locales.map((locale) => ({
       url: localizedUrl(locale, path),
-      lastModified,
+      ...(lastModified && { lastModified }),
       changeFrequency,
       priority,
       alternates: { languages: languageAlternates(path) },

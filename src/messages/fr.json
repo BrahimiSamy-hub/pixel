@@ -2,7 +2,7 @@
   "Metadata": {
     "app": {
       "title": "Application mobile Pixel : devis et carte digitale",
-      "description": "L’app gratuite de Pixel Creative Agency sur iPhone et Android : devis instantanés pour logo, impression, enseignes, mariage, photo, web et NFC, et votre carte de visite digitale."
+      "description": "L’app gratuite Pixel sur iPhone et Android : devis instantanés (logo, impression, enseignes, mariage, photo, web, NFC) et votre carte de visite digitale."
     },
     "default": {
       "title": "Pixel Creative Agency — Agence de communication en Algérie",
@@ -10,7 +10,7 @@
     },
     "home": {
       "title": "Agence de communication à Alger et Batna | Pixel Creative Agency",
-      "description": "Sites web dès 39 000 DA, logos, shooting photo, mariages, enseignes lumineuses et impression. Studios à Alger et Batna, devis gratuit sous 24 h partout en Algérie."
+      "description": "Sites web dès 39 000 DA, logos, shooting photo, mariages, enseignes lumineuses et impression. Studios à Alger et Batna, devis gratuit sous 24 h."
     },
     "services": {
       "title": "Services : site web, logo, photo, enseignes, mariage",
@@ -25,8 +25,20 @@
       "description": "Bâches, menus, affiches, roll-ups, sites web, enseignes, photo et vidéo : les réalisations de Pixel Creative Agency, service par service."
     },
     "portfolioCategory": {
-      "title": "{category} — Portfolio",
-      "description": "Réalisations {category} de Pixel Creative Agency, agence créative en Algérie."
+      "titles": {
+        "events": "Portfolio mariages & événements : photo et vidéo",
+        "creative": "Portfolio design graphique : logos, print, packaging",
+        "photo": "Portfolio photo & vidéo : produits, food, portraits",
+        "dev": "Portfolio sites web & applications en Algérie",
+        "enseigne": "Portfolio enseignes lumineuses & néons LED"
+      },
+      "descriptions": {
+        "events": "Mariages, fiançailles et événements filmés et photographiés par Pixel Events à Batna, Alger et dans toute l'Algérie : galeries complètes et films.",
+        "creative": "Logos, identités visuelles, packaging, menus et publications réseaux sociaux réalisés par Pixel Creative pour des marques à Alger, Batna et partout en Algérie.",
+        "photo": "Photos de produits, photographie culinaire, portraits et vidéos tournés par Pixel Photo Lab dans nos studios d'Alger et de Batna.",
+        "dev": "Sites vitrines, boutiques e-commerce, landing pages et applications mobiles développés par Pixel Development pour des entreprises algériennes.",
+        "enseigne": "Enseignes lumineuses, lettres découpées, boîtiers PMMA et néons LED fabriqués et posés par Pixel Enseigne à Batna, Alger et dans toute l'Algérie."
+      }
     },
     "contact": {
       "title": "Contact — devis gratuit sous 24 h",
@@ -45,11 +57,11 @@
       "description": "Six packs mariage de 29 000 à 130 000 DA : 2 à 6 photographes, montage FHD, 4K ou 6K, photobook, cadres et drone. Composez votre pack en ligne."
     },
     "dev": {
-      "title": "Création de site web, e-commerce & application mobile en Algérie",
+      "title": "Création de site web & application mobile en Algérie",
       "description": "Site vitrine dès 39 000 DA, landing page dès 5 000 DA, boutique e-commerce 2 000 DA / mois, caisse POS, applications mobiles, ERP/CRM et IA. Devis en ligne."
     },
     "devQuote": {
-      "title": "Devis site web, e-commerce & application mobile en Algérie",
+      "title": "Devis site web & application mobile en Algérie",
       "description": "Composez votre demande de devis en 4 étapes : site vitrine, boutique e-commerce, application mobile, caisse POS, ERP ou IA. Réponse sous 24 h."
     },
     "sound": {
@@ -65,12 +77,12 @@
       "description": "Posters sur toile, cadres, jeux de société et néons créés à l'atelier Pixel. Livraison en 2 jours, paiement à la livraison."
     },
     "shopCategory": {
-      "title": "{category} — Boutique",
-      "description": "{category} créés à l'atelier Pixel. Livraison partout en Algérie, paiement à la livraison."
+      "title": "{category} : boutique en ligne, livraison en Algérie",
+      "description": "{category} créés à l'atelier Pixel à Batna. Livraison dans les 58 wilayas en 2 jours, paiement à la livraison. Commandez en ligne en quelques clics."
     },
     "product": {
-      "title": "{name} | Boutique Pixel, livraison en Algérie",
-      "description": "{name} par Pixel Creative Agency, imprimé à Batna. Livraison dans les 58 wilayas, paiement à la livraison."
+      "title": "{name} – livraison en Algérie",
+      "description": "{name} par Pixel Creative Agency, imprimé dans notre atelier de Batna. Livraison dans les 58 wilayas en 2 jours, paiement à la livraison."
     },
     "checkout": {
       "title": "Panier & paiement",
@@ -78,10 +90,10 @@
     },
     "blog": {
       "title": "Blog créatif — conseils & tendances",
-      "description": "Conseils, tendances et guides sur la photographie, le design et le web en Algérie."
+      "description": "Prix, conseils et guides pratiques sur la photo, le design, les enseignes et la création de site web en Algérie, par l'équipe Pixel d'Alger et Batna."
     },
     "testimonials": {
-      "title": "Témoignages clients",
+      "title": "Avis clients et témoignages : Pixel Creative Agency",
       "description": "Note de 4,8/5 sur 34 avis Google : ce que nos clients disent de Pixel Creative Agency, à Alger, Batna et partout en Algérie."
     },
     "city": {
@@ -90,11 +102,11 @@
     },
     "terms": {
       "title": "Conditions générales d'utilisation",
-      "description": "Les conditions générales d'utilisation du site Pixel Creative Agency."
+      "description": "Conditions générales d'utilisation du site Pixel Creative Agency : devis, commandes de la boutique, livraison, paiement à la livraison et responsabilités."
     },
     "privacy": {
       "title": "Politique de confidentialité",
-      "description": "Comment Pixel Creative Agency collecte, utilise et protège vos données personnelles."
+      "description": "Comment Pixel Creative Agency collecte, utilise et protège vos données personnelles : formulaires de devis, commandes, cookies et vos droits."
     },
     "werewolf": {
       "title": "Règles du jeu Loup-Garou",
@@ -997,7 +1009,7 @@
       "neons": "Sur commande"
     },
     "categoryLead": {
-      "posters": "Toile, cadre, PMAA ou papier autocollant — vos héros, vos films et vos artistes préférés, en plusieurs formats.",
+      "posters": "Toile, cadre, PMMA ou papier autocollant — vos héros, vos films et vos artistes préférés, en plusieurs formats.",
       "games": "Des jeux de société pour vos soirées entre amis, imprimés sur cartes waterproof.",
       "neons": "Votre texte, votre logo, vos couleurs : chaque néon LED est conçu à la demande."
     },

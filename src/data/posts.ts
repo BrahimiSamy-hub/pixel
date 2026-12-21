@@ -6,13 +6,16 @@ import logo4 from '@/assets/portfolio/logo/logo4.jpg'
 import redBox from '@/assets/portfolio/product/product1.jpg'
 import elriadh from '@/assets/signs/elriadh.jpg'
 import groom from '@/assets/portfolio/wedding/wedding3.jpg'
+import beleghni from '@/assets/portfolio/landingPage/BeleghniMockup.jpg'
+import lavilla from '@/assets/signs/lavilla.jpg'
 
 /**
  * Blog articles. Written for the questions clients ask before a quote; each one links to the
  * service (and landing page) it is about. Prices quoted are the ones on the service pages.
  */
 export type PostSection = { h: string; p: string[]; list?: string[] }
-export type PostCopy = { title: string; excerpt: string; sections: PostSection[]; cta: string }
+/** `seoTitle`: a shorter title for Google when the article's own one would be cut off. */
+export type PostCopy = { title: string; seoTitle?: string; excerpt: string; sections: PostSection[]; cta: string }
 export type PostCategory = 'photo' | 'wedding' | 'web' | 'design'
 
 export type Post = {
@@ -27,6 +30,367 @@ export type Post = {
 }
 
 export const posts: Post[] = [
+  {
+    slug: 'prix-site-web-algerie',
+    category: 'web',
+    service: 'dev',
+    date: '2026-12-21',
+    image: beleghni,
+    href: '/developpement/devis',
+    copy: {
+      fr: {
+        title: 'Combien coûte un site web en Algérie en 2026 ?',
+        excerpt: 'Site vitrine, landing page, boutique en ligne ou site sur mesure : les vrais prix en dinars, ce qui est inclus et les coûts qu\'on oublie.',
+        sections: [
+          {
+            h: 'Le prix dépend d\'abord du type de site',
+            p: [
+              'Avant de comparer des devis, il faut savoir ce que l\'on achète. Un site vitrine présente votre entreprise, une landing page sert une campagne publicitaire, une boutique en ligne vend vos produits, et un site sur mesure répond à un besoin que les solutions prêtes à l\'emploi ne couvrent pas. Les prix ci-dessous sont nos tarifs de départ, affichés sur notre page Développement.',
+            ],
+          },
+          {
+            h: 'Site vitrine : à partir de 39 000 DA',
+            p: [
+              'C\'est le site de 5 à 10 pages que la plupart des entreprises demandent : accueil, services, à propos, contact. Chez Pixel, il comprend le design responsive, le formulaire de contact, WhatsApp et Google Maps, le nom de domaine et l\'hébergement pendant un an, et trois mois de maintenance.',
+              'Si vous voulez modifier vous-même vos textes et vos photos, ajoutez un tableau de bord d\'administration pour 16 000 DA. Après la première année, comptez 5 000 DA par an pour l\'hébergement et 3 000 DA par an pour le domaine.',
+            ],
+          },
+          {
+            h: 'Landing page : à partir de 5 000 DA',
+            p: [
+              'Une seule page pensée pour transformer les visiteurs de vos publicités Facebook, Instagram ou TikTok en clients : un message clair, un formulaire de commande ou de contact, et le suivi Meta Pixel et Google Analytics pour savoir ce que rapporte chaque dinar dépensé en publicité.',
+            ],
+          },
+          {
+            h: 'Boutique en ligne : 2 000 DA par mois',
+            p: [
+              'Pour vendre en ligne sans payer de développement, notre boutique fonctionne en abonnement mensuel : catalogue avec variantes et stocks, commandes avec paiement à la livraison, sociétés de livraison intégrées pour envoyer dans toutes les wilayas. L\'hébergement et les mises à jour sont compris. L\'application mobile de gestion s\'ajoute pour 3 000 DA par mois ; le nom de domaine n\'est pas inclus, nous vous guidons pour l\'obtenir.',
+            ],
+          },
+          {
+            h: 'Sur mesure : sur devis',
+            p: [
+              'Un site e-commerce avec vos propres fonctionnalités (B2B, multi-vendeurs, abonnements), une application mobile Android et iOS ou un logiciel de gestion se chiffrent après un échange sur votre projet. Le code et les données vous appartiennent.',
+            ],
+          },
+          {
+            h: 'Les coûts qu\'on oublie souvent',
+            p: ['Un devis bas peut cacher des dépenses qui arrivent plus tard. Vérifiez qui paie :'],
+            list: [
+              'le domaine et l\'hébergement chaque année, après la première',
+              'les photos de vos produits ou de vos locaux',
+              'les textes, en français et en arabe',
+              'la maintenance et les mises à jour de sécurité',
+              'la publicité pour faire venir les premiers visiteurs',
+            ],
+          },
+          {
+            h: 'Exemple : un site vitrine la première année',
+            p: [
+              'Un site vitrine avec tableau de bord coûte 39 000 + 16 000 = 55 000 DA la première année, domaine, hébergement et trois mois de maintenance compris. Les années suivantes, il reste 8 000 DA par an (5 000 DA d\'hébergement et 3 000 DA de domaine).',
+              'Pour votre projet, le plus simple est de composer votre devis en ligne : choisissez une offre et ses options, le prix s\'affiche et nous vous répondons sous 24 h.',
+            ],
+          },
+        ],
+        cta: 'Composer mon devis site web',
+      },
+      en: {
+        title: 'How much does a website cost in Algeria in 2026?',
+        excerpt: 'Showcase site, landing page, online store or custom build: real prices in dinars, what is included and the costs people forget.',
+        sections: [
+          {
+            h: 'The price depends first on the kind of site',
+            p: [
+              'Before comparing quotes, know what you are buying. A showcase site presents your business, a landing page supports an ad campaign, an online store sells your products, and a custom site answers a need ready-made tools do not cover. The prices below are our starting rates, shown on our Development page.',
+            ],
+          },
+          {
+            h: 'Showcase website: from 39,000 DA',
+            p: [
+              'This is the 5 to 10 page site most businesses ask for: home, services, about, contact. At Pixel it includes responsive design, a contact form, WhatsApp and Google Maps, the domain name and hosting for one year, and three months of maintenance.',
+              'To edit your own texts and photos, add an admin dashboard for 16,000 DA. After the first year, count 5,000 DA a year for hosting and 3,000 DA a year for the domain.',
+            ],
+          },
+          {
+            h: 'Landing page: from 5,000 DA',
+            p: [
+              'A single page built to turn visitors from your Facebook, Instagram or TikTok ads into customers: a clear message, an order or contact form, and Meta Pixel and Google Analytics tracking so you know what each dinar of advertising brings back.',
+            ],
+          },
+          {
+            h: 'Online store: 2,000 DA a month',
+            p: [
+              'To sell online without paying for development, our store runs on a monthly subscription: a catalogue with variants and stock, cash-on-delivery orders, and built-in delivery companies to ship to every wilaya. Hosting and updates are included. The management mobile app is 3,000 DA a month extra; the domain name is not included, and we guide you to get one.',
+            ],
+          },
+          {
+            h: 'Custom builds: on quote',
+            p: [
+              'An e-commerce site with your own features (B2B, multi-vendor, subscriptions), an Android and iOS app or management software is priced after a talk about your project. The code and the data belong to you.',
+            ],
+          },
+          {
+            h: 'Costs people often forget',
+            p: ['A low quote can hide expenses that come later. Check who pays for:'],
+            list: [
+              'the domain and hosting every year after the first',
+              'photos of your products or premises',
+              'the texts, in French and Arabic',
+              'maintenance and security updates',
+              'advertising to bring in the first visitors',
+            ],
+          },
+          {
+            h: 'Example: a showcase site in its first year',
+            p: [
+              'A showcase site with an admin dashboard costs 39,000 + 16,000 = 55,000 DA in the first year, with the domain, hosting and three months of maintenance included. In the following years it is 8,000 DA a year (5,000 DA hosting and 3,000 DA domain).',
+              'For your own project, the easiest way is to build your quote online: pick an offer and its options, the price appears, and we reply within 24 hours.',
+            ],
+          },
+        ],
+        cta: 'Build my website quote',
+      },
+      ar: {
+        title: 'كم تكلفة موقع إلكتروني في الجزائر سنة 2026؟',
+        excerpt: 'موقع تعريفي، صفحة هبوط، متجر إلكتروني أو موقع حسب الطلب: الأسعار الحقيقية بالدينار، وما يشمله السعر، والتكاليف التي ننساها.',
+        sections: [
+          {
+            h: 'السعر يتوقف أولًا على نوع الموقع',
+            p: [
+              'قبل مقارنة عروض الأسعار، اعرف ما الذي تشتريه. الموقع التعريفي يقدّم مؤسستك، وصفحة الهبوط تخدم حملة إشهارية، والمتجر الإلكتروني يبيع منتجاتك، والموقع حسب الطلب يلبّي حاجة لا تغطيها الحلول الجاهزة. الأسعار أدناه هي أسعارنا الابتدائية المعروضة في صفحة التطوير.',
+            ],
+          },
+          {
+            h: 'موقع تعريفي: ابتداءً من 39 000 دج',
+            p: [
+              'هو الموقع من 5 إلى 10 صفحات الذي تطلبه أغلب المؤسسات: الرئيسية، الخدمات، من نحن، الاتصال. لدى Pixel يشمل تصميمًا متجاوبًا ونموذج اتصال وواتساب وخرائط Google، واسم النطاق والاستضافة لمدة سنة، وثلاثة أشهر من الصيانة.',
+              'إذا أردت تعديل نصوصك وصورك بنفسك، أضف لوحة تحكم بـ 16 000 دج. بعد السنة الأولى، احسب 5 000 دج سنويًا للاستضافة و3 000 دج سنويًا للنطاق.',
+            ],
+          },
+          {
+            h: 'صفحة هبوط: ابتداءً من 5 000 دج',
+            p: [
+              'صفحة واحدة مصممة لتحويل زوار إعلاناتك على فيسبوك وإنستغرام وتيك توك إلى زبائن: رسالة واضحة، ونموذج طلب أو اتصال، وتتبع Meta Pixel وGoogle Analytics لتعرف ما يعود به كل دينار تنفقه على الإشهار.',
+            ],
+          },
+          {
+            h: 'متجر إلكتروني: 2 000 دج شهريًا',
+            p: [
+              'للبيع عبر الإنترنت دون دفع تكاليف التطوير، يعمل متجرنا باشتراك شهري: كتالوج بالمتغيرات والمخزون، وطلبات بالدفع عند الاستلام، وشركات توصيل مدمجة للإرسال إلى كل الولايات. الاستضافة والتحديثات مشمولة. تطبيق التسيير على الجوال يضاف بـ 3 000 دج شهريًا؛ اسم النطاق غير مشمول ونرشدك للحصول عليه.',
+            ],
+          },
+          {
+            h: 'حسب الطلب: بعرض سعر',
+            p: [
+              'متجر إلكتروني بخصائصك الخاصة (B2B، متعدد البائعين، اشتراكات)، أو تطبيق Android وiOS، أو برنامج تسيير، يُسعَّر بعد نقاش حول مشروعك. الشيفرة والبيانات ملك لك.',
+            ],
+          },
+          {
+            h: 'تكاليف ننساها غالبًا',
+            p: ['قد يخفي عرض سعر منخفض نفقات تأتي لاحقًا. تأكد من يدفع:'],
+            list: [
+              'النطاق والاستضافة كل سنة بعد الأولى',
+              'صور منتجاتك أو محلك',
+              'النصوص بالفرنسية والعربية',
+              'الصيانة وتحديثات الأمان',
+              'الإشهار لجلب الزوار الأوائل',
+            ],
+          },
+          {
+            h: 'مثال: موقع تعريفي في سنته الأولى',
+            p: [
+              'موقع تعريفي مع لوحة تحكم يكلف 39 000 + 16 000 = 55 000 دج في السنة الأولى، مع النطاق والاستضافة وثلاثة أشهر من الصيانة. في السنوات التالية يبقى 8 000 دج سنويًا (5 000 دج للاستضافة و3 000 دج للنطاق).',
+              'لمشروعك، الأسهل أن تُركّب عرض سعرك عبر الإنترنت: اختر العرض وخياراته، يظهر السعر، ونرد عليك خلال 24 ساعة.',
+            ],
+          },
+        ],
+        cta: 'ركّب عرض سعر موقعي',
+      },
+    },
+  },
+  {
+    slug: 'prix-enseigne-lumineuse-algerie',
+    category: 'design',
+    service: 'enseigne',
+    date: '2026-12-20',
+    image: lavilla,
+    href: '/publicite',
+    copy: {
+      fr: {
+        title: 'Prix d\'une enseigne lumineuse en Algérie : le calcul au m²',
+        seoTitle: 'Prix d\'une enseigne lumineuse en Algérie au m²',
+        excerpt: 'Forex, Alucobond, PMMA, autocollant et LED : nos tarifs au mètre carré, un exemple de calcul et ce qui fait varier le prix final.',
+        sections: [
+          {
+            h: 'Le principe : un prix au m² selon la matière',
+            p: [
+              'Le prix d\'une enseigne se calcule d\'abord sur sa surface : largeur × hauteur, multipliée par le prix au m² de la matière choisie. On ajoute ensuite l\'éclairage LED, puis la fabrication et la pose, qui dépendent de chaque façade.',
+            ],
+          },
+          {
+            h: 'Nos tarifs par matière',
+            p: ['Voici les prix au m² affichés dans notre simulateur d\'enseigne :'],
+            list: [
+              'Forex blanc 5 mm : 2 500 DA / m²',
+              'Forex blanc 8 mm : 3 500 DA / m²',
+              'Forex blanc 10 mm : 4 000 DA / m²',
+              'Forex noir 10 mm : 4 500 DA / m²',
+              'Alucobond 5 mm : 5 000 DA / m² (31 coloris)',
+              'Alucobond 5 mm grand format 150 × 300 cm : 5 500 DA / m²',
+              'PMMA (plexiglas) 2,8 mm : 7 000 DA / m² (15 coloris)',
+              'Autocollant de découpe : 2 400 DA / m²',
+            ],
+          },
+          {
+            h: 'L\'éclairage LED',
+            p: [
+              'L\'éclairage se compte en modules LED de 7,5 × 2 cm : 50 DA le module blanc, 60 DA le module rouge, rose, bleu, vert ou jaune. Le nombre de modules dépend de la taille des lettres et de la luminosité voulue ; nous le calculons sur la maquette.',
+            ],
+          },
+          {
+            h: 'Exemple de calcul',
+            p: [
+              'Un panneau en Alucobond de 3 m × 1 m fait 3 m², soit 3 × 5 000 = 15 000 DA de matière. Avec, par exemple, 60 modules LED blancs (60 × 50 = 3 000 DA), on arrive à 18 000 DA avant les lettres découpées, la structure et la pose.',
+              'Ce calcul donne un ordre de grandeur : le devis final est confirmé par Pixel après la maquette.',
+            ],
+          },
+          {
+            h: 'Ce qui fait varier le prix final',
+            p: ['Deux enseignes de même taille peuvent avoir des prix différents selon :'],
+            list: [
+              'les lettres découpées ou en relief plutôt qu\'un simple panneau',
+              'un boîtier lumineux en PMMA plutôt qu\'un éclairage par l\'avant',
+              'la structure métallique nécessaire sur la façade',
+              'la hauteur de pose et le matériel pour y accéder',
+              'le déplacement si l\'enseigne est posée hors de Batna ou d\'Alger',
+            ],
+          },
+          {
+            h: 'Obtenir un prix exact',
+            p: [
+              'Sur notre page Publicité, le simulateur affiche votre nom sur la matière, la couleur et les proportions choisies, et estime le prix. Envoyez-nous vos dimensions et une photo de la façade : vous recevez un devis sous 24 h. Pour choisir la matière, lisez aussi notre guide Forex, Alucobond, PMMA ou néon LED.',
+            ],
+          },
+        ],
+        cta: 'Estimer mon enseigne',
+      },
+      en: {
+        title: 'Illuminated sign prices in Algeria: the per-m² calculation',
+        seoTitle: 'Illuminated sign prices in Algeria per m²',
+        excerpt: 'Forex, Alucobond, PMMA, vinyl and LED: our prices per square metre, a worked example and what changes the final price.',
+        sections: [
+          {
+            h: 'The principle: a price per m² by material',
+            p: [
+              'A sign is first priced on its surface: width × height, multiplied by the price per m² of the chosen material. Then come the LED lighting, and the making and installation, which depend on each shopfront.',
+            ],
+          },
+          {
+            h: 'Our prices by material',
+            p: ['These are the prices per m² shown in our sign estimator:'],
+            list: [
+              'White Forex 5 mm: 2,500 DA / m²',
+              'White Forex 8 mm: 3,500 DA / m²',
+              'White Forex 10 mm: 4,000 DA / m²',
+              'Black Forex 10 mm: 4,500 DA / m²',
+              'Alucobond 5 mm: 5,000 DA / m² (31 colours)',
+              'Alucobond 5 mm large sheet 150 × 300 cm: 5,500 DA / m²',
+              'PMMA (acrylic) 2.8 mm: 7,000 DA / m² (15 colours)',
+              'Cut vinyl: 2,400 DA / m²',
+            ],
+          },
+          {
+            h: 'LED lighting',
+            p: [
+              'Lighting is counted in 7.5 × 2 cm LED modules: 50 DA per white module, 60 DA per red, pink, blue, green or yellow module. The number of modules depends on the letter size and the brightness you want; we work it out on the mock-up.',
+            ],
+          },
+          {
+            h: 'A worked example',
+            p: [
+              'A 3 m × 1 m Alucobond panel is 3 m², so 3 × 5,000 = 15,000 DA of material. With, for example, 60 white LED modules (60 × 50 = 3,000 DA), that makes 18,000 DA before cut letters, the frame and installation.',
+              'This gives an order of magnitude: Pixel confirms the final quote after the mock-up.',
+            ],
+          },
+          {
+            h: 'What changes the final price',
+            p: ['Two signs of the same size can cost differently depending on:'],
+            list: [
+              'cut or raised letters rather than a flat panel',
+              'a PMMA light box rather than front lighting',
+              'the metal frame the shopfront needs',
+              'the installation height and the equipment to reach it',
+              'travel if the sign is installed outside Batna or Algiers',
+            ],
+          },
+          {
+            h: 'Getting an exact price',
+            p: [
+              'On our Advertising page, the estimator shows your name on the chosen material, colour and proportions, and estimates the price. Send us your dimensions and a photo of the shopfront: you get a quote within 24 hours. To choose the material, also read our Forex, Alucobond, PMMA or LED neon guide.',
+            ],
+          },
+        ],
+        cta: 'Estimate my sign',
+      },
+      ar: {
+        title: 'سعر اللافتة المضيئة في الجزائر: الحساب بالمتر المربع',
+        excerpt: 'فوركس، ألوكوبوند، PMMA، لاصق وLED: أسعارنا للمتر المربع، ومثال حساب، وما يغيّر السعر النهائي.',
+        sections: [
+          {
+            h: 'المبدأ: سعر للمتر المربع حسب المادة',
+            p: [
+              'يُحسب سعر اللافتة أولًا على مساحتها: العرض × الارتفاع، مضروبًا في سعر المتر المربع للمادة المختارة. ثم تضاف الإضاءة LED، ثم الصنع والتركيب اللذان يتوقفان على كل واجهة.',
+            ],
+          },
+          {
+            h: 'أسعارنا حسب المادة',
+            p: ['هذه أسعار المتر المربع المعروضة في محاكي اللافتات لدينا:'],
+            list: [
+              'فوركس أبيض 5 مم: 2 500 دج / م²',
+              'فوركس أبيض 8 مم: 3 500 دج / م²',
+              'فوركس أبيض 10 مم: 4 000 دج / م²',
+              'فوركس أسود 10 مم: 4 500 دج / م²',
+              'ألوكوبوند 5 مم: 5 000 دج / م² (31 لونًا)',
+              'ألوكوبوند 5 مم مقاس كبير 150 × 300 سم: 5 500 دج / م²',
+              'PMMA (بليكسيغلاس) 2.8 مم: 7 000 دج / م² (15 لونًا)',
+              'لاصق مقطوع: 2 400 دج / م²',
+            ],
+          },
+          {
+            h: 'الإضاءة LED',
+            p: [
+              'تُحسب الإضاءة بوحدات LED مقاس 7.5 × 2 سم: 50 دج للوحدة البيضاء، و60 دج للوحدة الحمراء أو الوردية أو الزرقاء أو الخضراء أو الصفراء. يتوقف عدد الوحدات على حجم الحروف والإضاءة المطلوبة، ونحسبه على التصميم.',
+            ],
+          },
+          {
+            h: 'مثال حساب',
+            p: [
+              'لوحة ألوكوبوند 3 م × 1 م مساحتها 3 م²، أي 3 × 5 000 = 15 000 دج من المادة. مع 60 وحدة LED بيضاء مثلًا (60 × 50 = 3 000 دج)، نصل إلى 18 000 دج قبل الحروف المقطوعة والهيكل والتركيب.',
+              'هذا الحساب يعطي فكرة عن الميزانية: تؤكد Pixel عرض السعر النهائي بعد التصميم.',
+            ],
+          },
+          {
+            h: 'ما يغيّر السعر النهائي',
+            p: ['قد يختلف سعر لافتتين بنفس المقاس حسب:'],
+            list: [
+              'الحروف المقطوعة أو البارزة بدل لوحة بسيطة',
+              'علبة مضيئة من PMMA بدل إضاءة أمامية',
+              'الهيكل المعدني الذي تحتاجه الواجهة',
+              'ارتفاع التركيب والمعدات اللازمة للوصول إليه',
+              'التنقل إذا رُكّبت اللافتة خارج باتنة أو الجزائر العاصمة',
+            ],
+          },
+          {
+            h: 'الحصول على سعر دقيق',
+            p: [
+              'في صفحة الإشهار، يعرض المحاكي اسمك على المادة واللون والأبعاد المختارة ويقدّر السعر. أرسل لنا المقاسات وصورة للواجهة: يصلك عرض سعر خلال 24 ساعة. ولاختيار المادة، اقرأ أيضًا دليلنا: فوركس أو ألوكوبوند أو PMMA أو نيون LED.',
+            ],
+          },
+        ],
+        cta: 'قدّر سعر لافتتي',
+      },
+    },
+  },
   {
     slug: 'choisir-photographe-mariage-algerie',
     category: 'wedding',
@@ -174,6 +538,7 @@ export const posts: Post[] = [
     copy: {
       fr: {
         title: 'Site e-commerce en Algérie : les bonnes pratiques pour vendre',
+        seoTitle: 'Site e-commerce en Algérie : les bonnes pratiques',
         excerpt: 'Paiement à la livraison, frais par wilaya, mobile d\'abord, arabe et français : ce qui fait vendre une boutique en ligne en Algérie.',
         sections: [
           {
@@ -296,6 +661,7 @@ export const posts: Post[] = [
     copy: {
       fr: {
         title: 'Pourquoi investir dans la photographie professionnelle pour votre entreprise',
+        seoTitle: 'Photo professionnelle d\'entreprise : pourquoi investir ?',
         excerpt: 'Des photos nettes et cohérentes font vendre : sur Instagram, sur votre site et sur vos affiches. Ce qu\'un shooting change, et comment le préparer.',
         sections: [
           {
@@ -337,6 +703,7 @@ export const posts: Post[] = [
       },
       en: {
         title: 'Why invest in professional photography for your business',
+        seoTitle: 'Professional business photography: why it pays off',
         excerpt: 'Sharp, consistent photos sell: on Instagram, on your website and on your posters. What a photo shoot changes, and how to prepare for it.',
         sections: [
           {
@@ -414,6 +781,7 @@ export const posts: Post[] = [
     copy: {
       fr: {
         title: 'Enseigne lumineuse : Forex, Alucobond, PMMA ou néon LED, que choisir ?',
+        seoTitle: 'Enseigne lumineuse : Forex, Alucobond, PMMA ou néon LED ?',
         excerpt: 'Chaque matériau a son usage, son rendu et son budget. Le guide pour choisir l\'enseigne de votre commerce.',
         sections: [
           {
@@ -461,6 +829,7 @@ export const posts: Post[] = [
       },
       en: {
         title: 'Illuminated signs: Forex, Alucobond, PMMA or LED neon, which to choose?',
+        seoTitle: 'Illuminated signs: Forex, Alucobond, PMMA or LED neon?',
         excerpt: 'Each material has its use, its look and its budget. A guide to choosing the sign for your shop.',
         sections: [
           {
@@ -495,6 +864,7 @@ export const posts: Post[] = [
       },
       ar: {
         title: 'اللافتة المضيئة: فوركس، ألوكوبوند، PMMA أو نيون LED، ماذا تختار؟',
+        seoTitle: 'اللافتة المضيئة: فوركس، ألوكوبوند، PMMA أو نيون LED؟',
         excerpt: 'لكل مادة استعمالها ومظهرها وميزانيتها. دليل لاختيار لافتة محلك.',
         sections: [
           {
@@ -537,6 +907,7 @@ export const posts: Post[] = [
     copy: {
       fr: {
         title: 'Créer le logo de son entreprise en Algérie : les 5 étapes',
+        seoTitle: 'Créer le logo de son entreprise en Algérie en 5 étapes',
         excerpt: 'Du brief aux fichiers finaux : comment se passe la création d\'un logo, et ce que vous devez recevoir à la fin.',
         sections: [
           {

@@ -35,7 +35,7 @@ export default async function BlogPage({ params }: PageProps<'/[locale]/blog'>) 
       )}
     >
       <div className={cn('relative overflow-hidden', big ? 'min-h-105 min-w-0 flex-[1.3_1_30rem]' : 'aspect-16/10')}>
-        <Image src={p.image} alt="" fill placeholder="blur" priority={big} sizes={big ? '(min-width: 1024px) 760px, 100vw' : '(min-width: 1024px) 420px, 100vw'} className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+        <Image src={p.image} alt={p.copy[locale].title} fill placeholder="blur" priority={big} sizes={big ? '(min-width: 1024px) 760px, 100vw' : '(min-width: 1024px) 420px, 100vw'} className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
       </div>
       <div className={cn('flex flex-col gap-4', big ? 'min-w-0 flex-[1_1_23.75rem] justify-center p-8 sm:p-14' : 'p-7')}>
         <p className="flex flex-wrap gap-x-4.5 gap-y-2 text-label">

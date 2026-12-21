@@ -70,7 +70,7 @@ export default async function CategoryPage({ params }: PageProps<'/[locale]/bout
       >
         {image ? (
           <div className="relative hidden aspect-[0.866] w-40 self-end overflow-hidden clip-hex md:block">
-            <Image src={image} alt="" fill sizes="160px" className="object-cover" />
+            <Image src={image} alt={data.name} fill sizes="160px" className="object-cover" />
           </div>
         ) : null}
       </PageHero>

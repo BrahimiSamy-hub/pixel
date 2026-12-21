@@ -43,7 +43,7 @@ export default async function ShopPage({ params }: PageProps<'/[locale]/boutique
               return (
                 <Link key={c._id} href={href} className="group relative block aspect-4/3 overflow-hidden rounded-card bg-ink-2">
                   {image ? (
-                    <Image src={image} alt="" fill sizes="(min-width: 1024px) 420px, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                    <Image src={image} alt={slug ? t(`categories.${slug}`) : categoryFallbackName(c, locale)} fill sizes="(min-width: 1024px) 420px, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                   ) : null}
                   <span className="absolute inset-s-4 bottom-4 flex items-center gap-2.5 rounded-card bg-ink px-4 py-3 font-semibold">
                     {slug ? t(`categories.${slug}`) : categoryFallbackName(c, locale)}
