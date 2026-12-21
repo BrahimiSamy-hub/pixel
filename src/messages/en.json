@@ -1,5 +1,9 @@
 {
   "Metadata": {
+    "app": {
+      "title": "Pixel mobile app: instant quotes and digital card",
+      "description": "Pixel Creative Agency’s free app for iPhone and Android: instant quotes for logos, printing, signs, weddings, photo, web and NFC, plus your digital business card."
+    },
     "default": {
       "title": "Pixel Creative Agency — Creative agency in Algeria",
       "description": "Creative agency in Algeria since 2018 — websites, e-commerce, photo shoots, graphic design, advertising signs and audio production. Free quote."
@@ -145,6 +149,7 @@
     "hours": "Sat–Thu 9am–6pm"
   },
   "Footer": {
+    "app": "The app",
     "eyebrow": "Free quote within 24 h",
     "title": "Got a project in mind?",
     "titleAccent": "Let's talk.",
@@ -1483,6 +1488,114 @@
     "contact": "Write to us",
     "popular": "Or head to:",
     "mascotAlt": "Pixel's astronaut mascot, lost in space"
+  },
+  "AppPage": {
+    "label": "App",
+    "eyebrow": "The Pixel app",
+    "title": "The whole agency,",
+    "accent": "in your pocket.",
+    "lead": "Pick a service, set it up, see the price right away and send your request on WhatsApp. Free on iPhone and Android.",
+    "meta": "Free · iPhone (iOS {minOs} or later) · Android · Français, English, العربية",
+    "screensLabel": "App preview",
+    "screens": {
+      "services": "Pixel app home: our services, our work and the digital card",
+      "gallery": "App gallery: over 200 projects sorted by service",
+      "creative": "Pixel Creative quote in the app: logo, printing, flyers",
+      "photo": "A photo or video project built in six steps in the app",
+      "dev": "Website or mobile app quote in the app",
+      "enseigne": "Illuminated sign simulator at night in the app"
+    },
+    "servicesEyebrow": "Seven services",
+    "servicesTitle": "An instant quote for every service",
+    "services": {
+      "creative": {
+        "name": "Pixel Creative",
+        "text": "Logo brief, printing and cutting by the square metre, restaurant menus, flyers, roll-ups, stickers: the total updates as you choose."
+      },
+      "enseigne": {
+        "name": "Pixel Enseigne",
+        "text": "Light up our signs to see them at night, then price yours: material, colour, size, LEDs. Type your name and see it on the sign."
+      },
+      "events": {
+        "name": "Pixel Events",
+        "text": "Six wedding packs, from Rose to Orchidée, with only the extras your pack is missing."
+      },
+      "photo": {
+        "name": "Pixel Photo Lab",
+        "text": "Build your photo or video project in six steps."
+      },
+      "dev": {
+        "name": "Pixel Dev",
+        "text": "Showcase site, online store or mobile app: choose and see the budget."
+      },
+      "sounds": {
+        "name": "Pixel Sounds",
+        "text": "Voice-overs in French, English, Arabic and Darija."
+      },
+      "tapini": {
+        "name": "Tapini",
+        "text": "NFC business cards, Google review cards and NFC stickers."
+      }
+    },
+    "seeService": "See the service on the site",
+    "extrasEyebrow": "Also in the app",
+    "extras": {
+      "gallery": {
+        "title": "The gallery",
+        "text": "Over 200 projects sorted by service, to find the idea before asking for a quote."
+      },
+      "card": {
+        "title": "My card",
+        "text": "Your digital business card with a QR code and a page in your colours, editable any time."
+      },
+      "drafts": {
+        "title": "Your drafts",
+        "text": "Your quotes stay on your phone: pick them up whenever you like."
+      }
+    },
+    "stepsEyebrow": "How it works",
+    "steps": {
+      "choose": {
+        "title": "Choose",
+        "text": "A service: logo, printing, sign, wedding, photo, website, voice-over or NFC."
+      },
+      "configure": {
+        "title": "Set it up",
+        "text": "Every choice updates the price, no waiting for a quote."
+      },
+      "send": {
+        "title": "Send",
+        "text": "Your request goes out on WhatsApp with every detail, and our team replies."
+      }
+    },
+    "faqEyebrow": "Questions",
+    "faqTitle": "The Pixel app, answered",
+    "faq": {
+      "free": {
+        "q": "Is the Pixel app free?",
+        "a": "Yes. It is free on the App Store and Google Play. You only pay for the services you order."
+      },
+      "devices": {
+        "q": "Which phones does it work on?",
+        "a": "iPhone with iOS {minOs} or later, and Android phones through Google Play."
+      },
+      "prices": {
+        "q": "Are the prices in the app real?",
+        "a": "Yes. They follow our price lists, the same as on the website. The final quote is confirmed with you on WhatsApp."
+      },
+      "send": {
+        "q": "How do I send my request?",
+        "a": "Once your project is set up, one button sends it on WhatsApp with every detail. Our team replies to confirm."
+      },
+      "card": {
+        "q": "What is “My card”?",
+        "a": "A digital business card with a QR code and a page in your colours. Accounts are created by Pixel: contact us to get one."
+      },
+      "languages": {
+        "q": "Is the app available in Arabic?",
+        "a": "Yes. It is in French, English and Arabic."
+      }
+    }
   },
   "AppBar": {"subtitle": "Free · on Google Play", "view": "View", "close": "Close"}
 }

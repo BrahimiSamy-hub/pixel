@@ -3,6 +3,9 @@ import { defineRouting } from 'next-intl/routing'
 export const routing = defineRouting({
   locales: ['fr', 'en', 'ar'],
   defaultLocale: 'fr',
+  // hreflang lives in each page's <head> and in the sitemap (src/lib/seo.ts). The middleware's own
+  // Link header used plain fr/ar tags, contradicting the page's fr-DZ/ar-DZ.
+  alternateLinks: false,
 })
 
 export type Locale = (typeof routing.locales)[number]

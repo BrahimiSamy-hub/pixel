@@ -26,6 +26,18 @@ const legacySlugs: Array<[from: string, to: string]> = [
   ['wedding', 'mariage'],
 ]
 
+// App share links: /application/<service> opens that service in the Pixel app when it is installed
+// (universal links / App Links, see public/.well-known), otherwise it lands on the service's page.
+const appServicePages: Array<[service: string, page: string]> = [
+  ['creative', 'design-graphique'],
+  ['photo', 'photo-lab'],
+  ['dev', 'developpement'],
+  ['events', 'mariage'],
+  ['sounds', 'sons'],
+  ['enseigne', 'publicite'],
+  ['tapini', 'tapini'],
+]
+
 // Images uploaded in the ERP (shop, portfolio…) are served by the Pixel API's file server.
 const filesUrl = new URL(process.env.PIXEL_FILES_URL ?? 'http://localhost:4000/files')
 
@@ -59,6 +71,11 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Apple reads this file (no extension) as JSON.
+        source: '/.well-known/apple-app-site-association',
+        headers: [{ key: 'Content-Type', value: 'application/json' }],
+      },
+      {
         source: '/:file*.(ico|png|svg|jpg|jpeg|webp|avif|woff2)',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
@@ -69,6 +86,10 @@ const nextConfig: NextConfig = {
       ...legacySlugs.flatMap(([from, to]) => [
         { source: `/:locale(fr|en|ar)/${from}`, destination: `/:locale/${to}`, permanent: true },
         { source: `/${from}`, destination: `/fr/${to}`, permanent: true },
+      ]),
+      ...appServicePages.flatMap(([service, page]) => [
+        { source: `/:locale(fr|en|ar)/application/${service}`, destination: `/:locale/${page}`, permanent: false },
+        { source: `/application/${service}`, destination: `/fr/${page}`, permanent: false },
       ]),
       // The cart is a sidebar now; the old checkout page sends people to the shop.
       { source: '/:locale(fr|en|ar)/paiement', destination: '/:locale/boutique', permanent: true },

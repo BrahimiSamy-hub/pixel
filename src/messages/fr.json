@@ -1,5 +1,9 @@
 {
   "Metadata": {
+    "app": {
+      "title": "Application mobile Pixel : devis et carte digitale",
+      "description": "L’app gratuite de Pixel Creative Agency sur iPhone et Android : devis instantanés pour logo, impression, enseignes, mariage, photo, web et NFC, et votre carte de visite digitale."
+    },
     "default": {
       "title": "Pixel Creative Agency — Agence de communication en Algérie",
       "description": "Agence créative en Algérie depuis 2018 — sites web, e-commerce, shooting photo, design graphique, panneaux publicitaires et production audio. Devis gratuit."
@@ -145,6 +149,7 @@
     "hours": "Sam–Jeu 9h–18h"
   },
   "Footer": {
+    "app": "L’application",
     "eyebrow": "Devis gratuit sous 24 h",
     "title": "Un projet en tête ?",
     "titleAccent": "Parlons-en.",
@@ -1483,6 +1488,114 @@
     "contact": "Nous écrire",
     "popular": "Ou filez vers :",
     "mascotAlt": "La mascotte astronaute de Pixel, perdue dans l'espace"
+  },
+  "AppPage": {
+    "label": "Application",
+    "eyebrow": "L’app Pixel",
+    "title": "Toute l’agence,",
+    "accent": "dans votre poche.",
+    "lead": "Choisissez un service, configurez-le, voyez le prix tout de suite et envoyez votre demande sur WhatsApp. Gratuite sur iPhone et Android.",
+    "meta": "Gratuite · iPhone (iOS {minOs} ou plus) · Android · Français, English, العربية",
+    "screensLabel": "Aperçu de l’application",
+    "screens": {
+      "services": "Accueil de l’app Pixel : nos services, nos réalisations et la carte digitale",
+      "gallery": "Galerie de l’app : plus de 200 réalisations classées par service",
+      "creative": "Devis Pixel Creative dans l’app : logo, impression, flyers",
+      "photo": "Projet photo ou vidéo construit en six étapes dans l’app",
+      "dev": "Devis de site web ou d’application mobile dans l’app",
+      "enseigne": "Simulateur d’enseigne lumineuse de nuit dans l’app"
+    },
+    "servicesEyebrow": "Sept services",
+    "servicesTitle": "Un devis instantané pour chaque service",
+    "services": {
+      "creative": {
+        "name": "Pixel Creative",
+        "text": "Brief de logo, impression et découpe au m², menus de restaurant, flyers, roll-ups, stickers : le total se calcule pendant que vous choisissez."
+      },
+      "enseigne": {
+        "name": "Pixel Enseigne",
+        "text": "Allumez nos enseignes pour les voir de nuit, puis estimez la vôtre : matière, couleur, taille, LED. Tapez votre nom et voyez-le sur l’enseigne."
+      },
+      "events": {
+        "name": "Pixel Events",
+        "text": "Six packs mariage, de Rose à Orchidée, avec seulement les extras qui manquent à votre pack."
+      },
+      "photo": {
+        "name": "Pixel Photo Lab",
+        "text": "Construisez votre projet photo ou vidéo en six étapes."
+      },
+      "dev": {
+        "name": "Pixel Dev",
+        "text": "Site vitrine, e-commerce ou application mobile : choisissez et voyez le budget."
+      },
+      "sounds": {
+        "name": "Pixel Sounds",
+        "text": "Voix off en français, anglais, arabe et darija."
+      },
+      "tapini": {
+        "name": "Tapini",
+        "text": "Cartes de visite NFC, cartes avis Google et stickers NFC."
+      }
+    },
+    "seeService": "Voir le service sur le site",
+    "extrasEyebrow": "Et aussi",
+    "extras": {
+      "gallery": {
+        "title": "La galerie",
+        "text": "Plus de 200 réalisations, classées par service, pour trouver l’idée avant de demander un devis."
+      },
+      "card": {
+        "title": "Ma carte",
+        "text": "Votre carte de visite digitale avec QR code et une page à votre image, à modifier quand vous voulez."
+      },
+      "drafts": {
+        "title": "Vos brouillons",
+        "text": "Vos devis restent sur votre téléphone : reprenez-les quand vous voulez."
+      }
+    },
+    "stepsEyebrow": "Comment ça marche",
+    "steps": {
+      "choose": {
+        "title": "Choisissez",
+        "text": "Un service : logo, impression, enseigne, mariage, photo, site web, voix off ou NFC."
+      },
+      "configure": {
+        "title": "Configurez",
+        "text": "Chaque choix met le prix à jour, sans attendre de devis."
+      },
+      "send": {
+        "title": "Envoyez",
+        "text": "Votre demande part sur WhatsApp avec tout le détail, et notre équipe vous répond."
+      }
+    },
+    "faqEyebrow": "Questions",
+    "faqTitle": "L’app Pixel en questions",
+    "faq": {
+      "free": {
+        "q": "L’application Pixel est-elle gratuite ?",
+        "a": "Oui. Elle est gratuite sur l’App Store et Google Play. Vous ne payez que les services que vous commandez."
+      },
+      "devices": {
+        "q": "Sur quels téléphones fonctionne-t-elle ?",
+        "a": "Sur iPhone avec iOS {minOs} ou plus récent, et sur les téléphones Android via Google Play."
+      },
+      "prices": {
+        "q": "Les prix affichés sont-ils les vrais prix ?",
+        "a": "Oui. Ils suivent nos grilles tarifaires, les mêmes que sur le site. Le devis final est confirmé avec vous sur WhatsApp."
+      },
+      "send": {
+        "q": "Comment envoyer ma demande ?",
+        "a": "Une fois votre projet configuré, un bouton envoie la demande sur WhatsApp avec tout le détail. Notre équipe vous répond pour confirmer."
+      },
+      "card": {
+        "q": "Qu’est-ce que « Ma carte » ?",
+        "a": "Une carte de visite digitale avec QR code et une page à votre image. Les comptes sont créés par Pixel : contactez-nous pour en avoir un."
+      },
+      "languages": {
+        "q": "L’app est-elle disponible en arabe ?",
+        "a": "Oui. Elle est en français, en anglais et en arabe."
+      }
+    }
   },
   "AppBar": {"subtitle": "Gratuit · sur Google Play", "view": "Voir", "close": "Fermer"}
 }

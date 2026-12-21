@@ -124,22 +124,25 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
           </ContactProvider>
         </NextIntlClientProvider>
         <JsonLd
-          data={{
+          data={[
+            { id: 'ios-app', store: site.apps.ios.url, os: `iOS ${site.apps.ios.minOs} or later` },
+            { id: 'android-app', store: site.apps.android.url, os: 'Android' },
+          ].map((app) => ({
             '@context': 'https://schema.org',
             '@type': 'MobileApplication',
-            '@id': `${site.url}/#ios-app`,
+            '@id': `${site.url}/#${app.id}`,
             name: site.name,
             description: tApp('text'),
-            url: site.apps.ios.url,
-            installUrl: site.apps.ios.url,
-            downloadUrl: site.apps.ios.url,
+            url: app.store,
+            installUrl: app.store,
+            downloadUrl: app.store,
             image: `${site.url}/android-chrome-512x512.png`,
-            operatingSystem: `iOS ${site.apps.ios.minOs} or later`,
+            operatingSystem: app.os,
             applicationCategory: 'BusinessApplication',
             inLanguage: ['fr', 'ar', 'en'],
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'DZD' },
             publisher: { '@id': `${site.url}/#organization` },
-          }}
+          }))}
         />
         <JsonLd
           data={{

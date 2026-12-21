@@ -248,7 +248,8 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         </section>
       ) : null}
 
-      {/* Testimonials on paper: the light version of the logo. */}
+      {/* Testimonials on paper: the light version of the logo. Hidden while the ERP has no home reviews. */}
+      {homeReviews.length > 0 ? (
       <section className="section-y bg-paper text-ink">
         <Container>
           <div className="mb-14 flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
@@ -284,6 +285,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           </div>
         </Container>
       </section>
+      ) : null}
 
       {/* FAQ */}
       <section className="section-y">

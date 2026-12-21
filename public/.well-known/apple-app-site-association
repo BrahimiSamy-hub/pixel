@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["7899D2P285.com.PixelCreativeAgency.app"],
+        "components": [
+          { "/": "/application", "comment": "App page: opens the app" },
+          { "/": "/application/*", "comment": "Share links to a service: /application/enseigne" },
+          { "/": "/*/application" },
+          { "/": "/*/application/*" }
+        ]
+      }
+    ]
+  }
+}

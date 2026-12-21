@@ -39,7 +39,7 @@ export const site = {
   },
   /** The Pixel app on the stores (footer banner, Smart App Banner, App Links, MobileApplication structured data). */
   apps: {
-    ios: { id: '6832631315', url: 'https://apps.apple.com/app/pixel-creative-agency/id6832631315', minOs: '16.4' },
+    ios: { id: '6832631315', url: 'https://apps.apple.com/app/pixel-creative-agency/id6832631315', minOs: '16.4', teamId: '7899D2P285' },
     android: { package: 'com.PixelCreativeAgency.app', url: 'https://play.google.com/store/apps/details?id=com.PixelCreativeAgency.app' },
   },
   gaId: 'G-86F35330NS',

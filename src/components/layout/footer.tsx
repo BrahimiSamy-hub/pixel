@@ -26,7 +26,7 @@ function FooterHeading({ children }: { children: React.ReactNode }) {
   return <h2 className="mb-2 text-label text-orange">{children}</h2>
 }
 
-function StoreBadge({ href, small, store, Icon }: { href: string; small: string; store: string; Icon: typeof AppleIcon }) {
+export function StoreBadge({ href, small, store, Icon }: { href: string; small: string; store: string; Icon: typeof AppleIcon }) {
   return (
     <a
       href={href}
@@ -162,6 +162,7 @@ export function Footer({ contact }: { contact: Contact }) {
               <li><Link href="/portfolio" className="text-lavender hover:text-white">{tNav('portfolio')}</Link></li>
               <li><Link href="/temoignages" className="text-lavender hover:text-white">{t('testimonials')}</Link></li>
               <li><Link href="/blog" className="text-lavender hover:text-white">{tNav('blog')}</Link></li>
+              <li><Link href="/application" className="text-lavender hover:text-white">{t('app')}</Link></li>
               <li><Link href="/contact" className="text-lavender hover:text-white">{tNav('contact')}</Link></li>
             </ul>
           </nav>
