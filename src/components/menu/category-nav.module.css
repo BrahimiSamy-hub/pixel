@@ -1,0 +1,144 @@
+/*
+ * A lens of tinted glass floating over the menu. The world gives its colours:
+ * --glass (the tint, dark enough for white text), --pill and --on-pill (the drop).
+ */
+
+.bar {
+  position: sticky;
+  z-index: 6;
+  top: calc(8px + env(safe-area-inset-top));
+  width: fit-content;
+  max-width: min(calc(100% - 20px), 1080px);
+  margin: 0 auto;
+  border-radius: 99px;
+  color: #fff;
+  box-shadow:
+    0 14px 34px rgb(0 0 0 / 0.3),
+    0 2px 8px rgb(0 0 0 / 0.2);
+}
+
+.strip {
+  position: relative;
+  z-index: 1;
+  --l: 0px;
+  --r: 0px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: inherit;
+  scrollbar-width: none;
+  mask: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent);
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.strip[data-more-left] {
+  --l: 34px;
+}
+
+.strip[data-more-right] {
+  --r: 34px;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  width: max-content;
+  padding: 5px;
+}
+
+.row a {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding-inline: 17px;
+  border-radius: 99px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.row a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+.row a[aria-current] {
+  color: var(--on-pill);
+  text-shadow: none;
+}
+
+/* Before the drop is measured, the link carries the colour itself. */
+.strip:not([data-ready]) a[aria-current] {
+  background: var(--pill);
+}
+
+.drop {
+  position: absolute;
+  inset-block: 5px;
+  border-radius: 99px;
+  background:
+    radial-gradient(120% 90% at 50% -30%, rgb(255 255 255 / 0.6), transparent 62%),
+    color-mix(in srgb, var(--pill) 86%, transparent);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.75),
+    inset 0 -6px 10px -5px rgb(255 255 255 / 0.45),
+    inset 0 0 0 1px rgb(255 255 255 / 0.2),
+    0 4px 14px color-mix(in srgb, var(--pill) 55%, transparent);
+}
+
+.strip:not([data-ready]) .drop {
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .row a:not([aria-current]):hover {
+    background: rgb(255 255 255 / 0.14);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .row a {
+    transition:
+      color 0.25s,
+      background-color 0.2s,
+      scale 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+
+  .row a:active {
+    scale: 0.92;
+    transition-duration: 0.25s, 0.2s, 0.08s;
+  }
+
+  /* The leading end goes first, the other catches up with a small rebound. */
+  .strip[data-ready] .drop[data-to='right'] {
+    transition:
+      right 0.26s cubic-bezier(0.3, 0.7, 0.2, 1),
+      left 0.52s cubic-bezier(0.3, 1.25, 0.5, 1);
+  }
+
+  .strip[data-ready] .drop[data-to='left'] {
+    transition:
+      left 0.26s cubic-bezier(0.3, 0.7, 0.2, 1),
+      right 0.52s cubic-bezier(0.3, 1.25, 0.5, 1);
+  }
+}
+
+/* Focus is moved to the section a link leads to; the section itself needs no ring. */
+:global(section[tabindex='-1']):is(:focus, :focus-visible) {
+  outline: none;
+}
+
+/* The website leaves room for its own header; a menu page has only this bar. */
+:global(html):has(.bar) {
+  scroll-padding-top: 0;
+}

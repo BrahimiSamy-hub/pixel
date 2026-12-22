@@ -1,0 +1,628 @@
+/*
+ * Maison: the restaurant. Two zellige doors open on the name in gold leaf; then a bound menu,
+ * one framed leaf per category that folds down as you reach it, mandalas turning behind.
+ */
+
+.page {
+  --body: var(--font-archivo), var(--font-readex), system-ui, sans-serif;
+  min-height: 100dvh;
+  overflow-x: clip;
+  color: #fbf4e4;
+  background: url(/menu/grain.webp), var(--deep);
+  background-blend-mode: hard-light;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(.page) p {
+  text-wrap: pretty;
+}
+
+:where(.page) :is(ul, p, h1, h2) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page button {
+  font-family: inherit;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+.name h1,
+.leaf h2,
+.signature strong,
+.footerName {
+  font-family: var(--display);
+  font-weight: var(--weight);
+  font-stretch: var(--stretch);
+  line-height: var(--leading);
+  text-transform: var(--case);
+  text-wrap: balance;
+}
+
+/* Gold leaf: light runs across the letters. */
+.foil {
+  padding-block: 0.08em;
+  color: var(--gold);
+  background: linear-gradient(100deg, var(--gold-dark), var(--gold) 18%, var(--gold-light) 32%, var(--gold) 46%, var(--gold-dark) 62%, var(--gold) 78%, var(--gold-light) 90%, var(--gold)) 0 0 / 220% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Doors ───────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: min(94svh, 880px);
+  overflow: clip;
+  background: radial-gradient(circle at 50% 46%, var(--lift), var(--ground) 45%, var(--deep));
+  container-type: inline-size;
+  perspective: 1100px;
+  text-align: center;
+}
+
+.cover {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.32;
+}
+
+.heroMandala {
+  position: absolute;
+  z-index: -1;
+  width: max(128cqi, 620px);
+  color: var(--gold);
+  opacity: 0.42;
+}
+
+.langs {
+  position: absolute;
+  z-index: 3;
+  top: 30px;
+  display: flex;
+}
+
+.langs a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: 14px;
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+.langs a[aria-current] {
+  border-bottom: 2px solid var(--gold);
+}
+
+.name {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 60px 34px;
+  box-sizing: border-box;
+  background: radial-gradient(ellipse 50% 50%, var(--ground) 46%, transparent);
+}
+
+.name img {
+  max-width: 180px;
+  max-height: 120px;
+  object-fit: contain;
+}
+
+.name h1 {
+  font-size: min(calc(80cqi / var(--chars) / var(--letter)), 132px);
+}
+
+.name p {
+  max-width: 26ch;
+  font-size: 19px;
+}
+
+.flourish {
+  width: min(240px, 70%);
+  color: var(--gold);
+}
+
+.doors {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.doors span {
+  position: relative;
+  flex: 1;
+  border: 9px solid var(--gold-dark);
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.4), transparent 26% 74%, rgb(0 0 0 / 0.4)), var(--tiles) 50% 50% / 92px, var(--ground);
+  box-shadow: inset 0 0 0 5px var(--gold), inset 0 0 60px rgb(0 0 0 / 0.6);
+}
+
+.doors span:first-child {
+  transform-origin: 0 50%;
+}
+
+.doors span:last-child {
+  transform-origin: 100% 50%;
+}
+
+/* Ring handles. */
+.doors i {
+  position: absolute;
+  top: calc(50% - 30px);
+  width: 40px;
+  height: 40px;
+  border: 7px solid var(--gold-light);
+  border-radius: 50%;
+  box-shadow: 0 5px 8px rgb(0 0 0 / 0.6);
+}
+
+.doors span:first-child i {
+  right: 12px;
+}
+
+.doors span:last-child i {
+  left: 12px;
+}
+
+.corners {
+  position: absolute;
+  inset: 12px;
+  color: var(--gold);
+  pointer-events: none;
+}
+
+.corners::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border: 2px solid currentcolor;
+  mask: linear-gradient(#000 0 0) 50% 0 / calc(100% - 140px) 4px no-repeat, linear-gradient(#000 0 0) 50% 100% / calc(100% - 140px) 4px no-repeat, linear-gradient(#000 0 0) 0 50% / 4px calc(100% - 140px) no-repeat, linear-gradient(#000 0 0) 100% 50% / 4px calc(100% - 140px) no-repeat;
+}
+
+.corners svg {
+  position: absolute;
+  width: 72px;
+}
+
+.corners svg:nth-child(1) {
+  inset: 0 auto auto 0;
+}
+
+.corners svg:nth-child(2) {
+  inset: 0 0 auto auto;
+  transform: scaleX(-1);
+}
+
+.corners svg:nth-child(3) {
+  inset: auto auto 0 0;
+  transform: scaleY(-1);
+}
+
+.corners svg:nth-child(4) {
+  inset: auto 0 0 auto;
+  transform: scale(-1);
+}
+
+/* ── Navigation ──────────────────────────────────────────── */
+
+/* The bar itself is in category-nav.module.css. */
+.nav {
+  --glass: var(--deep);
+  --pill: var(--gold);
+  --on-pill: var(--deep);
+}
+
+/* ── Leaves ──────────────────────────────────────────────── */
+
+.pages {
+  display: grid;
+  gap: 104px;
+  padding: 104px 10px 80px;
+}
+
+.section {
+  width: min(100%, 640px);
+  margin-inline: auto;
+  scroll-margin-top: 142px;
+  perspective: 1200px;
+}
+
+.leaf {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  padding: 0 34px 60px;
+  background: url(/menu/grain.webp), linear-gradient(160deg, var(--lift), var(--ground) 50%);
+  background-blend-mode: hard-light, normal;
+  box-shadow: 0 24px 44px rgb(0 0 0 / 0.55);
+  container-type: inline-size;
+  transform-origin: 50% 0;
+}
+
+.leafMandala {
+  position: absolute;
+  z-index: -1;
+  top: 26%;
+  width: 380px;
+  color: var(--gold);
+  opacity: 0.17;
+}
+
+.leaf[data-side='end'] .leafMandala {
+  right: -120px;
+}
+
+.leaf[data-side='start'] .leafMandala {
+  left: -120px;
+}
+
+/* A horseshoe arch, gold on gold, that breaks the top of the frame. */
+.arch {
+  z-index: 1;
+  width: 158px;
+  margin-top: -76px;
+  padding: 5px;
+  border-radius: 90px 90px 8px 8px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold) 40%, var(--gold-dark));
+  box-shadow: 0 12px 22px rgb(0 0 0 / 0.5);
+}
+
+.arch span {
+  display: grid;
+  place-items: center;
+  height: 164px;
+  overflow: hidden;
+  border: 3px solid var(--ground);
+  border-radius: 84px 84px 4px 4px;
+  background: linear-gradient(rgb(0 0 0 / 0.24), rgb(0 0 0 / 0.24)), var(--tiles) 50% 0 / 54px, var(--ground);
+}
+
+.arch :is(svg, img[data-cutout]) {
+  width: 118px;
+  filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.6));
+}
+
+.arch img:not([data-cutout]) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.leaf h2 {
+  margin-top: 20px;
+  font-size: min(calc(92cqi / var(--chars) / var(--letter)), 62px);
+  text-align: center;
+}
+
+.leaf > .flourish {
+  margin: 8px 0 20px;
+}
+
+.note {
+  margin-bottom: 18px;
+  color: var(--gold-light);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.rows {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font-size: 16px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.row > img {
+  flex: none;
+  width: 66px;
+  height: 66px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.rowText {
+  display: grid;
+  align-content: center;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+}
+
+.rowTop {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.rowTop strong {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.rowTop i {
+  flex: 1;
+  min-width: 14px;
+  border-bottom: 2px dotted var(--gold);
+  opacity: 0.7;
+}
+
+.price {
+  color: var(--gold);
+  font-size: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.price[data-price='request'] {
+  font-size: 16px;
+}
+
+.price[data-price='sizes'] {
+  display: grid;
+  justify-items: end;
+}
+
+.price small {
+  font-size: 0.72em;
+}
+
+.page em {
+  color: var(--gold-light);
+}
+
+.about {
+  max-width: 46ch;
+  opacity: 0.82;
+}
+
+.row[data-sold-out] strong {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.rows[data-kind='EXTRAS'] {
+  padding: 6px 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tags [data-tag] {
+  padding: 1px 9px;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  font-size: 13px;
+}
+
+.signature {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 26px;
+  padding: 24px 16px 22px;
+  border: 2px solid var(--gold);
+  color: inherit;
+  background: radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--gold) 34%, transparent), transparent 62%), var(--deep);
+  font-size: 16px;
+  outline: 1px solid var(--gold);
+  outline-offset: -8px;
+  cursor: pointer;
+}
+
+.plate :is(svg, img) {
+  display: block;
+  width: min(52cqi, 230px);
+  max-height: 230px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 12px rgb(0 0 0 / 0.55));
+}
+
+.plate img:not([data-cutout]) {
+  aspect-ratio: 1;
+  border: 4px solid var(--gold);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.signatureText {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.signature strong {
+  font-size: 31px;
+}
+
+.signature .price {
+  font-size: 25px;
+}
+
+/* ── End ─────────────────────────────────────────────────── */
+
+.empty {
+  font-size: 22px;
+  text-align: center;
+}
+
+.footer {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 70px 16px calc(36px + env(safe-area-inset-bottom));
+  overflow: clip;
+  background: var(--ground);
+  text-align: center;
+}
+
+.footerMandala {
+  position: absolute;
+  z-index: -1;
+  top: -40px;
+  width: 620px;
+  color: var(--gold);
+  opacity: 0.2;
+}
+
+.footerName {
+  font-size: 44px;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.contact a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding-inline: 18px;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  background: var(--deep);
+  text-decoration: none;
+}
+
+.credit {
+  padding-block: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Motion ──────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  .doors {
+    animation: gone 2.9s step-end forwards;
+  }
+
+  .doors span:first-child {
+    animation: open-left 2.1s 0.7s cubic-bezier(0.55, 0, 0.2, 1) forwards;
+  }
+
+  .doors span:last-child {
+    animation: open-right 2.1s 0.7s cubic-bezier(0.55, 0, 0.2, 1) forwards;
+  }
+
+  .name {
+    animation: near 2.2s 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+
+  .heroMandala {
+    animation: turn 120s linear infinite;
+  }
+
+  .foil {
+    animation: gleam 9s ease-in-out infinite alternate;
+  }
+
+  @supports (animation-timeline: view()) {
+    .leaf {
+      animation: fold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 62vh;
+    }
+
+    .leafMandala {
+      animation: turn linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes gone {
+  0% {
+    visibility: visible;
+  }
+
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes open-left {
+  to {
+    transform: rotateY(-104deg);
+  }
+}
+
+@keyframes open-right {
+  to {
+    transform: rotateY(104deg);
+  }
+}
+
+@keyframes near {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gleam {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+@keyframes fold {
+  from {
+    transform: rotateX(-46deg);
+    opacity: 0.3;
+  }
+}

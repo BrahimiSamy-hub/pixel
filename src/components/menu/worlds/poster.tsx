@@ -1,0 +1,338 @@
+/* eslint-disable @next/next/no-img-element -- already resized WebP from the Pixel API's file server */
+import type { CSSProperties, ReactNode } from 'react'
+import type { CardLang } from '@/lib/card-types'
+import { mix, onColor } from '@/lib/color'
+import { amount, currency, menuDict } from '@/lib/menu-i18n'
+import type { MenuImage, MenuWorld } from '@/lib/menu-types'
+import { Art } from '../art'
+import { chars, lettering } from '../look'
+import type { Dish, Section, WorldProps } from '../model'
+import { ContactLinks, Credit, LangSwitch, Price, Tags } from '../parts'
+import { priceTable, type Table } from '../price-table'
+import { CategoryNav } from '../category-nav'
+import { DishButton, MenuShell } from '../shell'
+import base from './poster.module.css'
+import skins from './poster-skins.module.css'
+
+/**
+ * The menus Pixel used to draw as one long picture, rebuilt from data. The engine below decides
+ * how a category is laid out from what it contains (photos, sizes, supplements); a skin, in
+ * poster-skins.module.css, gives it the look of one of those pictures.
+ */
+type Skin = {
+  /** The colour the background picture was painted in: any other one is laid over it. */
+  ground?: string
+  /** Prints the dish names in both languages, or the titles too. */
+  bilingual?: 'dishes' | 'all'
+  /** Where the photo of a list stands: beside the dishes, or between their names and prices. */
+  photo?: 'start' | 'end' | 'middle'
+  /** How the ingredients are written. */
+  about?: (text: string) => string
+  /** First letter of each word in another colour. */
+  initials?: boolean
+  /** Dish names and titles are dark on light. */
+  sheet?: 'light' | 'dark'
+  /** A wide photo above the first category it fits. */
+  banners?: boolean
+  drip?: boolean
+}
+type PosterWorld = Exclude<MenuWorld, 'braise' | 'comptoir' | 'vitrine' | 'maison' | 'rapido'>
+const commas = /\s*[,،]\s*(?![^(]*\))/g
+const bracketed = (text: string) => (/^\(|\)$/.test(text) ? text : `(${text})`)
+const looks: Record<PosterWorld, Skin> = {
+  ardoise: { ground: '#0d0d0d' },
+  bois: { ground: '#5a2e16', photo: 'end' },
+  cacao: { sheet: 'light', about: bracketed },
+  tasse: { sheet: 'light', about: (text) => bracketed(text.replace(commas, ' + ')) },
+  mandala: { about: bracketed },
+  soleil: { ground: '#fdd005', sheet: 'light', banners: true, photo: 'end' },
+  festin: { ground: '#c4141c', bilingual: 'all', about: (text) => text.replace(commas, ' | ') },
+  labyrinthe: { ground: '#d40a10', drip: true, photo: 'start', initials: true },
+  prestige: { ground: '#161616', bilingual: 'dishes', photo: 'middle' },
+}
+
+/** Sweet things are set in another lettering or colour on some of the menus. */
+const sweet = /cr[êe]pe|pancake|gaufre|gauffre|cheesecake|tarte|^box|fondant|s[ée]bastien|tiramisu|donut|sundae|dessert|frapp|smoothie|milk|mojito|mocktail|jus|caf[ée]|cappuccino|th[ée]s/i
+
+const banners = [
+  { file: 'pizza', test: /pizza|بيتزا/i },
+  { file: 'grill', test: /^plat|grill|viande|أطباق|مشوي/i },
+  { file: 'dessert', test: /dessert|تحلي/i },
+  { file: 'burger', test: /burger|souffl|برغر/i },
+]
+
+export function Poster({ menu }: WorldProps) {
+  const { settings, media, sections, lang } = menu
+  const world = settings.world as PosterWorld
+  const skin = looks[world]
+  const t = menuDict(lang)
+  const { primary, accent } = settings.colors
+  const shown = new Set<string>()
+  const root = {
+    ...lettering(settings.font, world, lang),
+    '--p': primary,
+    '--a': accent,
+    '--on-p': onColor(primary),
+    '--on-a': onColor(accent),
+    '--deep': mix(primary, '#000000', 0.45),
+    '--sheet-bg': skin.sheet === 'light' ? mix(world === 'soleil' ? primary : accent, '#ffffff', 0.82) : mix(primary, '#000000', world === 'festin' || world === 'labyrinthe' ? 0.35 : 0.1),
+    '--sheet-ink': skin.sheet === 'light' ? '#241510' : '#ffffff',
+    '--sheet-accent': skin.sheet === 'light' ? mix(world === 'soleil' ? accent : primary, '#000000', 0.1) : world === 'labyrinthe' ? '#ffffff' : accent,
+    '--sheet-radius': '22px',
+  } as CSSProperties
+
+  return (
+    <div className={`${base.page} ${skins[world]}`} style={root}>
+      <div data-part="ground" data-tint={(skin.ground && skin.ground !== primary.toLowerCase()) || undefined} aria-hidden />
+      <MenuShell sections={sections} lang={lang}>
+        <header className={base.hero} data-part="hero">
+          {skin.drip && <img className={base.drip} src="/menu/poster/drip.webp" width={1200} height={300} alt="" />}
+          <LangSwitch menu={menu} className={base.langs} />
+          <h1 className={base.brand} data-part="brand">
+            {media.logo ? (
+              <img src={media.logo} alt={settings.name} fetchPriority="high" />
+            ) : (
+              <span style={chars(settings.name, 5)} dir="auto">
+                {settings.name}
+              </span>
+            )}
+          </h1>
+          {settings.tagline && (
+            <p data-part="tagline" dir="auto">
+              {settings.tagline}
+            </p>
+          )}
+          <ContactLinks menu={menu} className={base.contact} />
+        </header>
+
+        {sections.length > 0 && <CategoryNav items={sections.map(({ anchor, name }) => ({ anchor, name }))} label={t.categories} className={base.nav} />}
+
+        <main className={base.main} data-part="main">
+          {sections.length === 0 && <p className={base.empty}>{t.empty}</p>}
+          {sections.map((section) => {
+            const banner = skin.banners && section.kind !== 'EXTRAS' ? banners.find(({ test }) => test.test(section.name)) : undefined
+            const fresh = banner && !shown.has(banner.file)
+            if (fresh) shown.add(banner.file)
+            return (
+              <Block key={section.id} section={section} lang={lang} skin={skin}>
+                {fresh && (
+                  <div className={base.banner}>
+                    <img src={`/menu/poster/banner-${banner.file}.webp`} width={1200} height={300} alt="" loading="lazy" />
+                    {(media.cover ?? media.logo) && <img src={(media.cover ?? media.logo)!} alt="" loading="lazy" data-part="banner-logo" />}
+                  </div>
+                )}
+              </Block>
+            )
+          })}
+        </main>
+
+        <footer className={base.footer} data-part="footer">
+          {(settings.address || settings.hours) && (
+            <p dir="auto">
+              {settings.address}
+              {settings.address && settings.hours && <br />}
+              {settings.hours}
+            </p>
+          )}
+          <ContactLinks menu={menu} className={base.contact} />
+          <Credit lang={lang} className={base.credit} />
+        </footer>
+      </MenuShell>
+    </div>
+  )
+}
+
+type Layout = 'extras' | 'photos' | 'sets' | 'grid' | 'table' | 'rows'
+
+function layoutOf(section: Section, table: Table | null): Layout {
+  if (section.kind === 'EXTRAS') return 'extras'
+  const pictures = section.items.flatMap((dish) => (dish.image ? [dish.image] : []))
+  if (pictures.length > section.items.length * 0.55) {
+    if (pictures.filter((image) => !image.cutout).length > pictures.length / 2) return 'photos'
+    // Everything a set contains, side by side on one long picture.
+    return pictures.every((image) => image.width > image.height * 2.4) ? 'sets' : 'grid'
+  }
+  return table ? 'table' : 'rows'
+}
+
+function Block({ section, lang, skin, children }: { section: Section; lang: CardLang; skin: Skin; children?: ReactNode }) {
+  const id = `${section.anchor}-t`
+  const table = priceTable(section.items)
+  const layout = layoutOf(section, table)
+  const others = layout === 'table' ? section.items.filter((dish) => !table!.dishes.includes(dish)) : section.items
+  const beside = layout === 'rows' || layout === 'table'
+  // Two dishes a row when there is something to read under the name, three otherwise.
+  const roomy = section.items.length < 3 || section.items.some((dish) => dish.description.length > 24 || dish.variants.length > 0)
+  const wide = section.image && section.image.width > section.image.height * 2.4
+  const written = section.items.some((dish) => dish.description)
+  const aside = layout === 'rows' && section.image && !wide && section.items.length > 1 && !(skin.photo === 'middle' && written) ? skin.photo : undefined
+
+  return (
+    <section id={section.anchor} className={base.section} data-layout={layout} data-kit={(layout === 'grid' && /box|menu|formule/i.test(section.name)) || undefined} data-sweet={sweet.test(section.name) || undefined} data-aside={aside} data-photo={beside && section.image && !wide && !aside ? true : undefined} aria-labelledby={id}>
+      {children}
+      <div className={base.head} data-part="head">
+        <h2 id={id} data-part="title" style={chars(section.name, section.name.length > 15 ? 10 : 7)}>
+          <Title section={section} skin={skin} />
+        </h2>
+        {!beside && section.image && <Picture image={section.image} className={base.headPhoto} strip={section.image.width > section.image.height * 1.9} />}
+      </div>
+      {section.description && (
+        <p className={base.note} data-part="note" dir="auto">
+          {section.description}
+        </p>
+      )}
+      <div className={base.panel} data-part="panel">
+        {beside && section.image && (
+          <div className={base.photo} data-part="photo" data-wide={wide || undefined} aria-hidden>
+            <Picture image={section.image} />
+          </div>
+        )}
+        {layout === 'table' && <Prices table={table!} lang={lang} labelledBy={id} />}
+        {others.length > 0 && (
+          <ul className={base[layout === 'table' ? 'rows' : layout]} data-roomy={roomy || undefined}>
+            {others.map((dish) => (
+              <li key={dish.id}>{beside ? <Row dish={dish} lang={lang} skin={skin} /> : <Card dish={dish} section={section} lang={lang} layout={layout} skin={skin} />}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  )
+}
+
+function Title({ section: { name, alt }, skin }: { section: Section; skin: Skin }) {
+  if (skin.initials)
+    return name.split(' ').map((word, index) => (
+      <span key={index} data-part="word" dir="auto">
+        {word}
+      </span>
+    ))
+  if (skin.bilingual !== 'all') return <span dir="auto">{name}</span>
+  // "Pizza sauce rouge": the dish large, its kind on a second line.
+  const cut = (text: string) => [text.split(' ')[0], text.split(' ').slice(1).join(' ')]
+  const split = /^pizza /i.test(name) || /^pizza /i.test(alt)
+  const lines = split ? [0, 1].map((line) => [cut(name)[line], cut(alt)[line]]) : [[name, alt]]
+  return lines.map(([own, other], index) => (
+    <span key={index} data-part={index === 0 ? 'line' : 'kind'}>
+      <span dir="auto">{own}</span> {other && <span dir="auto">{other}</span>}
+    </span>
+  ))
+}
+
+function Picture({ image, className, small, strip }: { image: MenuImage; className?: string; small?: boolean; strip?: boolean }) {
+  return <img src={small ? image.thumb : image.url} width={image.width} height={image.height} className={className} data-cutout={image.cutout || undefined} data-strip={strip || undefined} alt="" loading="lazy" />
+}
+
+function Cost({ dish, lang }: { dish: Dish; lang: CardLang }) {
+  if (!dish.available) return <em>{menuDict(lang).soldOut}</em>
+  return (
+    <span data-part="price">
+      <Price dish={dish} lang={lang} />
+    </span>
+  )
+}
+
+const about = (dish: Dish, skin: Skin) => skin.about?.(dish.description) ?? dish.description
+
+function Row({ dish, lang, skin }: { dish: Dish; lang: CardLang; skin: Skin }) {
+  return (
+    <DishButton dish={dish} className={base.row}>
+      <span className={base.line}>
+        <strong data-part="name" dir="auto">
+          {dish.name}
+        </strong>
+        <i data-part="leader" aria-hidden />
+        <Cost dish={dish} lang={lang} />
+      </span>
+      {dish.description && (
+        <span data-part="about" dir="auto">
+          {about(dish, skin)}
+        </span>
+      )}
+      <Tags tags={dish.tags} lang={lang} className={base.tags} />
+    </DishButton>
+  )
+}
+
+function Card({ dish, section, lang, layout, skin }: { dish: Dish; section: Section; lang: CardLang; layout: Layout; skin: Skin }) {
+  return (
+    <DishButton dish={dish} className={base.card}>
+      <span className={base.cardPhoto} data-part="picture">
+        {dish.image ? <Picture image={dish.image} small={layout === 'grid' || layout === 'extras'} /> : <Art name={dish.art ?? section.art} />}
+      </span>
+      <span className={base.cardText} data-part="label">
+        <strong data-part="name">
+          <span dir="auto">{dish.name}</span>
+          {skin.bilingual && dish.alt && (
+            <span data-part="alt" dir="auto">
+              {dish.alt}
+            </span>
+          )}
+        </strong>
+        {dish.description && layout !== 'extras' && (
+          <span data-part="about" dir="auto">
+            {about(dish, skin)}
+          </span>
+        )}
+      </span>
+      <Cost dish={dish} lang={lang} />
+      <Tags tags={dish.tags} lang={lang} className={base.tags} />
+    </DishButton>
+  )
+}
+
+function Prices({ table, lang, labelledBy }: { table: Table; lang: CardLang; labelledBy: string }) {
+  const { dishes, groups } = table
+  return (
+    <table className={base.table} data-part="table" aria-labelledby={labelledBy}>
+      <thead>
+        {groups.some((group) => group.name) && (
+          <tr>
+            <td />
+            {groups.map((group, index) => (
+              <th key={index} scope="colgroup" colSpan={group.sizes.length}>
+                <span dir="auto">{group.name}</span>
+              </th>
+            ))}
+          </tr>
+        )}
+        <tr>
+          <td />
+          {groups.flatMap((group, index) =>
+            group.sizes.map((size, position) => (
+              <th key={`${index}-${position}`} scope="col" data-long={size.length > 3 || undefined}>
+                <bdi>{size}</bdi>
+              </th>
+            )),
+          )}
+        </tr>
+      </thead>
+      <tbody>
+        {dishes.map((dish) => (
+          <tr key={dish.id} data-sold-out={!dish.available || undefined}>
+            <th scope="row">
+              <DishButton dish={dish} className={base.row}>
+                <strong data-part="name" dir="auto">
+                  {dish.name}
+                </strong>
+                {!dish.available && <em>{menuDict(lang).soldOut}</em>}
+                {dish.description && (
+                  <span data-part="about" dir="auto">
+                    {dish.description}
+                  </span>
+                )}
+              </DishButton>
+            </th>
+            {dish.variants.map((variant, index) => (
+              <td key={index} data-part="price">
+                <bdi>
+                  {amount(variant.price)} <small>{currency(lang)}</small>
+                </bdi>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}

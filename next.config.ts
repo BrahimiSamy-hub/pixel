@@ -1,3 +1,4 @@
+import { networkInterfaces } from 'node:os'
 import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 
@@ -41,7 +42,23 @@ const appServicePages: Array<[service: string, page: string]> = [
 // Images uploaded in the ERP (shop, portfolio…) are served by the Pixel API's file server.
 const filesUrl = new URL(process.env.PIXEL_FILES_URL ?? 'http://localhost:4000/files')
 
+const securityHeaders = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+]
+
+// The dashboard shows a live preview of a client's menu in a frame; nobody else may.
+const erpOrigin = process.env.ERP_ORIGIN ?? 'http://localhost:3000'
+
+// Phones on the same Wi-Fi open the development site by this computer's address. Without this,
+// Next serves them the page but blocks its scripts, so nothing on it reacts.
+const lanAddresses = () =>
+  Object.values(networkInterfaces()).flatMap((list) => (list ?? []).filter(({ family, internal }) => family === 'IPv4' && !internal).map(({ address }) => address))
+
 const nextConfig: NextConfig = {
+  ...(process.env.NODE_ENV !== 'production' && { allowedDevOrigins: lanAddresses() }),
   reactCompiler: true,
   poweredByHeader: false,
   images: {
@@ -61,14 +78,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: '/(.*)',
-        headers: [
-          { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
-        ],
+        source: '/((?!m/).*)',
+        headers: [...securityHeaders, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
+      },
+      {
+        source: '/m/:path*',
+        headers: [...securityHeaders, { key: 'Content-Security-Policy', value: `frame-ancestors 'self' ${erpOrigin}` }],
       },
       {
         // Apple reads this file (no extension) as JSON.

@@ -1,0 +1,1395 @@
+/*
+ * One skin per picture menu, matched to the original artwork: its background picture, its colours
+ * (sampled from the file) and the closest free lettering. --p and --a are the client's two colours,
+ * so a skin can also serve another client.
+ */
+
+/* ── Ardoise: near-black slate, charcoal panels, yellow cut letters, red price flags ── */
+
+.ardoise {
+  --body: var(--font-barlow), var(--font-alexandria), system-ui, sans-serif;
+
+  & [data-part='ground'] {
+    background-image: url('/menu/poster/ground-ardoise.webp');
+  }
+
+  & section {
+    margin-inline: 8px;
+    padding-block: 24px 20px;
+    border-radius: 16px;
+    background: rgb(74 74 76 / 0.58);
+  }
+
+  & [data-part='main'] {
+    gap: 18px;
+    padding-top: 22px;
+  }
+
+  & [data-part='title'] {
+    color: var(--a);
+    -webkit-text-stroke: 0.035em currentcolor;
+  }
+
+  & [data-part='name'],
+  & [data-layout='rows'] [data-part='price'] {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  & section[data-layout='rows'] li {
+    border-bottom: 1px solid rgb(255 255 255 / 0.34);
+  }
+
+  & [data-part='name'],
+  & [data-layout='rows'] [data-part='price'] {
+    text-shadow: 0 1px 4px rgb(0 0 0 / 0.85);
+  }
+
+  & [data-part='about'] {
+    font-family: var(--font-nunito), var(--font-readex), sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+  }
+
+  & [data-price='sizes'] [data-size] {
+    display: grid;
+    justify-items: center;
+  }
+
+  @media (min-width: 900px) {
+    & section[data-photo] [data-part='photo'] {
+      inset-inline-end: 40px;
+      width: 320px;
+    }
+  }
+
+  /* A dish sold by the piece: one row of boxes under its name. */
+  & section[data-photo] li:only-child {
+    border: 0;
+
+    & button > :first-child {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-content: stretch;
+      gap: 22px;
+    }
+
+    & [data-part='leader'] {
+      display: none;
+    }
+
+    & [data-part='price'],
+    & [data-price='sizes'] {
+      display: grid;
+      width: 100%;
+      max-width: none;
+    }
+
+    & [data-price='sizes'] {
+      grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
+      gap: 22px 6px;
+    }
+  }
+
+  & section[data-photo] li:only-child [data-price='sizes'] [data-size] {
+    padding: 4px 10px 6px;
+    border: solid #fff;
+    border-width: 2px 1px 2px 3px;
+    border-radius: 9px 0;
+  }
+
+  & section[data-photo] li:only-child [data-size] [data-money] {
+    order: -1;
+    margin-top: -14px;
+    padding: 1px 5px;
+    font-size: 14px;
+    white-space: nowrap;
+    background: #e8232b;
+    rotate: 3deg;
+  }
+
+  & [data-layout='grid'] {
+    & [data-part='label'] {
+      z-index: 1;
+      margin-top: -14px;
+    }
+
+    & [data-part='label'] [data-part='name'] {
+      padding: 7px 14px;
+      border: solid #fff;
+      border-width: 2px 1px 2px 4px;
+      border-radius: 10px 0;
+      background: linear-gradient(100deg, #4a4a4d, #1b1b1d);
+      text-shadow: none;
+    }
+
+    & [data-part='price'] {
+      position: absolute;
+      z-index: 1;
+      inset-block-start: -4px;
+      inset-inline-start: 0;
+      padding: 4px 11px;
+      color: #fff;
+      background: #e8232b;
+      font-family: var(--display);
+      font-weight: 700;
+      clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+      rotate: -6deg;
+    }
+  }
+
+  /* Boxes: ingredients first, then the name and price on one black strip. */
+  & [data-kit] {
+    & [data-part='title'] {
+      --title: 66px;
+      color: transparent;
+      background: linear-gradient(var(--a), #f7931e);
+      background-clip: text;
+      -webkit-text-stroke: 0;
+    }
+
+    & [data-part='head'] {
+      justify-content: center;
+    }
+
+    & button [data-part='label'] {
+      display: contents;
+    }
+
+    & [data-part='label'] [data-part='name'] {
+      order: 3;
+      width: 100%;
+      margin-top: auto;
+      padding: 8px 6px 0;
+      border: 0;
+      border-radius: 0;
+      background: #0a0a0b;
+      font-family: var(--display);
+      font-size: 17px;
+      text-transform: uppercase;
+      clip-path: polygon(0 6%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    & [data-part='about'] {
+      font-family: var(--display);
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    & [data-part='price'],
+    & em {
+      position: static;
+      order: 4;
+      width: 100%;
+      margin-top: -6px;
+      padding: 0 6px 8px;
+      color: var(--a);
+      background: #0a0a0b;
+      font-size: 20px;
+      clip-path: none;
+      rotate: none;
+    }
+  }
+
+  & [data-layout='extras'] {
+    & [data-part='name'] {
+      font-family: var(--display);
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    & [data-part='price'] {
+      color: var(--a);
+    }
+  }
+}
+
+/* ── Bois: warm planks, poster red, white names, yellow ingredients ── */
+
+.bois {
+  --body: var(--font-montserrat), var(--font-readex), system-ui, sans-serif;
+  --small: #f9bf15;
+  --script: var(--font-damion), var(--font-lemonada), cursive;
+
+  & [data-part='ground'] {
+    background-image: linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2)), url('/menu/poster/ground-bois.webp');
+  }
+
+  & [data-part='title'] {
+    color: var(--a);
+    text-shadow: 0 2px 5px rgb(0 0 0 / 0.55);
+  }
+
+  /* Pizza bases and sweets are written by hand. */
+  & [data-layout='table'] [data-part='title'],
+  & [data-sweet] [data-part='title'] {
+    --title: 54px;
+    font-family: var(--script);
+    font-weight: 400;
+  }
+
+  & [data-layout='table'] [data-part='title'] {
+    color: #fff;
+  }
+
+  & [data-part='name'],
+  & [data-part='price'] {
+    font-weight: 700;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 0.9);
+  }
+
+  & [data-layout='rows'] :is([data-part='name'], [data-part='price']),
+  & [data-part='table'] :is([data-part='name'], td) {
+    font-size: 16px;
+  }
+
+  & [data-part='about'],
+  & [data-part='note'] {
+    color: var(--small);
+    font-size: 14px;
+    font-weight: 700;
+    text-shadow: 0 1px 3px #000;
+  }
+
+  & [data-part='table'] thead th {
+    color: var(--small);
+    font-weight: 900;
+  }
+
+  & :is([data-layout='grid'], [data-layout='extras']) :is([data-part='name'], [data-part='price']),
+  & [data-sweet][data-layout='rows'] :is([data-part='name'], [data-part='price']) {
+    font-family: var(--font-anton), var(--font-lalezar), sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  & [data-sweet][data-layout='rows'] [data-part='about'] {
+    color: #ff8e24;
+  }
+
+  & [data-layout='extras'] [data-part='title'] {
+    --title: 34px;
+    color: #fff;
+    font-family: var(--font-tilt), var(--font-alexandria), sans-serif;
+    text-transform: uppercase;
+  }
+}
+
+/* ── Cacao: chocolate stripes, brushed white titles, cream trays ── */
+
+.cacao {
+  --body: 'Arial Rounded MT Bold', 'Arial Rounded MT', var(--font-nunito), var(--font-baloo), system-ui, sans-serif;
+  --cocoa: color-mix(in srgb, var(--p) 75%, #000);
+  --bean: #361d0e;
+
+  & [data-part='ground'] {
+    background: repeating-linear-gradient(90deg, var(--p) 0 8px, var(--cocoa) 8px 16px);
+  }
+
+  & [data-part='brand'] {
+    display: grid;
+    place-items: center;
+    width: min(74cqi, 330px);
+    aspect-ratio: 1;
+    border: 3px dotted #fff;
+    border-radius: 50%;
+    background: var(--p);
+  }
+
+  & [data-part='brand'] img {
+    width: 100%;
+    scale: 1.1;
+  }
+
+  & [data-part='head'] {
+    justify-content: center;
+  }
+
+  & [data-part='title'] {
+    --title: 60px;
+    justify-content: center;
+    text-align: center;
+    -webkit-text-stroke: 0.012em currentcolor;
+  }
+
+  & [data-part='panel'] {
+    padding: 20px 10px;
+    border-radius: 12px;
+    color: var(--bean);
+    background: var(--a);
+    box-shadow: 0 0 0 7px var(--cocoa);
+  }
+
+  & :is([data-part='name'], [data-part='price'], [data-part='about']) {
+    font-weight: 800;
+    line-height: 1.12;
+  }
+
+  & [data-layout='grid'] button {
+    gap: 3px;
+  }
+
+  & [data-layout='grid'] [data-part='picture'] {
+    margin-bottom: 6px;
+  }
+
+  & [data-part='about'] {
+    font-size: 13px;
+  }
+
+  & [data-layout='extras'] {
+    & [data-part='panel'] {
+      margin-inline: 22px;
+      padding: 32px 8px 12px;
+    }
+
+    & [data-part='title'] {
+      --title: 30px;
+      margin-bottom: -34px;
+      padding: 2px 24px 4px;
+      border-radius: 16px;
+      background: var(--cocoa);
+    }
+
+    & ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px 2px;
+    }
+
+    & :is([data-part='name'], [data-part='price']) {
+      font-size: 12.5px;
+    }
+
+    & [data-part='picture'] {
+      height: 56px;
+    }
+  }
+
+  /* Set breakfasts: name and price above, everything it holds on the tray. */
+  & [data-layout='sets']:has([data-part='about']) {
+    & [data-part='head'] {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+
+    & [data-part='panel'] {
+      padding: 0;
+      background: none;
+      box-shadow: none;
+    }
+
+    & ul {
+      gap: 40px;
+    }
+
+    & button {
+      display: grid;
+      grid-template-columns: 1fr auto auto 1fr;
+      align-items: baseline;
+      gap: 0 14px;
+    }
+
+    & button::before {
+      content: '';
+      grid-area: 2 / 1 / 4 / -1;
+      place-self: stretch;
+      border-radius: 12px;
+      background: var(--a);
+      box-shadow: 0 0 0 7px var(--cocoa);
+    }
+
+    & [data-part='label'] {
+      display: contents;
+    }
+
+    & [data-part='name'] {
+      grid-area: 1 / 2;
+      margin-bottom: 10px;
+      color: #fff;
+      font-family: var(--display);
+      font-size: clamp(21px, 7cqi, 46px);
+      font-weight: 400;
+      text-align: end;
+    }
+
+    & [data-part='price'] {
+      grid-area: 1 / 3;
+      color: #fff;
+      font-family: var(--font-anton), var(--font-lalezar), sans-serif;
+      font-size: clamp(18px, 5.8cqi, 36px);
+      font-weight: 400;
+    }
+
+    & [data-part='picture'] {
+      z-index: 1;
+      grid-area: 2 / 1 / 3 / -1;
+      padding: 14px 10px 4px;
+    }
+
+    & [data-part='about'] {
+      z-index: 1;
+      grid-area: 3 / 1 / 4 / -1;
+      padding: 4px 12px 14px;
+      font-size: 14px;
+    }
+  }
+
+  & [data-part='table'] thead th {
+    color: var(--bean);
+  }
+}
+
+/* ── Tasse: pale paper with coloured cups, black tabs from the left edge ── */
+
+.tasse {
+  --body: var(--font-alexandria), system-ui, sans-serif;
+  --ink: #231f20;
+  background: #e1ddd8;
+
+  & [data-part='ground'] {
+    background-image: url('/menu/poster/ground-tasse.webp');
+    background-size: max(100vw, 430px) auto;
+
+    @media (min-width: 860px) {
+      background-size: 460px auto;
+    }
+  }
+
+  & [data-part='main'] {
+    gap: 34px;
+  }
+
+  & [data-part='head'] {
+    padding-inline: 0;
+  }
+
+  & [data-part='title'] {
+    --title: 25px;
+    min-width: 61cqi;
+    padding-block: 9px;
+    padding-inline: 38px 22px;
+    color: var(--on-p);
+    background: var(--p);
+    font-weight: 300;
+    text-transform: uppercase;
+  }
+
+  & [data-part='panel'] {
+    margin-inline: 36px 26px;
+  }
+
+  & [data-part='name'],
+  & [data-part='price'] {
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  & [data-part='about'] {
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  & [data-layout='rows'] button {
+    min-height: 44px;
+    gap: 1px;
+    padding-block: 5px;
+  }
+
+  & [data-layout='extras'] [data-part='picture'] {
+    display: none;
+  }
+
+  & [data-layout='extras'] ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  & [data-layout='extras'] button {
+    flex-direction: row;
+    justify-content: space-between;
+    min-height: 44px;
+    text-align: start;
+  }
+}
+
+/* ── Mandala: night green, fine gold lace, one long copper frame ── */
+
+.mandala {
+  --body: var(--font-antonio), var(--font-readex), system-ui, sans-serif;
+  --copper: color-mix(in srgb, var(--a) 62%, #a04a1c);
+  --shine: color-mix(in srgb, var(--a) 40%, #ffd873);
+
+  & [data-part='ground'] {
+    background: var(--p);
+  }
+
+  & [data-part='ground']::before,
+  & [data-part='ground']::after {
+    content: '';
+    position: absolute;
+    width: 420px;
+    aspect-ratio: 1;
+    background: #b9a24a;
+    opacity: 0.2;
+    mask: url('/menu/poster/mandala.webp') center / contain no-repeat;
+  }
+
+  & [data-part='ground']::before {
+    top: 6%;
+    left: -220px;
+  }
+
+  & [data-part='ground']::after {
+    right: -190px;
+    bottom: 2%;
+  }
+
+  & [data-part='brand'] img {
+    width: min(86cqi, 430px);
+    max-height: 300px;
+  }
+
+  & [data-part='main'] {
+    margin: 26px 12px 40px;
+    border: 4px solid;
+    border-image: linear-gradient(90deg, var(--copper), var(--shine) 50%, var(--copper)) 1;
+  }
+
+  & [data-part='head'],
+  & [data-part='note'] {
+    padding-inline: 26px;
+  }
+
+  & [data-part='panel'] {
+    margin-inline: 26px;
+  }
+
+  & [data-part='title'] {
+    --title: 44px;
+  }
+
+  & [data-part='title'] span {
+    color: transparent;
+    background: linear-gradient(95deg, var(--copper), var(--shine) 45%, var(--copper));
+    background-clip: text;
+  }
+
+  & [data-part='name'] {
+    font-size: 19px;
+    font-weight: 500;
+  }
+
+  & [data-part='price'] {
+    color: var(--a);
+    font-size: 19px;
+    font-weight: 500;
+  }
+
+  & [data-part='leader'] {
+    flex: 1;
+    min-width: 20px;
+    border-bottom: 2px dotted var(--a);
+  }
+
+  & [data-part='about'] {
+    font-size: 15.5px;
+    font-weight: 500;
+  }
+
+  & [data-part='note'] {
+    color: var(--a);
+    font-size: 18px;
+  }
+
+  /* One sentence in a frame with cut corners: name and price, separated by bars. */
+  & [data-layout='extras'] {
+    --line: var(--copper);
+
+    & [data-part='panel'] {
+      padding: 16px 14px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(var(--shine), var(--shine)) 5px 5px / 34px 2px,
+        linear-gradient(var(--shine), var(--shine)) 5px 5px / 2px 24px,
+        linear-gradient(var(--shine), var(--shine)) calc(100% - 5px) 5px / 34px 2px,
+        linear-gradient(var(--shine), var(--shine)) calc(100% - 5px) 5px / 2px 24px,
+        linear-gradient(var(--shine), var(--shine)) 5px calc(100% - 5px) / 34px 2px,
+        linear-gradient(var(--shine), var(--shine)) 5px calc(100% - 5px) / 2px 24px,
+        linear-gradient(var(--shine), var(--shine)) calc(100% - 5px) calc(100% - 5px) / 34px 2px,
+        linear-gradient(var(--shine), var(--shine)) calc(100% - 5px) calc(100% - 5px) / 2px 24px;
+      background-repeat: no-repeat;
+    }
+
+    & [data-part='title'] {
+      --title: 28px;
+    }
+
+    & [data-part='title'] span {
+      color: #fff;
+      background: none;
+    }
+
+    & [data-part='picture'] {
+      display: none;
+    }
+
+    & ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 12px;
+    }
+
+    & li:not(:last-child) {
+      padding-inline-end: 12px;
+      border-inline-end: 0;
+      background: linear-gradient(#fff, #fff) 100% 50% / 2px 18px no-repeat;
+    }
+
+    & button {
+      flex-direction: row;
+      min-height: 44px;
+    }
+
+    & [data-part='name'] {
+      font-size: 18px;
+    }
+  }
+}
+
+@media (min-width: 1104px) {
+  .mandala [data-part='main'] {
+    margin-inline: auto;
+  }
+}
+
+/* ── Soleil: bright yellow with leaves, red tabs, photo strips ── */
+
+.soleil {
+  --body: var(--font-quicksand), var(--font-baloo), system-ui, sans-serif;
+  --ink: #563100;
+
+  & [data-part='ground'] {
+    background-image: url('/menu/poster/ground-soleil.webp');
+  }
+
+  & nav {
+    --glass: #2a1a06;
+  }
+
+  & [data-part='brand'] img {
+    width: min(88cqi, 460px);
+  }
+
+  & [data-part='banner-logo'] {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 3%;
+    width: 34%;
+    height: 70%;
+    margin-block: auto;
+    object-fit: contain;
+    object-position: 100% 50%;
+    filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+  }
+
+  & [data-part='title'] {
+    --title: 23px;
+    padding: 7px 15px;
+    border-radius: 9px;
+    color: var(--on-a);
+    background: var(--a);
+    text-transform: uppercase;
+    -webkit-text-stroke: 0.025em currentcolor;
+  }
+
+  & [data-part='main'] {
+    gap: 38px;
+  }
+
+  & [data-part='name'],
+  & [data-part='price'],
+  & [data-part='note'] {
+    font-size: 17.5px;
+    font-weight: 700;
+    -webkit-text-stroke: 0.028em currentcolor;
+  }
+
+  & [data-layout='extras'] {
+    & [data-part='panel'] {
+      margin-inline: 0;
+    }
+
+    & ul {
+      gap: 24px 0;
+    }
+
+    & [data-part='name'] {
+      font-size: 16px;
+    }
+
+    & [data-part='price'] {
+      width: 100%;
+      padding-block: 3px;
+      color: var(--on-a);
+      background: var(--a);
+      font-size: 16px;
+    }
+
+    & [data-part='price']::before {
+      content: '+ ';
+    }
+  }
+}
+
+/* ── Festin: red and orange crumpled paper, cartoon titles, white price tags ── */
+
+.festin {
+  --body: var(--font-josefin), var(--font-alexandria), system-ui, sans-serif;
+  --sun: #ffc52f;
+  --tag: var(--font-fredoka), var(--font-baloo), sans-serif;
+
+  & [data-part='ground'] {
+    background-image: url('/menu/poster/ground-festin.webp');
+    background-size: 100% 100%;
+  }
+
+  & [data-part='head'] {
+    justify-content: center;
+  }
+
+  & [data-part='title'] {
+    display: grid;
+    justify-content: center;
+    gap: 4px;
+    color: #ffd21f;
+    text-align: center;
+  }
+
+  & [data-part='line'] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 14px;
+    text-shadow:
+      1px 1px 0 #f7a51c,
+      2px 3px 0 #e8590c,
+      3px 5px 0 #c23a08,
+      4px 7px 0 #8f1d08,
+      6px 11px 9px rgb(0 0 0 / 0.45);
+  }
+
+  & [data-sweet] [data-part='line'] {
+    color: #ff5a1f;
+    text-shadow:
+      1px 1px 0 #ff7a3c,
+      2px 3px 0 #d8330d,
+      3px 5px 0 #a81a0c,
+      5px 9px 9px rgb(0 0 0 / 0.45);
+  }
+
+  & [data-part='kind'] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 12px;
+    color: transparent;
+    background: linear-gradient(#fff 30%, #b9b9bd 85%);
+    background-clip: text;
+    font-size: 0.56em;
+    text-transform: uppercase;
+    filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.5));
+  }
+
+  & [data-part='name'] {
+    font-size: 17px;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  & [data-part='name'] [data-part='alt'] {
+    font-family: var(--font-lalezar), sans-serif;
+    font-size: 1.05em;
+    font-weight: 400;
+  }
+
+  & [data-part='price'] {
+    color: #d01620;
+    font-family: var(--tag);
+    font-weight: 600;
+  }
+
+  & [data-price='single'] [data-money],
+  & [data-size] [data-money],
+  & [data-price='request'] {
+    display: inline-block;
+    padding: 1px 7px;
+    background: #fff;
+  }
+
+  & [data-size] {
+    display: grid;
+    justify-items: center;
+  }
+
+  & [data-size] > small {
+    padding: 0 7px;
+    color: #fff;
+    background: #231f20;
+    font-size: 12px;
+  }
+
+  & [data-layout='grid'] {
+    & button {
+      gap: 0;
+    }
+
+    & [data-part='label'] {
+      order: 3;
+      gap: 6px;
+      width: 100%;
+    }
+
+    & [data-part='about'] {
+      width: fit-content;
+      padding: 4px 9px 6px;
+      color: #1c120a;
+      background: var(--sun);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* One price: a tag above the dish. */
+    & [data-part='price'] {
+      order: -1;
+      z-index: 1;
+      margin-bottom: -10px;
+      font-size: 18px;
+    }
+
+    & [data-tag] {
+      margin-top: 30px;
+    }
+
+    /* Several sizes: a row of tags at the foot of the pizza, on top of its name plate. */
+    & button:has([data-price='sizes']) {
+      & [data-part='price'] {
+        order: 2;
+        margin: -22px -6px 0;
+        font-size: 13px;
+      }
+
+      & [data-price='sizes'] {
+        flex-wrap: nowrap;
+        gap: 3px;
+      }
+
+      & [data-money] {
+        padding-inline: 4px;
+      }
+
+      & [data-part='label'] {
+        gap: 0;
+        overflow: hidden;
+        border-radius: 0 0 9px 9px;
+      }
+
+      & [data-part='label'] > [data-part='name'] {
+        width: 100%;
+        padding: 6px 4px 4px;
+        background: #231f20;
+      }
+
+      & [data-part='about'] {
+        width: 100%;
+        min-height: 58px;
+      }
+    }
+  }
+
+  & [data-sweet][data-layout='grid'] {
+    & [data-part='price'] {
+      order: 4;
+      margin: 4px 0 0;
+      font-size: 16px;
+    }
+
+    & [data-part='name'] {
+      font-weight: 700;
+    }
+  }
+
+  & [data-layout='extras'] {
+    & [data-part='panel'] {
+      padding: 26px 8px 16px;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    & [data-part='title'] {
+      margin-bottom: -26px;
+      padding: 5px 16px 2px;
+      background: #231f20;
+      font-family: var(--body);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.3;
+      rotate: -1.5deg;
+    }
+
+    & [data-part='title'] > span {
+      color: var(--sun);
+      background: none;
+      font-size: inherit;
+      text-shadow: none;
+      text-transform: none;
+      filter: none;
+    }
+
+    & [data-part='title'] {
+      display: flex;
+      gap: 0 8px;
+    }
+
+    & [data-part='label'] {
+      z-index: 1;
+      margin-top: -14px;
+    }
+
+    & [data-part='name'] {
+      padding: 2px 9px 1px;
+      border-radius: 99px;
+      color: #fff;
+      background: #d01620;
+      font-family: var(--tag);
+      font-size: 13px;
+      text-transform: none;
+    }
+
+    & [data-part='name'] [data-part='alt'] {
+      display: none;
+    }
+
+    & [data-part='price'] [data-money] {
+      color: #231f20;
+      background: var(--sun);
+      font-size: 14px;
+    }
+
+    & [data-size] {
+      grid-auto-flow: column;
+      align-items: center;
+    }
+
+    & [data-size] > small {
+      color: #231f20;
+      background: none;
+    }
+  }
+
+  & [data-layout='rows'] {
+    & [data-part='name'] {
+      font-weight: 700;
+    }
+
+    & li + li {
+      border-top: 1px solid rgb(255 255 255 / 0.3);
+    }
+  }
+}
+
+/* ── Labyrinthe: carved red, melted chocolate, white-rimmed letters ── */
+
+.labyrinthe {
+  --body: var(--font-montserrat), var(--font-alexandria), system-ui, sans-serif;
+
+  & nav {
+    --pill: #fff;
+    --on-pill: var(--a);
+  }
+
+  & [data-part='ground'] {
+    background-image: url('/menu/poster/ground-labyrinthe.webp');
+  }
+
+  & [data-part='hero'] {
+    padding-top: 33cqi;
+    padding-top: clamp(128px, 31vw, 330px);
+  }
+
+  & [data-part='brand'] img {
+    width: min(80cqi, 420px);
+  }
+
+  & [data-part='tagline'] {
+    max-width: 21ch;
+    font-family: var(--display);
+    font-size: 28px;
+    line-height: 1.3;
+  }
+
+  & [data-part='head'] {
+    justify-content: center;
+  }
+
+  & [data-part='title'] {
+    --title: 60px;
+    justify-content: center;
+    gap: 0 0.28em;
+    color: var(--a);
+    text-align: center;
+    text-transform: uppercase;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 10px #fff;
+    filter: drop-shadow(0 3px 5px rgb(60 0 0 / 0.55));
+  }
+
+  & [data-part='word'] {
+    display: inline-block;
+  }
+
+  & [data-part='word']::first-letter {
+    color: #231f20;
+    font-size: 1.18em;
+  }
+
+  & [data-part='name'],
+  & [data-part='price'] {
+    font-weight: 900;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  & [data-layout='rows'] :is([data-part='name'], [data-part='price']) {
+    font-size: 16px;
+  }
+
+  & [data-part='card'],
+  & :is([data-layout='grid'], [data-layout='extras']) button {
+    gap: 2px;
+  }
+
+  & :is([data-layout='grid'], [data-layout='extras']) [data-part='picture'] {
+    margin-bottom: 6px;
+  }
+
+  & [data-layout='grid'] :is([data-part='name'], [data-part='price']) {
+    font-size: 15.5px;
+  }
+
+  & [data-part='note'] {
+    width: fit-content;
+    margin-inline: auto;
+    padding: 3px 14px;
+    border-radius: 99px;
+    background: #4a0d08;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  & [data-part='leader'] {
+    flex: 1;
+    min-width: 12px;
+    border-bottom: 3px dotted #fff;
+  }
+
+  & [data-layout='extras'] {
+    & [data-part='panel'] {
+      padding: 26px 8px 18px;
+      border: 2.5px solid #fff;
+      border-radius: 18px;
+    }
+
+    & [data-part='title'] {
+      --title: 32px;
+      margin-bottom: -20px;
+      -webkit-text-stroke: 0;
+    }
+
+    & [data-part='word'],
+    & [data-part='word']::first-letter {
+      color: #fff;
+      font-size: 1em;
+    }
+
+    & :is([data-part='name'], [data-part='price']) {
+      font-size: 13px;
+    }
+  }
+
+  & [data-tag='new'] {
+    padding: 5px 8px 14px;
+    border-radius: 0;
+    color: #c00d12;
+    background: #ededed;
+    font-family: var(--font-antonio), var(--font-lalezar), sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  }
+}
+
+/* ── Prestige: black satin, old gold, slanted photographs ── */
+
+.prestige {
+  --body: var(--font-cinzel), var(--font-alexandria), serif;
+  --cut: var(--font-tilt), var(--font-alexandria), sans-serif;
+
+  & [data-part='ground'] {
+    background-image: url('/menu/poster/ground-prestige.webp');
+    background-size: 100% 100%;
+  }
+
+  & [data-part='head'] {
+    justify-content: center;
+    padding-block: 14px 8px;
+  }
+
+  & [data-part='title'] {
+    justify-content: center;
+    color: var(--a);
+    text-align: center;
+    -webkit-text-stroke: 0.035em currentcolor;
+  }
+
+  & [data-part='price'] {
+    color: var(--a);
+    font-family: var(--cut);
+    font-weight: 400;
+    -webkit-text-stroke: 0.03em currentcolor;
+  }
+
+  & [data-part='name'] {
+    justify-items: start;
+    font-weight: 400;
+  }
+
+  & [data-part='name'] [data-part='alt'] {
+    font-family: var(--font-alexandria), sans-serif;
+    font-size: 0.86em;
+    font-weight: 300;
+  }
+
+  & [data-layout='photos'] {
+    & [data-part='panel'] {
+      margin-inline: 0;
+    }
+
+    & ul {
+      gap: 14px;
+    }
+
+    & button {
+      display: grid;
+      grid-template-columns: 50% 50%;
+      min-height: 138px;
+      border: solid var(--a);
+      border-width: 9px 0 9px 9px;
+      background: linear-gradient(90deg, #58595b, #39393b);
+      text-align: start;
+    }
+
+    & [data-part='name'] {
+      gap: 3px;
+      font-size: 18px;
+    }
+
+    & [data-part='price'] {
+      font-size: 21px;
+    }
+
+    & [data-part='picture'] {
+      grid-area: 1 / 2 / 3 / 3;
+      position: absolute;
+      inset: -9px 0 -9px -14%;
+      width: auto;
+      height: auto;
+      clip-path: polygon(19% 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    & [data-part='picture'] > * {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      object-position: 50% 50%;
+      filter: none;
+    }
+
+    /* Light sliding over glass. */
+    & [data-part='picture']::after {
+      content: '';
+      position: absolute;
+      inset: -90% -8% 38% -22%;
+      border-radius: 50%;
+      background: linear-gradient(200deg, rgb(255 255 255 / 0.04) 40%, rgb(255 255 255 / 0.32));
+    }
+
+    & [data-part='label'] {
+      z-index: 1;
+      align-self: end;
+      justify-items: start;
+      padding-block: 10px 0;
+      padding-inline: 14px 2px;
+      text-align: start;
+    }
+
+    & [data-part='price'],
+    & em {
+      z-index: 1;
+      grid-column: 1;
+      align-self: start;
+      justify-self: start;
+      padding: 5px 14px 10px;
+    }
+
+    & em {
+      margin: 6px 14px 12px;
+      padding: 3px 10px;
+    }
+
+    & li:nth-child(even) button {
+      border-width: 9px 9px 9px 0;
+      background: linear-gradient(270deg, #58595b, #39393b);
+    }
+
+    & li:nth-child(even) [data-part='picture'] {
+      grid-area: 1 / 1 / 3 / 2;
+      inset: -9px -14% -9px 0;
+      clip-path: polygon(0 0, 81% 0, 100% 100%, 0 100%);
+    }
+
+    /* Arabic: everything mirrored. */
+    & li:nth-child(odd) button:dir(rtl) {
+      border-width: 9px 9px 9px 0;
+
+      & [data-part='picture'] {
+        inset: -9px -14% -9px 0;
+        clip-path: polygon(0 0, 81% 0, 100% 100%, 0 100%);
+      }
+    }
+
+    & li:nth-child(even) button:dir(rtl) {
+      border-width: 9px 0 9px 9px;
+
+      & [data-part='picture'] {
+        inset: -9px 0 -9px -14%;
+        clip-path: polygon(19% 0, 100% 0, 100% 100%, 0 100%);
+      }
+    }
+
+    & li:nth-child(even) :is([data-part='label'], [data-part='price'], em) {
+      grid-column: 2;
+      justify-self: end;
+      justify-items: end;
+      padding-inline: 2px 14px;
+      text-align: end;
+    }
+
+    & li:nth-child(even) [data-part='label'] [data-part='name'] {
+      justify-items: end;
+    }
+  }
+
+  & [data-part='photo'] img:not([data-cutout]) {
+    border: 4px solid var(--a);
+  }
+
+  & [data-layout='rows'] {
+    & [data-part='panel'] {
+      margin-inline-end: 0;
+    }
+
+    & li {
+      position: relative;
+      padding-inline-start: 18px;
+    }
+
+    & li::before {
+      content: '';
+      position: absolute;
+      top: 21px;
+      inset-inline-start: calc(var(--gutter) * -1);
+      width: 26px;
+      height: 5px;
+      background: var(--a);
+    }
+
+    & [data-part='name'] {
+      max-width: 34cqi;
+      font-size: 16px;
+      line-height: 1.15;
+    }
+
+    & [data-part='price'] {
+      width: 27cqi;
+      max-width: none;
+      padding: 4px 8px;
+      color: #fff;
+      background: var(--a);
+      font-size: 17px;
+      text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+    }
+
+    & [data-price='sizes'] {
+      justify-content: flex-start;
+      gap: 0 8px;
+      font-size: 15px;
+    }
+  }
+
+  & [data-aside] [data-part='photo'] {
+    inset-inline-start: 41cqi;
+    width: 24cqi;
+  }
+
+  & [data-layout='grid'] {
+    & ul {
+      gap: 26px 24px;
+    }
+
+    & button {
+      gap: 4px;
+      padding-bottom: 14px;
+      border: 2px solid #fff;
+      background: linear-gradient(#2b2b2d, #4b4b4e);
+    }
+
+    & [data-part='label'] {
+      display: contents;
+    }
+
+    & [data-part='label'] [data-part='name'] {
+      order: -1;
+      align-self: stretch;
+      justify-items: center;
+      margin: 8px -9px 0 -3px;
+      padding: 7px 4px;
+      background: var(--a);
+      font-family: var(--cut);
+      text-transform: uppercase;
+      clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%);
+    }
+
+    & [data-part='about'] {
+      order: 2;
+      padding-inline: 8px;
+      font-family: var(--cut);
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    & [data-part='price'] {
+      order: 3;
+      align-self: flex-start;
+      margin-block: auto -26px;
+      margin-inline-start: -12px;
+      padding: 5px 13px;
+      border-radius: 14px 14px 14px 4px;
+      color: #fff;
+      background: var(--a);
+    }
+  }
+}

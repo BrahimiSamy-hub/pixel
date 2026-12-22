@@ -1,0 +1,879 @@
+/*
+ * Rapido: fast food that delivers. From the menu Pixel drew for Riza Food: night to brand colour,
+ * a fine net of lines, orange tabs stuck to the edge, thin frames the food breaks out of,
+ * hand-cut white lettering and prices in relief.
+ */
+
+.page {
+  --body: var(--font-archivo), var(--font-readex), system-ui, sans-serif;
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  overflow-x: clip;
+  color: #fff;
+  background: var(--night);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The ground stays put while the menu slides over it. */
+.page::before {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background:
+    var(--net) 50% 0 / 156px,
+    linear-gradient(90deg, var(--night), var(--mid) 52%, var(--p));
+}
+
+.page:dir(rtl)::before {
+  background:
+    var(--net) 50% 0 / 156px,
+    linear-gradient(270deg, var(--night), var(--mid) 52%, var(--p));
+}
+
+:where(.page) p {
+  text-wrap: pretty;
+}
+
+:where(.page) :is(ul, p, h1, h2) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page button {
+  font-family: inherit;
+}
+
+.page :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.name,
+.tab,
+.badge,
+.nav a,
+.top strong,
+.price,
+.plus,
+.extra strong,
+.table,
+.cellName,
+.sticker,
+.page em {
+  font-family: var(--display);
+  font-weight: var(--weight);
+  font-stretch: var(--stretch);
+  line-height: var(--leading);
+}
+
+/* ── Head ────────────────────────────────────────────────── */
+
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  padding: 44px 16px 40px;
+  text-align: center;
+  container-type: inline-size;
+}
+
+.langs {
+  display: flex;
+  justify-self: end;
+  margin-top: -32px;
+}
+
+.langs a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.langs a[aria-current] {
+  border-bottom: 3px solid var(--a);
+}
+
+.logo img {
+  display: block;
+  width: min(78cqi, 420px);
+  max-height: 200px;
+  object-fit: contain;
+}
+
+.name {
+  font-size: min(calc(90cqi / var(--chars) / var(--letter)), 110px);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.contact a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding-inline: 18px;
+  border: 2px solid var(--a);
+  border-radius: 99px;
+  color: #fff;
+  background: rgb(0 0 0 / 0.22);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact svg {
+  color: var(--a);
+}
+
+/* The bar itself is in category-nav.module.css. */
+.nav {
+  --glass: var(--night);
+  --pill: var(--a);
+  --on-pill: var(--on-a);
+}
+
+/* ── Sections ────────────────────────────────────────────── */
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 62px;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: 46px 0 56px;
+}
+
+.section {
+  position: relative;
+  scroll-margin-top: 96px;
+  container-type: inline-size;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-inline-end: 16px;
+}
+
+/* Stuck to the edge of the page, like a label coming out of a folder. */
+.tab {
+  position: relative;
+  z-index: 2;
+  padding: 15px 28px 9px 24px;
+  border-start-end-radius: 16px;
+  border-end-end-radius: 16px;
+  background: var(--a);
+  font-size: min(calc(56cqi / var(--chars) / var(--letter)), 48px);
+  text-shadow: 0 2px 0 rgb(0 0 0 / 0.22);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 150px;
+  padding: 9px 12px 6px;
+  border: 3px solid var(--a);
+  border-radius: 12px;
+  color: #2c7a1a;
+  background: #fff;
+  font-size: 15px;
+  text-transform: uppercase;
+  rotate: 3deg;
+}
+
+.badge svg {
+  flex: none;
+  color: #4aa51f;
+  fill: #8fd14f;
+}
+
+.frame {
+  position: relative;
+  margin: 18px 14px 0;
+  padding: 24px 18px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+}
+
+.note {
+  margin-bottom: 16px;
+}
+
+.photo {
+  position: relative;
+  pointer-events: none;
+}
+
+.photo > :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 12px rgb(0 0 0 / 0.42));
+}
+
+.photo > img:not([data-cutout]) {
+  border-radius: 18px;
+}
+
+/* ── Rows ────────────────────────────────────────────────── */
+
+.row {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font-size: 16px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.top strong {
+  font-size: 23px;
+}
+
+.price {
+  flex: none;
+  font-size: 24px;
+  white-space: nowrap;
+}
+
+.price small {
+  font-size: 0.8em;
+}
+
+.price[data-price='sizes'] {
+  display: grid;
+  justify-items: end;
+  font-size: 19px;
+}
+
+.about {
+  max-width: 52ch;
+  color: color-mix(in srgb, var(--a) 62%, #fff);
+}
+
+.plus {
+  justify-self: start;
+  padding: 6px 12px 3px;
+  border-radius: 8px;
+  background: var(--a);
+  font-size: 19px;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.25);
+  text-transform: uppercase;
+}
+
+.thumb {
+  width: 76px;
+  height: 76px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.thumb[data-cutout] {
+  object-fit: contain;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tags [data-tag] {
+  padding: 2px 10px;
+  border-radius: 99px;
+  color: var(--on-a);
+  background: var(--a);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.page em {
+  flex: none;
+  padding: 5px 10px 2px;
+  border-radius: 8px;
+  background: #d81e2c;
+  font-size: 16px;
+  font-style: normal;
+}
+
+[data-sold-out] :is(strong, .cellName span) {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* The photo sits across the top edge of the frame, beside the tab. */
+.section[data-layout='rows'] .frame {
+  margin-top: 74px;
+  padding-top: 92px;
+}
+
+.section[data-layout='rows'] .photo {
+  position: absolute;
+  inset-block-start: -128px;
+  inset-inline-end: -4px;
+  width: min(54cqi, 260px);
+}
+
+/* A dish that is wide rather than tall leaves less room above the first line. */
+.section[data-layout='rows'] .frame:has(.sticker) {
+  padding-top: 72px;
+}
+
+.section[data-layout='rows'] .frame:has(.sticker) .photo {
+  inset-block-start: -78px;
+  width: min(60cqi, 290px);
+}
+
+.sticker {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-end: calc(100% - 24px);
+  width: 112px;
+  rotate: -5deg;
+}
+
+.sticker svg {
+  display: block;
+  width: 100%;
+}
+
+.sticker span {
+  position: absolute;
+  inset: 24% 4% auto 0;
+  font-size: 19px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ── Stars: prices in relief ─────────────────────────────── */
+
+.section[data-layout='big'] .frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding-inline-end: 0;
+}
+
+.section[data-layout='big'] .photo {
+  grid-column: 2;
+  grid-row: 1;
+  margin: -64px -12px -34px -18px;
+}
+
+.stars {
+  display: grid;
+  gap: 14px;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.stars .top {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stars .top strong {
+  font-size: min(8.4cqi, 40px);
+}
+
+.stars .price {
+  color: #f6f4f1;
+  font-family: var(--font-titan), var(--display);
+  font-size: min(13cqi, 74px);
+  line-height: 1;
+  rotate: -6deg;
+  text-shadow:
+    1px 1px 0 var(--a),
+    2px 2px 0 var(--a),
+    3px 3px 0 var(--line),
+    4px 4px 0 var(--line),
+    5px 5px 0 var(--deep),
+    6px 6px 0 var(--deep),
+    9px 12px 10px rgb(0 0 0 / 0.45);
+}
+
+.stars .price small {
+  font-size: 0.72em;
+}
+
+/* ── Price table ─────────────────────────────────────────── */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: min(4.5cqi, 27px);
+  table-layout: fixed;
+}
+
+.section[data-layout='table'] .frame {
+  margin-top: 64px;
+  padding: 0 10px 92px 14px;
+}
+
+.table tr > :first-child {
+  width: 34%;
+  text-align: start;
+}
+
+.table :is(th, td) {
+  padding: 0;
+  font-weight: inherit;
+  text-align: center;
+}
+
+.table thead tr:first-child th {
+  position: relative;
+  padding: 26px 3px 6px;
+}
+
+.table thead tr:first-child th span {
+  position: relative;
+  display: block;
+  padding: 8px 2px 4px;
+  border-radius: 9px;
+  background: var(--a);
+  font-size: min(4.1cqi, 25px);
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.25);
+}
+
+.disc {
+  display: block;
+  width: min(23cqi, 150px);
+  height: auto;
+  margin: -84px auto -10px;
+  border-radius: 50%;
+  filter: drop-shadow(0 9px 9px rgb(0 0 0 / 0.45));
+}
+
+.table thead tr:last-child :is(th, td) {
+  padding-block: 8px 4px;
+  font-size: min(5.4cqi, 30px);
+}
+
+.table .unit {
+  color: var(--a);
+  font-size: 15px !important;
+}
+
+.table tbody tr {
+  border-top: 1px solid rgb(255 255 255 / 0.26);
+}
+
+.table [data-first] {
+  border-inline-start: 1px solid rgb(255 255 255 / 0.34);
+}
+
+/* The unit is written once, in the corner, when the columns are narrow. */
+.table tbody small {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.table tbody td {
+  padding-top: 4px;
+}
+
+.cellName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 0 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font-size: min(4.3cqi, 27px);
+  text-align: start;
+  cursor: pointer;
+}
+
+/* The falling slices, laid along the bottom edge. */
+.section[data-layout='table'] .photo {
+  position: absolute;
+  inset-block-end: -46px;
+  inset-inline-start: 50%;
+  width: 122px;
+  translate: -50% 90px;
+  rotate: 90deg;
+}
+
+.page:dir(rtl) .section[data-layout='table'] .photo {
+  translate: 50% 90px;
+}
+
+.section[data-layout='table'] .photo > :is(img, svg) {
+  filter: drop-shadow(12px 0 8px rgb(0 0 0 / 0.4));
+}
+
+/* ── Extras ──────────────────────────────────────────────── */
+
+.section[data-layout='extras'] .head {
+  justify-content: center;
+  padding: 0;
+}
+
+.section[data-layout='extras'] .tab {
+  padding: 13px 22px 7px;
+  border-radius: 12px;
+  font-size: min(calc(52cqi / var(--chars) / var(--letter)), 38px);
+}
+
+.section[data-layout='extras'] .frame {
+  margin-top: -27px;
+  padding: 46px 8px 20px;
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 6px;
+}
+
+.extra {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.extraPhoto {
+  display: grid;
+  place-items: end center;
+  height: 104px;
+  margin-bottom: 8px;
+}
+
+.extraPhoto > * {
+  display: block;
+  max-width: min(27cqi, 130px);
+  width: 100%;
+  height: 104px;
+  object-fit: contain;
+  filter: drop-shadow(0 9px 7px rgb(0 0 0 / 0.42));
+}
+
+.extra strong {
+  font-size: 19px;
+}
+
+.extra .price {
+  color: var(--a);
+  font-size: 22px;
+}
+
+/* ── End ─────────────────────────────────────────────────── */
+
+.empty {
+  padding: 80px 16px;
+  font-size: 22px;
+  text-align: center;
+}
+
+.footer {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 36px 16px calc(30px + env(safe-area-inset-bottom));
+  background: rgb(0 0 0 / 0.3);
+  text-align: center;
+}
+
+.credit {
+  padding-block: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Wide: the original poster's layout ──────────────────── */
+
+@media (min-width: 860px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 78px 0;
+  }
+
+  .section:not([data-layout='extras']) {
+    grid-column: 1 / -1;
+  }
+
+  .frame {
+    margin-inline: 40px 90px;
+    padding: 38px 40px;
+  }
+
+  .section[data-layout='rows'] .frame {
+    margin-top: 28px;
+    padding: 34px 40px;
+    padding-inline-end: 380px;
+  }
+
+  .section[data-layout='rows'] .photo,
+  .section[data-layout='rows'] .frame:has(.sticker) .photo {
+    inset-block-start: 50%;
+    inset-inline-end: -64px;
+    width: 400px;
+    translate: 0 -50%;
+  }
+
+  .sticker {
+    width: 180px;
+    inset-block-start: -84px;
+    inset-inline-end: calc(100% - 130px);
+  }
+
+  .sticker span {
+    font-size: 31px;
+  }
+
+  .top strong {
+    font-size: 32px;
+  }
+
+  .price {
+    font-size: 32px;
+  }
+
+  .section[data-layout='big'] .photo {
+    max-width: 400px;
+    margin: -80px 0 -40px auto;
+  }
+
+  .stars .top {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .section[data-layout='table'] .frame {
+    margin-top: 110px;
+    padding: 0 100px 26px 40px;
+  }
+
+  .table tbody small {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .table .unit {
+    visibility: hidden;
+  }
+
+  .section[data-layout='table'] .photo {
+    inset-block: auto 40px;
+    inset-inline: auto -86px;
+    width: 190px;
+    translate: none !important;
+    rotate: none;
+  }
+
+  .disc {
+    margin-top: -120px;
+  }
+
+  .section[data-layout='extras'] .frame {
+    margin-inline: 24px;
+  }
+
+  .extraPhoto,
+  .extraPhoto > * {
+    height: 140px;
+  }
+}
+
+/* ── Motion ──────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo img {
+    animation: arrive 0.9s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+  }
+
+  .sticker {
+    animation: nudge 2.4s ease-in-out infinite;
+  }
+
+  .section:not([data-layout='table']) .photo > :is(img, svg) {
+    animation: idle 3.6s ease-in-out infinite alternate;
+  }
+
+  @supports (animation-timeline: view()) {
+    .tab {
+      animation: slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+
+    .page:dir(rtl) .tab {
+      animation-name: slide-rtl;
+    }
+
+    .section[data-layout='extras'] .tab {
+      animation: none;
+    }
+
+    /* Rides in from the side and brakes. */
+    .section[data-layout='big'] .photo,
+    .section[data-layout='rows'] .photo {
+      animation: ride linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+
+    .page:dir(rtl) .section:is([data-layout='big'], [data-layout='rows']) .photo {
+      animation-name: ride-rtl;
+    }
+
+    .stars .price {
+      animation: stamp linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 26%;
+    }
+
+    .disc {
+      animation: spin linear both;
+      animation-timeline: view();
+    }
+
+    .extraPhoto > * {
+      animation: drop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+
+    .shelf li:nth-child(3n + 2) .extraPhoto > * {
+      animation-range: entry 14% cover 28%;
+    }
+
+    .shelf li:nth-child(3n) .extraPhoto > * {
+      animation-range: entry 28% cover 32%;
+    }
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(-40px) scale(0.7);
+    opacity: 0;
+  }
+}
+
+@keyframes nudge {
+  0%,
+  70%,
+  100% {
+    transform: none;
+  }
+
+  78% {
+    transform: rotate(6deg) scale(1.06);
+  }
+
+  86% {
+    transform: rotate(-5deg) scale(1.06);
+  }
+}
+
+@keyframes idle {
+  to {
+    transform: translateY(-7px) rotate(1.4deg);
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slide-rtl {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes ride {
+  0% {
+    transform: translateX(70vw) rotate(12deg);
+  }
+
+  75% {
+    transform: translateX(-10px) rotate(-6deg);
+  }
+}
+
+@keyframes ride-rtl {
+  0% {
+    transform: translateX(-70vw) rotate(-12deg);
+  }
+
+  75% {
+    transform: translateX(10px) rotate(6deg);
+  }
+}
+
+@keyframes stamp {
+  from {
+    transform: scale(1.7) rotate(-14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(-150deg);
+  }
+
+  to {
+    transform: rotate(150deg);
+  }
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-60px) rotate(-18deg);
+    opacity: 0;
+  }
+}
