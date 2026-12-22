@@ -11,7 +11,7 @@ export function priceTable(items: Dish[]): Table | null {
   const counts = new Map<string, Dish[]>()
   for (const dish of items) if (dish.variants.length > 1) counts.set(key(dish), [...(counts.get(key(dish)) ?? []), dish])
   const dishes = [...counts.values()].sort((a, b) => b.length - a.length)[0]
-  if (!dishes || dishes.length < 2 || dishes[0]!.variants.length > 4) return null
+  if (!dishes || dishes.length < 2) return null
   const groups: Table['groups'] = []
   for (const { label } of dishes[0]!.variants) {
     const cut = label.lastIndexOf(' ')
@@ -20,5 +20,7 @@ export function priceTable(items: Dish[]): Table | null {
     if (last && last.name === name) last.sizes.push(label.slice(cut + 1))
     else groups.push({ name, sizes: [label.slice(cut + 1)] })
   }
+  // Six prices fit on a phone only as two short groups.
+  if (dishes[0]!.variants.length > (groups.length === 2 ? 6 : 4)) return null
   return { dishes, groups }
 }

@@ -21,6 +21,7 @@ const worlds: Record<MenuWorld, ComponentType<WorldProps>> = { braise: Braise, c
   festin: Poster,
   labyrinthe: Poster,
   prestige: Poster,
+  piment: Poster,
 }
 
 export function MenuPage({ menu, lang }: { menu: PublicMenu; lang: CardLang }) {

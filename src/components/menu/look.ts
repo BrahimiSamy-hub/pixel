@@ -13,8 +13,8 @@ type Lettering = {
   leading?: number
 }
 
-/** `lace` belongs to one design and is not offered as a choice. */
-type Named = Exclude<MenuFont, 'auto'> | 'lace'
+/** `lace` and `chili` belong to one design each and are not offered as a choice. */
+type Named = Exclude<MenuFont, 'auto'> | 'lace' | 'chili'
 
 const letterings: Record<Named, Lettering> = {
   impact: { latin: 'archivo', arabic: 'readex', width: 0.5, weight: 900, stretch: '62%', upper: true, leading: 0.9 },
@@ -27,6 +27,7 @@ const letterings: Record<Named, Lettering> = {
   classic: { latin: 'fraunces', arabic: 'amiri', width: 0.6, weight: 700, leading: 1.02 },
   poster: { latin: 'anton', arabic: 'lalezar', width: 0.47, leading: 1.12 },
   lace: { latin: 'amarante', arabic: 'ruqaa', width: 0.5, leading: 1.1 },
+  chili: { latin: 'saira', arabic: 'baloo', width: 0.66, weight: 900, leading: 1 },
   geo: { latin: 'tilt', arabic: 'alexandria', width: 0.68, upper: true, leading: 1.1 },
   brush: { latin: 'satisfy', arabic: 'lemonada', width: 0.46, leading: 1.15 },
   round: { latin: 'quicksand', arabic: 'baloo', width: 0.66, weight: 700, leading: 1.1 },
@@ -45,6 +46,7 @@ const own: Record<MenuWorld, Named> = { braise: 'street', comptoir: 'ticket', vi
   festin: 'comic',
   labyrinthe: 'elegant',
   prestige: 'geo',
+  piment: 'chili',
 }
 
 /** The lettering as CSS variables: every title in every world is set with these. */

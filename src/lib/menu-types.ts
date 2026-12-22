@@ -2,7 +2,7 @@
 // src/features/menus/lib/menu-schema.ts). Type-only copy: validation happens in the API.
 import type { CardLang, SocialPlatform } from './card-types'
 
-export const menuWorlds = ['braise', 'comptoir', 'vitrine', 'maison', 'rapido', 'ardoise', 'bois', 'cacao', 'tasse', 'mandala', 'soleil', 'festin', 'labyrinthe', 'prestige'] as const
+export const menuWorlds = ['braise', 'comptoir', 'vitrine', 'maison', 'rapido', 'ardoise', 'bois', 'cacao', 'tasse', 'mandala', 'soleil', 'festin', 'labyrinthe', 'prestige', 'piment'] as const
 export type MenuWorld = (typeof menuWorlds)[number]
 /** Lettering styles; `auto` = the world's own. */
 export const menuFonts = ['auto', 'impact', 'comic', 'street', 'candy', 'script', 'retro', 'deco', 'classic', 'ticket', 'poster', 'geo', 'brush', 'round', 'modern', 'elegant'] as const

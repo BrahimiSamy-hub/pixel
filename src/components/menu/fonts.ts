@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { Alexandria, Amarante, Amiri, Anton, Antonio, Aref_Ruqaa, Archivo, Baloo_Bhaijaan_2, Bangers, Barlow, Bigshot_One, Cinzel, Courier_Prime, Damion, Federo, Fraunces, Fredoka, Josefin_Sans, Kaushan_Script, Lalezar, Lemonada, Luckiest_Guy, Montserrat, Nunito, Quicksand, Rakkas, Readex_Pro, Satisfy, Shrikhand, Tilt_Neon, Titan_One } from 'next/font/google'
+import { Alexandria, Amarante, Amiri, Anton, Antonio, Aref_Ruqaa, Archivo, Baloo_Bhaijaan_2, Bangers, Barlow, Bigshot_One, Cinzel, Courier_Prime, Damion, Federo, Fraunces, Fredoka, Josefin_Sans, Kaushan_Script, Lalezar, Lemonada, Luckiest_Guy, Montserrat, Nunito, Outfit, Quicksand, Rakkas, Readex_Pro, Saira, Satisfy, Shrikhand, Tilt_Neon, Titan_One } from 'next/font/google'
 
 // Body fonts are preloaded; lettering is declared here but only downloaded by menus that use it.
 const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap' })
@@ -18,6 +18,8 @@ const bigshot = Bigshot_One({ weight: '400', subsets: ['latin'], display: 'swap'
 const damion = Damion({ weight: '400', subsets: ['latin', 'latin-ext'], display: 'swap', preload: false })
 const montserrat = Montserrat({ subsets: ['latin', 'latin-ext'], display: 'swap', preload: false })
 const nunito = Nunito({ subsets: ['latin', 'latin-ext'], display: 'swap', preload: false })
+const outfit = Outfit({ subsets: ['latin', 'latin-ext'], display: 'swap', preload: false })
+const saira = Saira({ subsets: ['latin', 'latin-ext'], display: 'swap', preload: false })
 const quicksand = Quicksand({ subsets: ['latin', 'latin-ext'], display: 'swap', preload: false })
 const satisfy = Satisfy({ weight: '400', subsets: ['latin'], display: 'swap', preload: false })
 const tilt = Tilt_Neon({ subsets: ['latin', 'latin-ext'], display: 'swap', preload: false })
@@ -34,7 +36,7 @@ const rakkas = Rakkas({ weight: '400', subsets: ['arabic'], display: 'swap', pre
 const ruqaa = Aref_Ruqaa({ weight: ['400', '700'], subsets: ['arabic'], display: 'swap', preload: false })
 const amiri = Amiri({ weight: ['400', '700'], subsets: ['arabic'], display: 'swap', preload: false })
 
-const families = { archivo, readex, fraunces, bangers, luckiest, titan, kaushan, shrikhand, federo, courier, amarante, barlow, bigshot, damion, montserrat, nunito, quicksand, satisfy, tilt, alexandria, anton, antonio, cinzel, fredoka, josefin, lalezar, baloo, lemonada, rakkas, ruqaa, amiri }
+const families = { archivo, readex, fraunces, bangers, luckiest, titan, kaushan, shrikhand, federo, courier, amarante, barlow, bigshot, damion, montserrat, nunito, outfit, saira, quicksand, satisfy, tilt, alexandria, anton, antonio, cinzel, fredoka, josefin, lalezar, baloo, lemonada, rakkas, ruqaa, amiri }
 
 /**
  * `--font-<name>` for each family, without the "… Fallback" next/font appends: that one is Arial

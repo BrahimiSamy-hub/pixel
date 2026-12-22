@@ -1393,3 +1393,398 @@
     }
   }
 }
+
+/* ── Piment: chilli red, brush rings, square white letters ── */
+
+.piment {
+  --body: var(--font-outfit), var(--font-alexandria), system-ui, sans-serif;
+  --cut: var(--font-saira), var(--font-baloo), sans-serif;
+  --hand: var(--font-damion), var(--font-lemonada), cursive;
+  --yolk: linear-gradient(100deg, #ffd21a, #fbb016 60%, #f58a1f);
+
+  & [data-part='ground'] {
+    background-image: linear-gradient(rgb(110 5 10 / 0.16), rgb(110 5 10 / 0.16)), url('/menu/poster/ground-piment.webp');
+    background-size: 100% 100%;
+  }
+
+  & nav {
+    --pill: #fff;
+    --on-pill: #d5121b;
+  }
+
+  & [data-part='brand'] img {
+    width: min(46cqi, 210px);
+  }
+
+  & [data-part='title'] {
+    display: block;
+    line-height: 1;
+  }
+
+  & [data-part='nos'] {
+    display: block;
+    margin-bottom: 1px;
+    font-family: var(--body);
+    font-size: 0.78em;
+    font-weight: 200;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  & [data-part='title'] > span:not([data-part='kind']) {
+    text-transform: uppercase;
+  }
+
+  & [data-part='kind'] {
+    display: inline-block;
+    font-family: var(--hand);
+    font-size: 0.86em;
+    font-weight: 400;
+  }
+
+  & [data-part='kind'][data-plain] {
+    font-family: var(--body);
+    font-size: 0.62em;
+    font-weight: 600;
+  }
+
+  & [data-part='name'] {
+    font-family: var(--cut);
+    font-weight: 800;
+  }
+
+  & [data-part='price'] {
+    font-family: var(--cut);
+    font-weight: 800;
+  }
+
+  & [data-part='leader'] {
+    flex: 1;
+    min-width: 14px;
+    border-bottom: 3px dotted rgb(255 255 255 / 0.85);
+  }
+
+  & [data-part='about'] {
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  /* The dish in its brush-drawn ring, over the end of the title. */
+  & [data-photo] [data-part='photo'] {
+    display: grid;
+    grid-template: 100% / 100%;
+    place-items: center;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  @media (max-width: 859px) {
+    & [data-photo] [data-part='photo'] {
+      inset-inline-end: 4px;
+      inset-block-end: calc(100% - 30px);
+      width: 41cqi;
+    }
+
+    & [data-photo] [data-part='head'] {
+      min-height: 34cqi;
+      padding-inline-end: 44cqi;
+    }
+
+    & [data-photo] [data-part='panel'] {
+      padding-top: 32px;
+    }
+  }
+
+  & [data-part='photo']::before,
+  & [data-layout='grid'] [data-part='picture']::before {
+    content: '';
+    grid-area: 1 / 1;
+    width: 100%;
+    aspect-ratio: 1;
+    background: url('/menu/poster/ring.webp') center / contain no-repeat;
+  }
+
+  & [data-photo] [data-part='photo'] img {
+    grid-area: 1 / 1;
+    width: auto;
+    max-width: 96%;
+    max-height: 92%;
+  }
+
+  /* Over the white card of the burgers. */
+  & [data-photo] [data-part='panel'] {
+    z-index: 3;
+  }
+
+  & [data-layout='grid'] {
+    & [data-part='picture'] {
+      position: relative;
+      display: grid;
+      grid-template: 100% / 100%;
+      place-items: center;
+      width: min(100%, 176px);
+      height: auto;
+      aspect-ratio: 1;
+    }
+
+    & [data-part='picture'] > * {
+      grid-area: 1 / 1;
+      width: 88%;
+      height: 88%;
+      object-position: 50% 50%;
+    }
+
+    & [data-part='name'] {
+      font-size: 19px;
+    }
+  }
+
+  /* Lines drawn with a dry brush under each pizza. */
+  & [data-part='table'] {
+    & tbody tr {
+      background: linear-gradient(90deg, rgb(255 255 255 / 0.75), #fff 12% 38%, rgb(255 255 255 / 0.45) 52%, #fff 70%, rgb(255 255 255 / 0.3)) 0 100% / 100% 1px no-repeat;
+    }
+
+    & thead tr:last-child {
+      background: linear-gradient(90deg, transparent, #fff 20% 80%, rgb(255 255 255 / 0.3)) 0 100% / 100% 1px no-repeat;
+    }
+
+    & thead th {
+      padding-bottom: 5px;
+      font-family: var(--cut);
+      font-weight: 800;
+    }
+
+    &[data-dense] {
+      & [data-part='name'] {
+        font-family: var(--body);
+        font-weight: 600;
+        overflow-wrap: normal;
+      }
+
+      & thead th[scope='colgroup'] {
+        white-space: nowrap;
+      }
+    }
+
+    & thead th[scope='colgroup'] {
+      font-size: 16px;
+      text-align: center;
+    }
+  }
+
+  /* Supplements: small pictures, one price for all of them beside the title. */
+  & [data-layout='extras'] {
+    margin-inline: 12px;
+    padding: 16px 0 18px;
+    border-radius: 22px;
+
+    & [data-part='head'] {
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+
+    & [data-part='title'] {
+      flex: none;
+      font-size: 24px;
+    }
+
+    & [data-part='title'] > span {
+      text-transform: none;
+    }
+
+    & ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px 4px;
+    }
+
+    & [data-part='name'] {
+      font-family: var(--body);
+      font-size: 13px;
+      font-weight: 600;
+      overflow-wrap: break-word;
+    }
+  }
+
+  & [data-part='shared'] {
+    font-family: var(--cut);
+    font-size: 18px;
+    font-weight: 900;
+
+    & [data-price='single'] {
+      display: block;
+      padding: 3px 14px;
+      border-radius: 10px;
+      color: #d5121b;
+      background: #fff;
+    }
+
+    & [data-price='sizes'] {
+      gap: 4px 16px;
+    }
+
+    & [data-size] {
+      display: grid;
+      justify-items: center;
+      font-size: 16px;
+      line-height: 1.15;
+    }
+  }
+
+  & [data-box='outline'] {
+    border: 2px solid #fff;
+  }
+
+  & [data-box='dark'] {
+    background: rgb(60 8 10 / 0.6);
+  }
+
+  & [data-box='white'][data-layout='extras'],
+  & [data-box='white'] [data-part='head'] {
+    color: #d5121b;
+    background: linear-gradient(90deg, #fff 45%, transparent 60%), radial-gradient(circle, #ed1c24 1.6px, transparent 2px) 0 0 / 34px 27px, #fff;
+  }
+
+  & [data-box='white'][data-layout='extras'] {
+    background: #fff;
+
+    & [data-part='head'] {
+      background: none;
+    }
+
+    & [data-part='shared'] [data-price] {
+      color: #fff;
+      background: #d5121b;
+    }
+
+    & [data-part='name'] {
+      color: #a80d15;
+    }
+  }
+
+  & [data-box='white']:not([data-layout='extras']) [data-part='head'] {
+    margin-inline: 12px;
+    padding: 18px 44cqi 14px 18px;
+    border-radius: 24px;
+  }
+
+  /* The giant pizza over its slate. */
+  & [data-box='slate'] {
+    & ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    & [data-part='head'] {
+      justify-content: center;
+      text-align: center;
+    }
+
+    & button {
+      gap: 0;
+    }
+
+    & [data-part='picture'] {
+      z-index: 1;
+      width: min(88%, 420px);
+      margin-bottom: -84px;
+    }
+
+    & [data-part='picture'] > * {
+      width: 108%;
+      height: 108%;
+    }
+
+    & [data-part='label'],
+    & [data-part='price'] {
+      width: 100%;
+      background: #3a3a3c;
+    }
+
+    & [data-part='label'] {
+      padding: 78px 14px 2px;
+      border: solid #fff;
+      border-width: 2px 2px 0;
+      border-radius: 20px 20px 0 0;
+    }
+
+    & [data-part='price'] {
+      padding: 0 14px 16px;
+      border: solid #fff;
+      border-width: 0 2px 2px;
+      margin-top: -1px;
+      border-radius: 0 0 20px 20px;
+      color: var(--a);
+      font-family: var(--body);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    & [data-part='name'] {
+      font-size: 27px;
+    }
+  }
+
+  & :is([data-box='gold'], [data-box='gift']) {
+    margin-inline: 12px;
+    padding-block: 18px;
+    border-radius: 20px;
+    color: #1d1410;
+    background: var(--yolk);
+
+    & [data-part='leader'] {
+      border-color: rgb(29 20 16 / 0.7);
+    }
+  }
+
+  & [data-box='gold'] {
+    & [data-part='title'] {
+      font-size: 26px;
+    }
+
+    & [data-part='kind'][data-plain] {
+      font: inherit;
+    }
+
+    &[data-photo] [data-part='head'] {
+      min-height: 62px;
+      padding-inline-end: 96px;
+    }
+
+    &[data-photo] [data-part='panel'] {
+      padding: 0;
+    }
+
+    &[data-photo] [data-part='photo'] {
+      inset-block-end: calc(100% + 4px);
+      inset-inline-end: 0;
+      translate: none;
+      inset-block-start: auto;
+      width: 66px;
+    }
+
+    &[data-photo] [data-part='photo']::before {
+      content: none;
+    }
+
+    &[data-photo] [data-part='photo'] img {
+      filter: none;
+    }
+  }
+
+  & [data-box='gift'] {
+    background: linear-gradient(90deg, transparent 22px, #d5121b 22px 25px, #ffb400 25px 41px, #d5121b 41px 44px, transparent 44px), #ffd60a;
+    padding-inline-start: 50px;
+
+    & [data-part='title'] {
+      color: #d5121b;
+      font-size: min(9.4cqi, 40px);
+    }
+
+    & [data-part='leader'],
+    & [data-part='price'] {
+      display: none;
+    }
+  }
+}

@@ -35,6 +35,12 @@ type Skin = {
   /** A wide photo above the first category it fits. */
   banners?: boolean
   drip?: boolean
+  /** A light "Nos" over the title of a kind of dish, in French. */
+  nos?: RegExp
+  /** Supplements that all cost the same: the price is printed once, beside the title. */
+  sharedPrice?: boolean
+  /** The box some categories are drawn in, styled by the skin. */
+  box?: (section: Section) => string | undefined
 }
 type PosterWorld = Exclude<MenuWorld, 'braise' | 'comptoir' | 'vitrine' | 'maison' | 'rapido'>
 const commas = /\s*[,،]\s*(?![^(]*\))/g
@@ -49,6 +55,15 @@ const looks: Record<PosterWorld, Skin> = {
   festin: { ground: '#c4141c', bilingual: 'all', about: (text) => text.replace(commas, ' | ') },
   labyrinthe: { ground: '#d40a10', drip: true, photo: 'start', initials: true },
   prestige: { ground: '#161616', bilingual: 'dishes', photo: 'middle' },
+  piment: {
+    ground: '#ed1c24',
+    nos: /^(pizza (?!xxl)|burger|salade|sandwich|fajita|moulou|f-zone|taco|plat|boisson|dessert|cr[êe]pe)/i,
+    sharedPrice: true,
+    box: ({ name, kind }) => {
+      if (kind === 'EXTRAS') return /pizza/i.test(name) ? 'outline' : /burger/i.test(name) ? 'white' : / /.test(name) ? 'dark' : undefined
+      return /^burger/i.test(name) ? 'white' : /xxl/i.test(name) ? 'slate' : /\b(fit|gym)\b/i.test(name) ? 'gold' : /surprise|\bbox\b/i.test(name) ? 'gift' : undefined
+    },
+  },
 }
 
 /** Sweet things are set in another lettering or colour on some of the menus. */
@@ -167,13 +182,21 @@ function Block({ section, lang, skin, children }: { section: Section; lang: Card
   const written = section.items.some((dish) => dish.description)
   const aside = layout === 'rows' && section.image && !wide && section.items.length > 1 && !(skin.photo === 'middle' && written) ? skin.photo : undefined
 
+  const prices = (dish: Dish) => JSON.stringify([dish.price, dish.variants.map(({ label, price }) => [label, price])])
+  const shared = skin.sharedPrice && layout === 'extras' && section.items.length > 1 && new Set(section.items.map(prices)).size === 1
+
   return (
-    <section id={section.anchor} className={base.section} data-layout={layout} data-kit={(layout === 'grid' && /box|menu|formule/i.test(section.name)) || undefined} data-sweet={sweet.test(section.name) || undefined} data-aside={aside} data-photo={beside && section.image && !wide && !aside ? true : undefined} aria-labelledby={id}>
+    <section id={section.anchor} className={base.section} data-layout={layout} data-box={skin.box?.(section)} data-kit={(layout === 'grid' && /box|menu|formule/i.test(section.name)) || undefined} data-sweet={sweet.test(section.name) || undefined} data-aside={aside} data-photo={beside && section.image && !wide && !aside ? true : undefined} aria-labelledby={id}>
       {children}
       <div className={base.head} data-part="head">
         <h2 id={id} data-part="title" style={chars(section.name, section.name.length > 15 ? 10 : 7)}>
-          <Title section={section} skin={skin} />
+          <Title section={section} skin={skin} lang={lang} />
         </h2>
+        {shared && (
+          <span data-part="shared">
+            <Price dish={section.items[0]!} lang={lang} />
+          </span>
+        )}
         {!beside && section.image && <Picture image={section.image} className={base.headPhoto} strip={section.image.width > section.image.height * 1.9} />}
       </div>
       {section.description && (
@@ -191,7 +214,7 @@ function Block({ section, lang, skin, children }: { section: Section; lang: Card
         {others.length > 0 && (
           <ul className={base[layout === 'table' ? 'rows' : layout]} data-roomy={roomy || undefined}>
             {others.map((dish) => (
-              <li key={dish.id}>{beside ? <Row dish={dish} lang={lang} skin={skin} /> : <Card dish={dish} section={section} lang={lang} layout={layout} skin={skin} />}</li>
+              <li key={dish.id}>{beside ? <Row dish={dish} lang={lang} skin={skin} /> : <Card dish={dish} section={section} lang={lang} layout={layout} skin={skin} priced={shared} />}</li>
             ))}
           </ul>
         )}
@@ -200,7 +223,25 @@ function Block({ section, lang, skin, children }: { section: Section; lang: Card
   )
 }
 
-function Title({ section: { name, alt }, skin }: { section: Section; skin: Skin }) {
+function Title({ section: { name, alt }, skin, lang }: { section: Section; skin: Skin; lang: CardLang }) {
+  if (skin.nos) {
+    // "Pizza galette" and "Moulou مطلوع": the second part is written in another hand.
+    const [, main, rest] = /^(.+?)\s+(galette|maison|\(.+\)|[\u0600-\u06ff\s]+)$/i.exec(name) ?? [null, name, '']
+    return (
+      <>
+        {lang === 'fr' && skin.nos.test(name) && <small data-part="nos">Nos</small>}
+        <span dir="auto">{main}</span>
+        {rest && (
+          <>
+            {' '}
+            <span data-part="kind" data-plain={/^[(\u0600-\u06ff]/.test(rest) || undefined} dir="auto">
+              {rest}
+            </span>
+          </>
+        )}
+      </>
+    )
+  }
   if (skin.initials)
     return name.split(' ').map((word, index) => (
       <span key={index} data-part="word" dir="auto">
@@ -254,7 +295,7 @@ function Row({ dish, lang, skin }: { dish: Dish; lang: CardLang; skin: Skin }) {
   )
 }
 
-function Card({ dish, section, lang, layout, skin }: { dish: Dish; section: Section; lang: CardLang; layout: Layout; skin: Skin }) {
+function Card({ dish, section, lang, layout, skin, priced }: { dish: Dish; section: Section; lang: CardLang; layout: Layout; skin: Skin; priced?: boolean }) {
   return (
     <DishButton dish={dish} className={base.card}>
       <span className={base.cardPhoto} data-part="picture">
@@ -275,7 +316,7 @@ function Card({ dish, section, lang, layout, skin }: { dish: Dish; section: Sect
           </span>
         )}
       </span>
-      <Cost dish={dish} lang={lang} />
+      {!(priced && dish.available) && <Cost dish={dish} lang={lang} />}
       <Tags tags={dish.tags} lang={lang} className={base.tags} />
     </DishButton>
   )
@@ -284,7 +325,7 @@ function Card({ dish, section, lang, layout, skin }: { dish: Dish; section: Sect
 function Prices({ table, lang, labelledBy }: { table: Table; lang: CardLang; labelledBy: string }) {
   const { dishes, groups } = table
   return (
-    <table className={base.table} data-part="table" aria-labelledby={labelledBy}>
+    <table className={base.table} data-part="table" data-dense={dishes[0]!.variants.length > 4 || undefined} aria-labelledby={labelledBy}>
       <thead>
         {groups.some((group) => group.name) && (
           <tr>

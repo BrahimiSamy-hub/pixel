@@ -550,6 +550,34 @@
   font-size: 16px;
 }
 
+/* Two groups of three prices: the currency moves to the corner of the table on a phone. */
+.table[data-dense] {
+  & :is([data-part='price'], thead th) {
+    width: 11cqi;
+  }
+
+  & :is(th, td):nth-child(5) {
+    width: 13cqi;
+  }
+
+  & [data-part='name'] {
+    font-size: 15px;
+  }
+
+  & [data-part='price'] {
+    padding-top: 12px;
+    font-size: 14.5px;
+  }
+
+  & thead th {
+    font-size: 16px;
+  }
+
+  & td small {
+    display: none;
+  }
+}
+
 /* ── End ─────────────────────────────────────────────────── */
 
 .empty {
@@ -649,6 +677,32 @@
   .table [data-part='price'],
   .table thead th {
     width: 120px;
+  }
+
+  .table[data-dense] {
+    & :is([data-part='price'], thead th) {
+      width: 88px;
+    }
+
+    & :is(th, td):nth-child(5) {
+      width: 116px;
+    }
+
+    & [data-part='name'] {
+      font-size: 19px;
+    }
+
+    & [data-part='price'] {
+      font-size: 17px;
+    }
+
+    & thead th {
+      font-size: 20px;
+    }
+
+    & td small {
+      display: inline;
+    }
   }
 }
 
