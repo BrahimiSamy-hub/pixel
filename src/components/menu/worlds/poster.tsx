@@ -272,6 +272,8 @@ function Title({ section: { name, alt }, skin, lang }: { section: Section; skin:
   if (skin.initials && lang !== 'ar')
     return name.split(' ').map((word, index) => (
       <span key={index} data-part="word" dir={dirOf(word, lang)}>
+        {/* The space is for screen readers and search engines, which read "LesPeufes" without it. */}
+        {index > 0 && ' '}
         {word}
       </span>
     ))
