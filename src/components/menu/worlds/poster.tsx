@@ -35,6 +35,8 @@ type Skin = {
   /** A wide photo above the first category it fits. */
   banners?: boolean
   drip?: boolean
+  /** Theatre curtains that open on the logo, a word under it and a good-bye at the end. */
+  stage?: { word: string; end: Record<CardLang, string> }
   /** A light "Nos" over the title of a kind of dish, in French. */
   nos?: RegExp
   /** Supplements that all cost the same: the price is printed once, beside the title. */
@@ -63,6 +65,12 @@ const looks: Record<PosterWorld, Skin> = {
       if (kind === 'EXTRAS') return /pizza/i.test(name) ? 'outline' : /burger/i.test(name) ? 'white' : / /.test(name) ? 'dark' : undefined
       return /^burger/i.test(name) ? 'white' : /xxl/i.test(name) ? 'slate' : /\b(fit|gym)\b/i.test(name) ? 'gold' : /surprise|\bbox\b/i.test(name) ? 'gift' : undefined
     },
+  },
+  scene: {
+    sheet: 'light',
+    about: bracketed,
+    stage: { word: 'Menu', end: { fr: 'Bon appétit !', en: 'Enjoy!', ar: 'شهية طيبة' } },
+    box: ({ name, kind }) => (kind === 'EXTRAS' ? (/suppl/i.test(name) ? 'plus' : 'tray') : /club|sandwich/i.test(name) ? 'frame' : undefined),
   },
 }
 
@@ -102,6 +110,13 @@ export function Poster({ menu }: WorldProps) {
       <MenuShell sections={sections} lang={lang}>
         <header className={base.hero} data-part="hero">
           {skin.drip && <img className={base.drip} src="/menu/poster/drip.webp" width={1200} height={300} alt="" />}
+          {skin.stage && (
+            <div className={base.curtains} aria-hidden>
+              <i />
+              <i />
+              <b />
+            </div>
+          )}
           <LangSwitch menu={menu} className={base.langs} />
           <h1 className={base.brand} data-part="brand">
             {media.logo ? (
@@ -115,6 +130,11 @@ export function Poster({ menu }: WorldProps) {
           {settings.tagline && (
             <p data-part="tagline" dir="auto">
               {settings.tagline}
+            </p>
+          )}
+          {skin.stage && (
+            <p data-part="word" aria-hidden>
+              {skin.stage.word}
             </p>
           )}
           <ContactLinks menu={menu} className={base.contact} />
@@ -142,6 +162,7 @@ export function Poster({ menu }: WorldProps) {
         </main>
 
         <footer className={base.footer} data-part="footer">
+          {skin.stage && <p data-part="end">{skin.stage.end[lang]}</p>}
           {(settings.address || settings.hours) && (
             <p dir="auto">
               {settings.address}

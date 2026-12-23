@@ -1788,3 +1788,190 @@
     }
   }
 }
+
+/* ── Scène: cream paper, one red ink, engravings and a theatre curtain ── */
+
+.scene {
+  --body: var(--font-source), var(--font-readex), system-ui, sans-serif;
+  --cut: var(--font-league), var(--font-lalezar), sans-serif;
+  --ink: var(--p);
+  --rose: color-mix(in srgb, var(--p) 26%, var(--a));
+  background: var(--a);
+
+  & [data-part='ground'] {
+    background: radial-gradient(120% 70% at 50% 0, rgb(255 255 255 / 0.5), transparent 60%), var(--a);
+  }
+
+  & nav {
+    --glass: color-mix(in srgb, var(--p) 88%, #000);
+    background: color-mix(in srgb, var(--p) 55%, transparent);
+    --pill: var(--a);
+    --on-pill: var(--p);
+  }
+
+  & [data-part='hero'] {
+    gap: 14px;
+    padding-block: 92px 40px;
+  }
+
+  & [data-part='brand'] img {
+    width: min(56cqi, 300px);
+  }
+
+  & [data-part='word'] {
+    font-family: var(--display);
+    font-size: min(27cqi, 150px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+  }
+
+  & [data-part='hero'] a {
+    z-index: 3;
+    background: var(--a);
+  }
+
+  /* Titles underlined to their own length. */
+  & [data-part='title'] {
+    display: inline-block;
+    padding-bottom: 7px;
+    border-bottom: 3px solid currentcolor;
+    letter-spacing: -0.02em;
+    --title: 32px;
+  }
+
+  & [data-part='name'],
+  & [data-part='price'] {
+    font-family: var(--cut);
+    font-weight: 400;
+    letter-spacing: 0.022em;
+  }
+
+  & [data-layout='rows'] :is([data-part='name'], [data-part='price']) {
+    font-size: 26px;
+    line-height: 1.12;
+  }
+
+  & [data-price='request'] {
+    font-size: 0.8em;
+  }
+
+  & [data-part='about'] {
+    font-size: 16px;
+  }
+
+  & [data-part='price'] small {
+    font-size: 1em;
+  }
+
+  & [data-size] > small {
+    font-size: 0.7em;
+  }
+
+  & [data-photo] [data-part='photo'] {
+    width: 43cqi;
+    height: 158px;
+  }
+
+  & [data-photo] [data-part='head'] {
+    min-height: 124px;
+  }
+
+  & img[data-cutout] {
+    filter: none;
+    mix-blend-mode: multiply;
+  }
+
+  /* The clubs, framed at the top of the card. */
+  & [data-box='frame'] {
+    margin-inline: 12px;
+    padding-block: 22px 16px;
+    border: 3px solid var(--p);
+    border-radius: 30px;
+  }
+
+  /* Supplements, capsules and flavours: black on a rose tray, two by two. */
+  & [data-layout='extras'] {
+    & [data-part='head'] {
+      justify-content: space-between;
+      padding-inline-end: 24px;
+    }
+
+    & [data-part='title'] {
+      --title: 28px;
+      border: 0;
+      padding: 0;
+      font-family: var(--cut);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    & [data-part='panel'] {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      color: #170706;
+      background: var(--rose);
+    }
+
+    & ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 22px;
+    }
+
+    & button {
+      flex-flow: row wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      min-height: 42px;
+      gap: 0 4px;
+      padding-block: 7px;
+      text-align: start !important;
+    }
+
+    & [data-part='picture']:not(:has(img)) {
+      display: none;
+    }
+
+    & [data-part='label'] {
+      justify-items: start;
+    }
+
+    & [data-part='name'],
+    & [data-part='price'] {
+      font-size: 20px;
+    }
+  }
+
+  & [data-box='plus'] [data-price='single']::before {
+    content: '+';
+  }
+
+  & [data-part='end'] {
+    font-family: var(--cut);
+    font-size: 46px;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 860px) {
+    & [data-part='title'] {
+      --title: 44px;
+    }
+
+    & [data-photo] [data-part='photo'] {
+      width: 330px;
+      height: 340px;
+    }
+
+    & [data-photo] [data-part='head'] {
+      min-height: 0;
+    }
+
+    & [data-box='frame'] {
+      padding: 34px 26px;
+    }
+  }
+}

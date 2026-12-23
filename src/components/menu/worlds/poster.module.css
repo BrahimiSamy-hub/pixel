@@ -153,6 +153,42 @@
   filter: drop-shadow(0 5px 6px rgb(60 0 0 / 0.6));
 }
 
+/* Two red curtains tied to the sides of the stage, and the pelmet they hang from. */
+.curtains {
+  --fold: repeating-linear-gradient(90deg, #6f0b0a 0 2px, #a31513 9px, #c9221d 17px, #a31513 26px, #6f0b0a 35px);
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.curtains i {
+  position: absolute;
+  inset-block: 0 24px;
+  left: 0;
+  width: 51%;
+  background: linear-gradient(rgb(0 0 0 / 0.35), transparent 30% 80%, rgb(0 0 0 / 0.25)), var(--fold);
+  clip-path: polygon(0 0, 100% 0, 99.6% 2.1%, 99.1% 5.1%, 98.2% 8.6%, 97% 12%, 95.3% 15.4%, 93.3% 18.9%, 90.9% 22.5%, 88% 26%, 84.6% 29.5%, 80.7% 33.1%, 76.4% 36.6%, 72% 40%, 67.2% 43.2%, 62.1% 46.4%, 57% 49.3%, 52% 52%, 47.2% 54.4%, 42.4% 56.5%, 37.9% 58.4%, 34% 60%, 30.7% 61.4%, 27.9% 62.5%, 25.6% 63.4%, 24% 64%, 25% 64.8%, 26.5% 65.9%, 28.2% 67.4%, 30% 69%, 31.9% 70.9%, 34.1% 73.1%, 36.2% 75.4%, 38% 78%, 39.5% 80.8%, 40.9% 83.9%, 42% 87.1%, 43% 90%, 43.8% 92.9%, 44.3% 95.8%, 44.7% 98.2%, 45% 100%, 0 100%);
+  transform: scaleX(0.4);
+  transform-origin: 0 0;
+}
+
+.curtains i:nth-child(2) {
+  right: 0;
+  left: auto;
+  clip-path: polygon(100% 0, 0 0, 0.4% 2.1%, 0.9% 5.1%, 1.8% 8.6%, 3% 12%, 4.7% 15.4%, 6.7% 18.9%, 9.1% 22.5%, 12% 26%, 15.4% 29.5%, 19.3% 33.1%, 23.6% 36.6%, 28% 40%, 32.8% 43.2%, 37.9% 46.4%, 43% 49.3%, 48% 52%, 52.8% 54.4%, 57.6% 56.5%, 62.1% 58.4%, 66% 60%, 69.3% 61.4%, 72.1% 62.5%, 74.4% 63.4%, 76% 64%, 75% 64.8%, 73.5% 65.9%, 71.8% 67.4%, 70% 69%, 68.1% 70.9%, 65.9% 73.1%, 63.8% 75.4%, 62% 78%, 60.5% 80.8%, 59.1% 83.9%, 58% 87.1%, 57% 90%, 56.2% 92.9%, 55.7% 95.8%, 55.3% 98.2%, 55% 100%, 100% 100%);
+  transform-origin: 100% 0;
+}
+
+.curtains b {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 40px;
+  background: linear-gradient(rgb(0 0 0 / 0.45), transparent 60%), var(--fold);
+  mask: radial-gradient(ellipse 27px 20px at 50% 20px, #000 98%, transparent) 50% 0 / 48px 40px repeat-x, linear-gradient(#000, #000) 0 0 / 100% 20px no-repeat;
+}
+
 /* The bar itself is in category-nav.module.css. */
 .nav {
   --glass: var(--deep);
@@ -718,6 +754,14 @@
     animation: melt 1.6s cubic-bezier(0.3, 0.7, 0.3, 1) backwards;
   }
 
+  .curtains i {
+    animation: part-left 1.9s cubic-bezier(0.6, 0.02, 0.18, 1) 0.45s backwards;
+  }
+
+  .curtains i:nth-child(2) {
+    animation-name: part-right;
+  }
+
   @supports (animation-timeline: view()) {
     .photo:not([data-wide]) img {
       animation: ride linear both;
@@ -760,6 +804,20 @@
 @keyframes melt {
   from {
     transform: scaleY(0.2);
+  }
+}
+
+@keyframes part-left {
+  0% {
+    clip-path: polygon(0 0, 100% 0, 100% 2.1%, 100% 5.1%, 100% 8.6%, 100% 12%, 100% 15.4%, 100% 18.9%, 100% 22.5%, 100% 26%, 100% 29.5%, 100% 33.1%, 100% 36.6%, 100% 40%, 100% 43.2%, 100% 46.4%, 100% 49.3%, 100% 52%, 100% 54.4%, 100% 56.5%, 100% 58.4%, 100% 60%, 100% 61.4%, 100% 62.5%, 100% 63.4%, 100% 64%, 100% 64.8%, 100% 65.9%, 100% 67.4%, 100% 69%, 100% 70.9%, 100% 73.1%, 100% 75.4%, 100% 78%, 100% 80.8%, 100% 83.9%, 100% 87.1%, 100% 90%, 100% 92.9%, 100% 95.8%, 100% 98.2%, 100% 100%, 0 100%);
+    transform: none;
+  }
+}
+
+@keyframes part-right {
+  0% {
+    clip-path: polygon(100% 0, 0 0, 0 2.1%, 0 5.1%, 0 8.6%, 0 12%, 0 15.4%, 0 18.9%, 0 22.5%, 0 26%, 0 29.5%, 0 33.1%, 0 36.6%, 0 40%, 0 43.2%, 0 46.4%, 0 49.3%, 0 52%, 0 54.4%, 0 56.5%, 0 58.4%, 0 60%, 0 61.4%, 0 62.5%, 0 63.4%, 0 64%, 0 64.8%, 0 65.9%, 0 67.4%, 0 69%, 0 70.9%, 0 73.1%, 0 75.4%, 0 78%, 0 80.8%, 0 83.9%, 0 87.1%, 0 90%, 0 92.9%, 0 95.8%, 0 98.2%, 0 100%, 100% 100%);
+    transform: none;
   }
 }
 
