@@ -34,7 +34,8 @@ export function MenuPage({ menu, lang }: { menu: PublicMenu; lang: CardLang }) {
     <>
       <script dangerouslySetInnerHTML={{ __html: startAtTop }} />
       <JsonLd data={structuredData(menu, view)} />
-      <World menu={view} />
+      {/* A fresh page per language: the motion and the category bar measure the new texts. */}
+      <World key={lang} menu={view} />
     </>
   )
 }
