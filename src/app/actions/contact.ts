@@ -5,7 +5,7 @@ import { getLocale } from 'next-intl/server'
 import { pixelApi, visitorIp } from '@/lib/pixel-api'
 import { algerianPhone, fieldErrorsOf, formValues, type FormState } from '@/lib/validation'
 
-const contactFields = ['name', 'email', 'phone', 'message', 'studio'] as const
+const contactFields = ['name', 'email', 'phone', 'message'] as const
 export type ContactField = (typeof contactFields)[number]
 
 const contactSchema = z.object({
@@ -13,11 +13,10 @@ const contactSchema = z.object({
   email: z.email('email'),
   phone: algerianPhone,
   message: z.string().trim().min(10, 'messageMin').max(500, 'messageMax'),
-  studio: z.string().trim().max(60).optional(),
 })
 
 /** The contact form lands in the ERP inbox ("Demandes"), like the quote builders. */
-async function postContact(payload: { name: string; email: string; phone: string; message: string; service?: string; lang: string }) {
+async function postContact(payload: { name: string; email: string; phone: string; message: string; lang: string }) {
   await pixelApi('/v1/public/leads', {
     method: 'POST',
     cache: 'no-store',
@@ -25,7 +24,6 @@ async function postContact(payload: { name: string; email: string; phone: string
     body: JSON.stringify({
       source: 'WEBSITE',
       kind: 'CONTACT',
-      service: payload.service,
       lang: payload.lang,
       contact: { name: payload.name, phone: payload.phone, email: payload.email },
       message: payload.message,
@@ -45,9 +43,9 @@ export async function sendContact(_prev: FormState<ContactField>, formData: Form
   const parsed = contactSchema.safeParse(values)
   if (!parsed.success) return { status: 'error', fieldErrors: fieldErrorsOf<ContactField>(parsed.error), values }
 
-  const { name, email, phone, message, studio } = parsed.data
+  const { name, email, phone, message } = parsed.data
   try {
-    await postContact({ name, email, phone, message, service: studio, lang: await getLocale() })
+    await postContact({ name, email, phone, message, lang: await getLocale() })
     return { status: 'success' }
   } catch (error) {
     console.error('sendContact failed', error)

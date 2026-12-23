@@ -537,8 +537,6 @@
     "title": "Parlons de votre",
     "titleAccent": "projet.",
     "lead": "Un devis, une question, une idée encore floue ? Écrivez-nous : devis gratuit et réponse sous 24 h.",
-    "studioLegend": "Quel service vous intéresse ?",
-    "other": "Autre / je ne sais pas",
     "fields": {
       "name": "Nom",
       "namePlaceholder": "Entrez votre nom",

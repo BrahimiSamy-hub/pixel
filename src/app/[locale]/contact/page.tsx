@@ -1,6 +1,6 @@
 import { Mail, MapPin } from 'lucide-react'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { ContactForm, type StudioOption } from '@/components/forms/contact-form'
+import { ContactForm } from '@/components/forms/contact-form'
 import { PageHero } from '@/components/sections/page-hero'
 import { WhatsAppIcon } from '@/components/ui/brand-icons'
 import { Container } from '@/components/ui/container'
@@ -11,7 +11,7 @@ import { cn } from '@/lib/cn'
 import { getContact } from '@/lib/content'
 import { staticPageMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
-import { studioList, toneClasses } from '@/lib/studios'
+import { toneClasses } from '@/lib/studios'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/contact'>) {
   const { locale } = await params
@@ -29,25 +29,19 @@ function HexIcon({ children, onOrange = false }: { children: React.ReactNode; on
 export default async function ContactPage({ params }: PageProps<'/[locale]/contact'>) {
   const { locale } = await params
   setRequestLocale(locale as Locale)
-  const [t, tNav, tStudios, tTop, contact] = await Promise.all([
+  const [t, tNav, tTop, contact] = await Promise.all([
     getTranslations('Contact'),
     getTranslations('Nav'),
-    getTranslations('Studios'),
     getTranslations('TopBar'),
     getContact(),
   ])
-
-  const studios: StudioOption[] = [
-    ...studioList.map((s) => ({ value: tStudios(`${s.key}.name`), label: tStudios(`${s.key}.short`), tone: s.tone })),
-    { value: 'Autre', label: t('other'), tone: 'mist' as const },
-  ]
 
   return (
     <>
       <PageHero crumbs={[{ label: tNav('contact') }]} title={t('title')} accent={t('titleAccent')} lead={t('lead')} />
 
       <Container className="flex flex-wrap items-start gap-8 pb-18 md:pb-28">
-        <ContactForm studios={studios} />
+        <ContactForm />
 
         <aside className="flex min-w-0 flex-[1_1_22.5rem] flex-col gap-4">
           <a href={contact.whatsapp.href} className="flex items-center gap-4.5 rounded-card bg-orange p-6 text-ink">

@@ -537,8 +537,6 @@
     "title": "Let's talk about your",
     "titleAccent": "project.",
     "lead": "A quote, a question, an idea that's still fuzzy? Write to us: free quote and a reply within 24 hours.",
-    "studioLegend": "Which service are you interested in?",
-    "other": "Other / not sure",
     "fields": {
       "name": "Name",
       "namePlaceholder": "Enter your name",

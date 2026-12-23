@@ -2,24 +2,20 @@
 
 import { ArrowRight } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { useActionState, useEffect, useRef, useState } from 'react'
+import { useActionState, useEffect, useRef } from 'react'
 import { sendContact, type ContactField } from '@/app/actions/contact'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
 import { trackLead } from '@/lib/analytics'
 import { cn } from '@/lib/cn'
-import { toneClasses, type Tone } from '@/lib/studios'
 import type { FormState } from '@/lib/validation'
 import { describedBy, Field, FormStatusMessage, Honeypot, inputClass, TextInput } from './field'
 
-export type StudioOption = { value: string; label: string; tone: Tone | 'mist' }
-
 const initial: FormState<ContactField> = { status: 'idle' }
 
-export function ContactForm({ studios }: { studios: StudioOption[] }) {
+export function ContactForm() {
   const t = useTranslations('Contact')
   const [state, action, pending] = useActionState(sendContact, initial)
-  const [studio, setStudio] = useState(studios[0]?.value ?? '')
   const form = useRef<HTMLFormElement>(null)
   const err = (f: ContactField) => {
     const code = state.fieldErrors?.[f]
@@ -43,31 +39,6 @@ export function ContactForm({ studios }: { studios: StudioOption[] }) {
       className="relative flex min-w-0 flex-[1.5_1_35rem] flex-col gap-6 rounded-block border border-line bg-ink-2 p-7 sm:p-12"
     >
       <Honeypot />
-      <fieldset className="flex flex-col gap-3.5">
-        <legend className="mb-3.5 text-[0.9375rem] font-semibold">{t('studioLegend')}</legend>
-        <input type="hidden" name="studio" value={studio} />
-        <div className="flex flex-wrap gap-2">
-          {studios.map((s) => {
-            const on = s.value === studio
-            return (
-              <button
-                key={s.value}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setStudio(s.value)}
-                className={cn(
-                  'flex min-h-11 items-center gap-2.5 rounded-full border px-4 text-[0.9375rem] transition-colors',
-                  on ? 'border-white bg-white font-semibold text-ink' : 'border-line-strong bg-ink text-lavender hover:border-mist',
-                )}
-              >
-                <span aria-hidden className={cn('h-2.75 w-2.5 clip-hex', s.tone === 'mist' ? 'bg-mist' : toneClasses[s.tone].bg)} />
-                {s.label}
-              </button>
-            )
-          })}
-        </div>
-      </fieldset>
-
       <div className="grid grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] gap-5">
         <Field id="c-name" label={t('fields.name')} required requiredLabel={t('required')} error={err('name')}>
           <TextInput id="c-name" name="name" autoComplete="name" required minLength={2} defaultValue={v?.name} placeholder={t('fields.namePlaceholder')} invalid={!!err('name')} aria-describedby={describedBy('c-name', err('name'))} />
