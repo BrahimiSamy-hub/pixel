@@ -7,7 +7,8 @@ import type { MenuImage, MenuWorld } from '@/lib/menu-types'
 import { Art } from '../art'
 import { chars, lettering } from '../look'
 import type { Dish, Section, WorldProps } from '../model'
-import { ContactLinks, Credit, LangSwitch, Price, Tags } from '../parts'
+import type { Move } from '../motion'
+import { ContactLinks, Credit, LangSwitch, Price, ReviewLink, Tags } from '../parts'
 import { priceTable, type Table } from '../price-table'
 import { CategoryNav } from '../category-nav'
 import { DishButton, MenuShell } from '../shell'
@@ -140,7 +141,7 @@ export function Poster({ menu }: WorldProps) {
           <ContactLinks menu={menu} className={base.contact} />
         </header>
 
-        {sections.length > 0 && <CategoryNav items={sections.map(({ anchor, name }) => ({ anchor, name }))} label={t.categories} className={base.nav} />}
+        {sections.length > 0 && <CategoryNav items={sections.map(({ anchor, name }) => ({ anchor, name }))} label={t.categories} tone={skin.sheet === 'light' && world !== 'cacao' ? 'light' : undefined} />}
 
         <main className={base.main} data-part="main">
           {sections.length === 0 && <p className={base.empty}>{t.empty}</p>}
@@ -151,7 +152,7 @@ export function Poster({ menu }: WorldProps) {
             return (
               <Block key={section.id} section={section} lang={lang} skin={skin}>
                 {fresh && (
-                  <div className={base.banner}>
+                  <div className={base.banner} data-move="wide">
                     <img src={`/menu/poster/banner-${banner.file}.webp`} width={1200} height={300} alt="" loading="lazy" />
                     {(media.cover ?? media.logo) && <img src={(media.cover ?? media.logo)!} alt="" loading="lazy" data-part="banner-logo" />}
                   </div>
@@ -170,6 +171,7 @@ export function Poster({ menu }: WorldProps) {
               {settings.hours}
             </p>
           )}
+          <ReviewLink menu={menu} />
           <ContactLinks menu={menu} className={base.contact} />
           <Credit lang={lang} className={base.credit} />
         </footer>
@@ -218,7 +220,7 @@ function Block({ section, lang, skin, children }: { section: Section; lang: Card
             <Price dish={section.items[0]!} lang={lang} />
           </span>
         )}
-        {!beside && section.image && <Picture image={section.image} className={base.headPhoto} strip={section.image.width > section.image.height * 1.9} />}
+        {!beside && section.image && <Picture image={section.image} className={base.headPhoto} move="dish" strip={section.image.width > section.image.height * 1.9} />}
       </div>
       {section.description && (
         <p className={base.note} data-part="note" dir="auto">
@@ -227,7 +229,7 @@ function Block({ section, lang, skin, children }: { section: Section; lang: Card
       )}
       <div className={base.panel} data-part="panel">
         {beside && section.image && (
-          <div className={base.photo} data-part="photo" data-wide={wide || undefined} aria-hidden>
+          <div className={base.photo} data-part="photo" data-wide={wide || undefined} data-move={wide ? 'wide' : 'dish'} aria-hidden>
             <Picture image={section.image} />
           </div>
         )}
@@ -281,8 +283,8 @@ function Title({ section: { name, alt }, skin, lang }: { section: Section; skin:
   ))
 }
 
-function Picture({ image, className, small, strip }: { image: MenuImage; className?: string; small?: boolean; strip?: boolean }) {
-  return <img src={small ? image.thumb : image.url} width={image.width} height={image.height} className={className} data-cutout={image.cutout || undefined} data-strip={strip || undefined} alt="" loading="lazy" />
+function Picture({ image, className, small, strip, move }: { image: MenuImage; className?: string; small?: boolean; strip?: boolean; move?: Move }) {
+  return <img src={small ? image.thumb : image.url} width={image.width} height={image.height} className={className} data-cutout={image.cutout || undefined} data-strip={strip || undefined} data-move={move} alt="" loading="lazy" />
 }
 
 function Cost({ dish, lang }: { dish: Dish; lang: CardLang }) {
@@ -319,7 +321,7 @@ function Row({ dish, lang, skin }: { dish: Dish; lang: CardLang; skin: Skin }) {
 function Card({ dish, section, lang, layout, skin, priced }: { dish: Dish; section: Section; lang: CardLang; layout: Layout; skin: Skin; priced?: boolean }) {
   return (
     <DishButton dish={dish} className={base.card}>
-      <span className={base.cardPhoto} data-part="picture">
+      <span className={base.cardPhoto} data-part="picture" data-move={layout === 'sets' ? 'wide' : 'card'}>
         {dish.image ? <Picture image={dish.image} small={layout === 'grid' || layout === 'extras'} /> : <Art name={dish.art ?? section.art} />}
       </span>
       <span className={base.cardText} data-part="label">

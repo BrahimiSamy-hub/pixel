@@ -1,0 +1,73 @@
+/* The Google review card: white in every design, so it reads as Google's and not as a dish. */
+
+.review {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(100%, 360px);
+  padding: 22px 20px 20px;
+  border-radius: 24px;
+  color: #1f1f1f;
+  background: #fff;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.22);
+  font-family: inherit;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+.review strong {
+  font-size: 21px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.stars {
+  display: flex;
+  gap: 5px;
+}
+
+.stars svg {
+  color: #fbbc04;
+  fill: currentcolor;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding-inline: 20px;
+  border: 1.5px solid #dadce0;
+  border-radius: 99px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.review:focus-visible {
+  outline: 3px solid #4285f4;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .review:hover .button {
+    background: #f4f6f8;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stars svg {
+    animation: twinkle 3.6s calc(var(--i) * 0.12s) ease-in-out infinite;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  24%,
+  100% {
+    transform: none;
+  }
+
+  12% {
+    transform: translateY(-5px) rotate(14deg) scale(1.16);
+  }
+}

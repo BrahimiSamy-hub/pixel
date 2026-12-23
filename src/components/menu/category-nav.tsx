@@ -1,32 +1,29 @@
 'use client'
 
-import { type MouseEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import styles from './category-nav.module.css'
 import { Glass } from './glass'
+import { glide } from './motion'
 
 type Item = { anchor: string; name: string }
 
-/** The page counts as still once it has not scrolled for this long; a busy phone can skip a few frames. */
-const SETTLED = 260
-
 /**
- * The floating glass bar of links to the sections. One drop of colour marks the current
- * section and flows from link to link, following the scroll or a click.
- * Colours come from the world: --glass, --pill and --on-pill.
+ * The floating glass bar of sections. One drop of glass marks the current section and flows
+ * from name to name, following the scroll or a click. Buttons rather than links: the address
+ * stays clean, so opening the page again starts at the top.
  */
-export function CategoryNav({ items, label, className }: { items: Item[]; label: string; className?: string }) {
+export function CategoryNav({ items, label, tone, className }: { items: Item[]; label: string; tone?: 'light'; className?: string }) {
   const [current, setCurrent] = useState(items[0]?.anchor)
   const bar = useRef<HTMLElement>(null)
   const strip = useRef<HTMLDivElement>(null)
   const row = useRef<HTMLDivElement>(null)
   const drop = useRef<HTMLSpanElement>(null)
   /** Set while the page travels to a clicked section: the sections passed on the way stay quiet. */
-  const travelling = useRef(false)
+  const travelling = useRef<(() => void) | null>(null)
 
   // Which section is being read: the last one whose top has passed under the bar.
   useEffect(() => {
     let frame = 0
-    let timer: ReturnType<typeof setTimeout> | undefined
     const read = () => {
       frame = 0
       if (travelling.current || !bar.current) return
@@ -41,28 +38,26 @@ export function CategoryNav({ items, label, className }: { items: Item[]; label:
       }
       setCurrent(reached)
     }
-    const settle = () => {
-      clearTimeout(timer)
-      timer = setTimeout(() => (travelling.current = false), SETTLED)
-    }
     const onScroll = () => {
-      if (travelling.current) settle()
-      else frame ||= requestAnimationFrame(read)
+      if (!travelling.current) frame ||= requestAnimationFrame(read)
     }
     // The visitor takes over before the page has arrived.
     const takeOver = () => {
-      travelling.current = false
+      travelling.current?.()
+      travelling.current = null
     }
     read()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('wheel', takeOver, { passive: true })
     window.addEventListener('touchmove', takeOver, { passive: true })
+    window.addEventListener('keydown', takeOver)
     return () => {
       cancelAnimationFrame(frame)
-      clearTimeout(timer)
+      takeOver()
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('wheel', takeOver)
       window.removeEventListener('touchmove', takeOver)
+      window.removeEventListener('keydown', takeOver)
     }
   }, [items])
 
@@ -123,34 +118,31 @@ export function CategoryNav({ items, label, className }: { items: Item[]; label:
     }
   }, [place, fade])
 
-  const go = (event: MouseEvent, anchor: string) => {
+  const go = (anchor: string) => {
     const section = document.getElementById(anchor)
-    if (!section || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    event.preventDefault()
+    if (!section) return
     setCurrent(anchor)
-    // Kept in the address for sharing, without filling the back button with categories.
-    window.history.replaceState(window.history.state, '', `#${anchor}`)
     section.tabIndex = -1
     section.focus({ preventScroll: true })
-    const before = window.scrollY
-    travelling.current = true
-    section.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
-    // Already there: no scroll event will come to end the journey.
-    setTimeout(() => {
-      if (window.scrollY === before) travelling.current = false
-    }, 1000)
+    travelling.current?.()
+    let arrived = false
+    const stop = glide(section, () => {
+      arrived = true
+      travelling.current = null
+    })
+    if (!arrived) travelling.current = stop
   }
 
   return (
-    <nav ref={bar} className={`${styles.bar} ${className ?? ''}`} aria-label={label}>
-      <Glass />
+    <nav ref={bar} className={`${styles.bar} ${className ?? ''}`} data-tone={tone} aria-label={label}>
+      <Glass tone={tone} />
       <div ref={strip} className={styles.strip} onScroll={fade}>
         <div ref={row} className={styles.row}>
           <span ref={drop} className={styles.drop} aria-hidden />
           {items.map((item) => (
-            <a key={item.anchor} href={`#${item.anchor}`} aria-current={item.anchor === current ? 'true' : undefined} onClick={(event) => go(event, item.anchor)} dir="auto">
+            <button key={item.anchor} type="button" aria-current={item.anchor === current ? 'true' : undefined} onClick={() => go(item.anchor)} dir="auto">
               {item.name}
-            </a>
+            </button>
           ))}
         </div>
       </div>

@@ -224,13 +224,6 @@
 
 /* ── Navigation ──────────────────────────────────────────── */
 
-/* The bar itself is in category-nav.module.css. */
-.nav {
-  --glass: var(--deep);
-  --pill: var(--gold);
-  --on-pill: var(--deep);
-}
-
 /* ── Leaves ──────────────────────────────────────────────── */
 
 .pages {

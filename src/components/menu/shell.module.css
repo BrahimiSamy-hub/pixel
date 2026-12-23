@@ -15,16 +15,17 @@
 
 .sheet::backdrop {
   background: rgb(0 0 0 / 0.62);
+  transition: opacity 0.24s;
 }
 
-.sheet[open] {
-  animation: rise 0.36s cubic-bezier(0.2, 0.9, 0.25, 1);
-}
-
-@keyframes rise {
-  from {
-    transform: translateY(100%);
+@starting-style {
+  .sheet[open]::backdrop {
+    opacity: 0;
   }
+}
+
+.sheet[data-closing]::backdrop {
+  opacity: 0;
 }
 
 @media (min-width: 640px) {
@@ -60,6 +61,8 @@
   height: auto;
   max-height: 52dvh;
   object-fit: cover;
+  /* Scrolls the sheet up and down; sideways it tilts. */
+  touch-action: pan-y;
 }
 
 .photo[data-cutout] {
@@ -129,7 +132,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sheet[open] {
-    animation: none;
+  .sheet::backdrop {
+    transition: none;
   }
 }

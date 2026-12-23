@@ -57,7 +57,7 @@
 .name,
 .tab,
 .badge,
-.nav a,
+.nav button,
 .top strong,
 .price,
 .plus,
@@ -137,13 +137,6 @@
 
 .contact svg {
   color: var(--a);
-}
-
-/* The bar itself is in category-nav.module.css. */
-.nav {
-  --glass: var(--night);
-  --pill: var(--a);
-  --on-pill: var(--on-a);
 }
 
 /* ── Sections ────────────────────────────────────────────── */
@@ -734,63 +727,6 @@
   .sticker {
     animation: nudge 2.4s ease-in-out infinite;
   }
-
-  .section:not([data-layout='table']) .photo > :is(img, svg) {
-    animation: idle 3.6s ease-in-out infinite alternate;
-  }
-
-  @supports (animation-timeline: view()) {
-    .tab {
-      animation: slide linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 24%;
-    }
-
-    .page:dir(rtl) .tab {
-      animation-name: slide-rtl;
-    }
-
-    .section[data-layout='extras'] .tab {
-      animation: none;
-    }
-
-    /* Rides in from the side and brakes. */
-    .section[data-layout='big'] .photo,
-    .section[data-layout='rows'] .photo {
-      animation: ride linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 34%;
-    }
-
-    .page:dir(rtl) .section:is([data-layout='big'], [data-layout='rows']) .photo {
-      animation-name: ride-rtl;
-    }
-
-    .stars .price {
-      animation: stamp linear both;
-      animation-timeline: view();
-      animation-range: entry 20% cover 26%;
-    }
-
-    .disc {
-      animation: spin linear both;
-      animation-timeline: view();
-    }
-
-    .extraPhoto > * {
-      animation: drop linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 24%;
-    }
-
-    .shelf li:nth-child(3n + 2) .extraPhoto > * {
-      animation-range: entry 14% cover 28%;
-    }
-
-    .shelf li:nth-child(3n) .extraPhoto > * {
-      animation-range: entry 28% cover 32%;
-    }
-  }
 }
 
 @keyframes arrive {
@@ -813,67 +749,5 @@
 
   86% {
     transform: rotate(-5deg) scale(1.06);
-  }
-}
-
-@keyframes idle {
-  to {
-    transform: translateY(-7px) rotate(1.4deg);
-  }
-}
-
-@keyframes slide {
-  from {
-    transform: translateX(-100%);
-  }
-}
-
-@keyframes slide-rtl {
-  from {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes ride {
-  0% {
-    transform: translateX(70vw) rotate(12deg);
-  }
-
-  75% {
-    transform: translateX(-10px) rotate(-6deg);
-  }
-}
-
-@keyframes ride-rtl {
-  0% {
-    transform: translateX(-70vw) rotate(-12deg);
-  }
-
-  75% {
-    transform: translateX(10px) rotate(6deg);
-  }
-}
-
-@keyframes stamp {
-  from {
-    transform: scale(1.7) rotate(-14deg);
-    opacity: 0;
-  }
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(-150deg);
-  }
-
-  to {
-    transform: rotate(150deg);
-  }
-}
-
-@keyframes drop {
-  from {
-    transform: translateY(-60px) rotate(-18deg);
-    opacity: 0;
   }
 }

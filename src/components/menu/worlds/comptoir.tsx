@@ -6,7 +6,7 @@ import { menuDict } from '@/lib/menu-i18n'
 import { Art, type ArtName } from '../art'
 import { chars, lettering } from '../look'
 import type { Dish, Section, WorldProps } from '../model'
-import { ContactLinks, Credit, LangSwitch, Price, Tags } from '../parts'
+import { ContactLinks, Credit, LangSwitch, Price, ReviewLink, Tags } from '../parts'
 import { CategoryNav } from '../category-nav'
 import { DishButton, MenuShell } from '../shell'
 import styles from './comptoir.module.css'
@@ -99,7 +99,7 @@ export function Comptoir({ menu }: WorldProps) {
           </div>
         </header>
 
-        {sections.length > 0 && <CategoryNav items={sections.map(({ anchor, name }) => ({ anchor, name }))} label={t.categories} className={styles.nav} />}
+        {sections.length > 0 && <CategoryNav items={sections.map(({ anchor, name }) => ({ anchor, name }))} label={t.categories} tone="light" />}
 
         <main className={styles.counter}>
           {sections.length === 0 && <p className={styles.empty}>{t.empty}</p>}
@@ -117,6 +117,7 @@ export function Comptoir({ menu }: WorldProps) {
             {settings.address && settings.hours && <br />}
             {settings.hours}
           </p>
+          <ReviewLink menu={menu} />
           <ContactLinks menu={menu} className={styles.contact} />
           <Credit lang={lang} className={styles.credit} />
         </footer>
@@ -140,7 +141,7 @@ function Receipt({ section, index, lang, shop }: { section: Section; index: numb
           <h2 id={`${section.anchor}-t`} style={chars(section.name, 7)} dir="auto">
             {section.name}
           </h2>
-          <span className={styles.stickerArt}>{section.image ? <img src={section.image.url} alt="" loading="lazy" /> : <Art name={section.art} />}</span>
+          <span className={styles.stickerArt} data-move="dish">{section.image ? <img src={section.image.url} alt="" loading="lazy" /> : <Art name={section.art} />}</span>
         </div>
         {section.description && (
           <p className={styles.note} dir="auto">
@@ -189,7 +190,7 @@ function Polaroid({ dish, art, lang }: { dish: Dish; art: ArtName; lang: CardLan
   return (
     <DishButton dish={dish} className={styles.polaroid}>
       <span className={styles.tape} aria-hidden />
-      <span className={styles.frame}>{dish.image ? <img src={dish.image.url} data-cutout={dish.image.cutout || undefined} alt="" loading="lazy" /> : <Art name={art} />}</span>
+      <span className={styles.frame} data-move="card">{dish.image ? <img src={dish.image.url} data-cutout={dish.image.cutout || undefined} alt="" loading="lazy" /> : <Art name={art} />}</span>
       <strong dir="auto">{dish.name}</strong>
       {dish.description && (
         <span className={styles.about} dir="auto">
@@ -197,7 +198,7 @@ function Polaroid({ dish, art, lang }: { dish: Dish; art: ArtName; lang: CardLan
         </span>
       )}
       <Tags tags={dish.tags} lang={lang} className={styles.tags} />
-      <span className={styles.stamp}>{dish.available ? <Price dish={dish} lang={lang} short /> : menuDict(lang).soldOut}</span>
+      <span className={styles.stamp} data-move="stamp">{dish.available ? <Price dish={dish} lang={lang} short /> : menuDict(lang).soldOut}</span>
     </DishButton>
   )
 }

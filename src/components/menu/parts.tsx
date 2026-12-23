@@ -1,10 +1,12 @@
-import { Navigation, Phone } from 'lucide-react'
+import { Navigation, Phone, Star } from 'lucide-react'
+import type { CSSProperties } from 'react'
 import { SocialIcon, socialMeta } from '@/components/card/social-icon'
 import { langNames } from '@/lib/card-i18n'
 import type { CardLang } from '@/lib/card-types'
 import { amount, currency, menuDict } from '@/lib/menu-i18n'
 import type { ItemTag } from '@/lib/menu-types'
 import type { Dish, MenuView } from './model'
+import styles from './review.module.css'
 
 function Money({ value, lang }: { value: number; lang: CardLang }) {
   return (
@@ -89,6 +91,37 @@ export function ContactLinks({ menu, className }: { menu: MenuView; className?: 
         </li>
       ))}
     </ul>
+  )
+}
+
+/** Asks everyone the same way, happy or not: Google removes reviews that were filtered or rewarded. */
+export function ReviewLink({ menu }: { menu: MenuView }) {
+  const t = menuDict(menu.lang)
+  if (!menu.settings.reviewUrl) return null
+  return (
+    <a href={menu.settings.reviewUrl} className={styles.review} data-move="card" target="_blank" rel="noopener noreferrer">
+      <span className={styles.stars} aria-hidden>
+        {[0, 1, 2, 3, 4].map((star) => (
+          <Star key={star} size={30} style={{ '--i': star } as CSSProperties} />
+        ))}
+      </span>
+      <strong>{t.enjoyed}</strong>
+      <span className={styles.button}>
+        <GoogleMark />
+        {t.review}
+      </span>
+    </a>
+  )
+}
+
+function GoogleMark() {
+  return (
+    <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden>
+      <path fill="#4285f4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8a10.1 10.1 0 0 1-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z" />
+      <path fill="#34a853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.9-12.3-9.1H4.3v5.7A22 22 0 0 0 24 46z" />
+      <path fill="#fbbc05" d="M11.7 28.2a13.2 13.2 0 0 1 0-8.4v-5.7H4.3a22 22 0 0 0 0 19.8z" />
+      <path fill="#ea4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3A22 22 0 0 0 4.3 14.1l7.4 5.7c1.8-5.2 6.6-9.1 12.3-9.1z" />
+    </svg>
   )
 }
 

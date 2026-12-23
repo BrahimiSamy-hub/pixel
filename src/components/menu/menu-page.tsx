@@ -30,11 +30,15 @@ export function MenuPage({ menu, lang }: { menu: PublicMenu; lang: CardLang }) {
   const World = worlds[menu.settings.world]
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: startAtTop }} />
       <JsonLd data={structuredData(menu, view)} />
       <World menu={view} />
     </>
   )
 }
+
+/** Every visit starts at the top, a refresh included. Runs before the browser moves the page; also cleans older links ending in #c6. */
+const startAtTop = `history.scrollRestoration='manual';if(location.hash)history.replaceState(history.state,'',location.pathname+location.search)`
 
 /** schema.org Restaurant + Menu, so search engines can read dishes and prices. */
 function structuredData(menu: PublicMenu, view: ReturnType<typeof menuView>) {

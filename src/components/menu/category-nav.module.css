@@ -1,9 +1,14 @@
 /*
- * A lens of tinted glass floating over the menu. The world gives its colours:
- * --glass (the tint, dark enough for white text), --pill and --on-pill (the drop).
+ * A lens of clear glass floating over the menu, as on iOS: never in the client's colours.
+ * Dark glass with white text by default, light glass with dark text on pale designs.
  */
 
 .bar {
+  --on-glass: #fff;
+  --solid: #2b2b2e;
+  --line: rgb(255 255 255 / 0.28);
+  --drop: rgb(255 255 255 / 0.22);
+  --halo: 0 1px 3px rgb(0 0 0 / 0.5);
   position: sticky;
   z-index: 6;
   top: calc(8px + env(safe-area-inset-top));
@@ -11,10 +16,21 @@
   max-width: min(calc(100% - 20px), 1080px);
   margin: 0 auto;
   border-radius: 99px;
-  color: #fff;
+  color: var(--on-glass);
   box-shadow:
-    0 14px 34px rgb(0 0 0 / 0.3),
-    0 2px 8px rgb(0 0 0 / 0.2);
+    0 12px 30px rgb(0 0 0 / 0.22),
+    0 2px 6px rgb(0 0 0 / 0.12);
+}
+
+.bar[data-tone='light'] {
+  --on-glass: #1c1c1e;
+  --solid: #f2f2f4;
+  --line: rgb(255 255 255 / 0.6);
+  --drop: rgb(0 0 0 / 0.09);
+  --halo: 0 0 6px rgb(255 255 255 / 0.7);
+  box-shadow:
+    0 10px 28px rgb(0 0 0 / 0.16),
+    0 1px 5px rgb(0 0 0 / 0.12);
 }
 
 .strip {
@@ -48,7 +64,7 @@
   padding: 5px;
 }
 
-.row a {
+.row button {
   position: relative;
   flex: none;
   display: grid;
@@ -56,44 +72,37 @@
   min-height: 46px;
   padding-inline: 17px;
   border-radius: 99px;
-  color: #fff;
+  border: 0;
+  color: inherit;
+  background: none;
+  font-family: inherit;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.2;
-  text-decoration: none;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-shadow: var(--halo);
+  cursor: pointer;
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 
-.row a:focus-visible {
-  outline: 2px solid #fff;
+.row button:focus-visible {
+  outline: 2px solid currentcolor;
   outline-offset: -4px;
 }
 
-.row a[aria-current] {
-  color: var(--on-pill);
-  text-shadow: none;
-}
-
-/* Before the drop is measured, the link carries the colour itself. */
-.strip:not([data-ready]) a[aria-current] {
-  background: var(--pill);
+/* Before the drop is measured, the link carries the glass itself. */
+.strip:not([data-ready]) button[aria-current] {
+  background: var(--drop);
 }
 
 .drop {
   position: absolute;
   inset-block: 5px;
   border-radius: 99px;
-  background:
-    radial-gradient(120% 90% at 50% -30%, rgb(255 255 255 / 0.6), transparent 62%),
-    color-mix(in srgb, var(--pill) 86%, transparent);
-  box-shadow:
-    inset 0 1px 1px rgb(255 255 255 / 0.75),
-    inset 0 -6px 10px -5px rgb(255 255 255 / 0.45),
-    inset 0 0 0 1px rgb(255 255 255 / 0.2),
-    0 4px 14px color-mix(in srgb, var(--pill) 55%, transparent);
+  background: var(--drop);
 }
 
 .strip:not([data-ready]) .drop {
@@ -101,20 +110,20 @@
 }
 
 @media (hover: hover) {
-  .row a:not([aria-current]):hover {
-    background: rgb(255 255 255 / 0.14);
+  .row button:not([aria-current]):hover {
+    background: rgb(128 128 128 / 0.18);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .row a {
+  .row button {
     transition:
       color 0.25s,
       background-color 0.2s,
       scale 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
   }
 
-  .row a:active {
+  .row button:active {
     scale: 0.92;
     transition-duration: 0.25s, 0.2s, 0.08s;
   }

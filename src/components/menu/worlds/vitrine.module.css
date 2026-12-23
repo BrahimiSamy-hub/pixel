@@ -197,13 +197,6 @@
     linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 17px) no-repeat;
 }
 
-/* The bar itself is in category-nav.module.css. */
-.nav {
-  --glass: var(--deep);
-  --pill: var(--a);
-  --on-pill: var(--on-a);
-}
-
 /* Clear of the awning's scallops. */
 .awning + .nav {
   margin-top: 28px;
@@ -556,12 +549,6 @@
       animation: sheen linear both;
       animation-timeline: view();
     }
-
-    .slateArt {
-      animation: pop linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 34%;
-    }
   }
 }
 
@@ -624,11 +611,5 @@
 
   to {
     left: 105%;
-  }
-}
-
-@keyframes pop {
-  from {
-    transform: scale(0.3) rotate(-40deg);
   }
 }

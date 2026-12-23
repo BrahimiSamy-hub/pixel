@@ -1,0 +1,405 @@
+/* Printed cards. One unit, 1cqw, is a hundredth of the card's width, whatever its size on paper. */
+
+.paper {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  overflow: hidden;
+  background: #fff;
+  break-after: page;
+}
+
+.paper:last-of-type {
+  break-after: auto;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  box-sizing: border-box;
+  padding: var(--bleed);
+  overflow: hidden;
+  container-type: size;
+  color: var(--ink);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.card :is(p, strong) {
+  margin: 0;
+}
+
+.ground {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: var(--ground);
+}
+
+.ground[data-tint]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--tint);
+  mix-blend-mode: color;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 7cqw 6cqw 4.5cqw;
+  text-align: center;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  height: 21cqw;
+}
+
+.logo img {
+  max-width: 70cqw;
+  height: 21cqw;
+  object-fit: contain;
+}
+
+.logo strong {
+  font-family: var(--display);
+  font-size: 11cqw;
+  font-weight: var(--weight);
+  line-height: 1;
+}
+
+.scan {
+  display: grid;
+  gap: 1cqw;
+  color: var(--title);
+  font-family: var(--display);
+  font-weight: var(--weight);
+  font-stretch: var(--stretch);
+  text-transform: var(--case);
+}
+
+.scan p {
+  font-size: 8.4cqw;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+.scan p + p {
+  font-size: 5.8cqw;
+  line-height: 1.4;
+  opacity: 0.92;
+}
+
+.middle {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.panel {
+  /* The white border is part of the code: scanners need it to find the edges. */
+  padding: 4.6cqw;
+  border-radius: 5cqw;
+  background: #fff;
+}
+
+.qr {
+  width: 51cqw;
+}
+
+.sign {
+  display: flex;
+  align-items: baseline;
+  gap: 2.6cqw;
+  margin-top: -3.2cqw !important;
+  padding: 1.7cqw 6cqw;
+  border-radius: 2.4cqw;
+  color: var(--sign-ink);
+  background: var(--sign);
+  font-family: var(--display);
+  font-size: 8.6cqw;
+  font-weight: var(--weight);
+  font-stretch: var(--stretch);
+  line-height: 1.15;
+  text-transform: var(--case);
+  white-space: nowrap;
+}
+
+.sign b {
+  font-size: 11.5cqw;
+  font-weight: inherit;
+}
+
+.photo {
+  position: absolute;
+  z-index: -1;
+  bottom: -5cqw;
+  width: 40cqw;
+  height: 34cqw;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.photo[data-side='left'] {
+  left: -21cqw;
+  rotate: -8deg;
+}
+
+.photo[data-side='right'] {
+  right: -21cqw;
+  rotate: 8deg;
+}
+
+.address {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 2.9cqw;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+
+/* ── Window sticker: square, no table number ─────────────── */
+
+.card[data-format='sticker'] {
+  & .inner {
+    padding: 5cqw 6cqw 3.6cqw;
+  }
+
+  & :is(.logo, .logo img) {
+    height: 17cqw;
+  }
+
+  & .scan p {
+    font-size: 6.6cqw;
+  }
+
+  & .scan p + p {
+    font-size: 4.8cqw;
+  }
+
+  & .qr {
+    width: 43cqw;
+  }
+
+  & .panel {
+    padding: 4cqw;
+  }
+
+  & .address {
+    font-size: 2.4cqw;
+  }
+}
+
+/* ── What some designs add ───────────────────────────────── */
+
+.drip {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20cqw;
+  object-fit: fill;
+}
+
+.card[data-decor='drip'] .inner {
+  padding-top: 17cqw;
+}
+
+.card[data-decor='drip'] .logo,
+.card[data-decor='drip'] .logo img {
+  height: 18cqw;
+}
+
+.valance {
+  --fold: repeating-linear-gradient(90deg, #6f0b0a 0 0.6cqw, #a31513 2.3cqw, #c9221d 4.3cqw, #a31513 6.6cqw, #6f0b0a 8.9cqw);
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 11cqw;
+  background: linear-gradient(rgb(0 0 0 / 0.45), transparent 60%), var(--fold);
+  mask:
+    radial-gradient(ellipse 6.4cqw 5cqw at 50% 5.6cqw, #000 98%, transparent) 50% 0 / 12.5cqw 11cqw repeat-x,
+    linear-gradient(#000, #000) 0 0 / 100% 5.6cqw no-repeat;
+}
+
+.card[data-decor='curtain'] .inner {
+  padding-top: 14cqw;
+}
+
+.card[data-decor='curtain'] :is(.logo, .logo img) {
+  height: 17cqw;
+}
+
+.card[data-decor='curtain'] .panel {
+  outline: 0.8cqw solid var(--ink);
+}
+
+.card[data-decor='mandala'] .ground::before,
+.card[data-decor='mandala'] .ground::after {
+  content: '';
+  position: absolute;
+  width: 92cqw;
+  aspect-ratio: 1;
+  background: #b9a24a;
+  opacity: 0.3;
+  mask: url('/menu/poster/mandala.webp') center / contain no-repeat;
+}
+
+.card[data-decor='mandala'] .ground::before {
+  top: 4cqw;
+  left: -50cqw;
+}
+
+.card[data-decor='mandala'] .ground::after {
+  right: -50cqw;
+  bottom: 4cqw;
+}
+
+/* A thin gold line, far enough from the cut to survive a crooked blade. */
+.card:is([data-decor='mandala'], [data-decor='frame'])::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--bleed) + 3.4cqw);
+  border: 0.5cqw solid var(--title);
+  border-radius: 2.5cqw;
+  pointer-events: none;
+}
+
+.card:is([data-decor='mandala'], [data-decor='frame']) .inner {
+  padding-block: 8cqw 6cqw;
+}
+
+/* A square has no room to spare under a curtain or a drip. */
+.card[data-format='sticker']:is([data-decor='curtain'], [data-decor='drip']) {
+  & .inner {
+    padding-top: 12.5cqw;
+  }
+
+  & :is(.logo, .logo img) {
+    height: 13cqw;
+  }
+
+  & .scan p {
+    font-size: 5.6cqw;
+  }
+
+  & .scan p + p {
+    font-size: 4.2cqw;
+  }
+
+  & .qr {
+    width: 40cqw;
+  }
+
+  & .panel {
+    padding: 3.6cqw;
+  }
+}
+
+.card[data-format='sticker'][data-decor='drip'] .drip {
+  height: 15cqw;
+}
+
+/* Hand-written letters need no capitals and more room. */
+.card[data-world='cacao'] .scan p:first-child {
+  font-size: 10cqw;
+}
+
+/* ── The code alone ──────────────────────────────────────── */
+
+.bare {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  padding: 7mm;
+  color: #000;
+  background: #fff;
+}
+
+.bare .qr {
+  width: 62mm;
+}
+
+.bare p {
+  margin: 2mm 0 0;
+  font: 700 4.4mm / 1 Arial, Helvetica, sans-serif;
+}
+
+/* ── On screen ───────────────────────────────────────────── */
+
+.desk {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  align-content: flex-start;
+  padding: 24px;
+  background: #e8e8ec;
+}
+
+/* The dashboard's example: the sheet alone, edge to edge. */
+.desk[data-preview] {
+  display: block;
+  height: 100vh;
+  padding: 0;
+  overflow: hidden;
+}
+
+.desk .paper {
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.22);
+}
+
+.bar {
+  position: sticky;
+  z-index: 2;
+  top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 18px;
+  border-radius: 14px;
+  color: #fff;
+  background: #17171c;
+  font: 15px / 1.45 Arial, Helvetica, sans-serif;
+}
+
+.bar button {
+  min-height: 44px;
+  padding-inline: 22px;
+  border: 0;
+  border-radius: 99px;
+  color: #17171c;
+  background: #fff;
+  font: 700 15px Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+@media print {
+  .desk {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+
+  .desk .paper {
+    box-shadow: none;
+  }
+
+  .bar {
+    display: none;
+  }
+}

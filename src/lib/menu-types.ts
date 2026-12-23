@@ -51,6 +51,8 @@ export type PublicMenu = {
     socials: { platform: SocialPlatform; url: string }[]
     address?: string
     mapsUrl?: string
+    /** Google's "write a review" link. */
+    reviewUrl?: string
     hours?: string
     world: MenuWorld
     font: MenuFont

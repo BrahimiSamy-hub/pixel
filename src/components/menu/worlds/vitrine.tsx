@@ -6,7 +6,7 @@ import { menuDict } from '@/lib/menu-i18n'
 import { Art } from '../art'
 import { chars, lettering } from '../look'
 import type { Dish, Section, WorldProps } from '../model'
-import { ContactLinks, Credit, LangSwitch, Price, Tags } from '../parts'
+import { ContactLinks, Credit, LangSwitch, Price, ReviewLink, Tags } from '../parts'
 import { CategoryNav } from '../category-nav'
 import { DishButton, MenuShell } from '../shell'
 import styles from './vitrine.module.css'
@@ -100,6 +100,7 @@ export function Vitrine({ menu }: WorldProps) {
             {settings.address && settings.hours && <br />}
             {settings.hours}
           </p>
+          <ReviewLink menu={menu} />
           <ContactLinks menu={menu} className={styles.contact} />
           <Credit lang={lang} className={styles.credit} />
         </footer>
@@ -149,7 +150,7 @@ function Shelf({ section, lang }: { section: Section; lang: CardLang }) {
       {listed.length > 0 && (
         <div className={styles.slate}>
           {shown.length === 0 && (
-            <span className={styles.slateArt} aria-hidden>
+            <span className={styles.slateArt} data-move="dish" aria-hidden>
               {section.image ? <img src={section.image.url} alt="" loading="lazy" /> : <Art name={section.art} />}
             </span>
           )}

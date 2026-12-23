@@ -148,13 +148,6 @@
 
 /* ── Printer: the sticky slot the receipts come out of ───── */
 
-/* The bar itself is in category-nav.module.css. */
-.nav {
-  --glass: color-mix(in srgb, var(--table) 45%, #000);
-  --pill: var(--a);
-  --on-pill: var(--on-a);
-}
-
 /* ── Receipts ────────────────────────────────────────────── */
 
 .counter {
@@ -567,18 +560,6 @@
       animation-timeline: view();
       animation-range: entry 0% entry 90vh;
     }
-
-    .stickerArt {
-      animation: peel linear both;
-      animation-timeline: view();
-      animation-range: entry 40% cover 40%;
-    }
-
-    .stamp {
-      animation: press linear both;
-      animation-timeline: view();
-      animation-range: entry 60% cover 36%;
-    }
   }
 }
 
@@ -627,19 +608,5 @@
 @keyframes print {
   from {
     transform: translateY(70px) perspective(700px) rotateX(-22deg);
-  }
-}
-
-@keyframes peel {
-  from {
-    transform: scale(1.5) rotate(-50deg);
-    opacity: 0;
-  }
-}
-
-@keyframes press {
-  from {
-    transform: scale(2.2);
-    opacity: 0;
   }
 }

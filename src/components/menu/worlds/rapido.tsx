@@ -8,13 +8,13 @@ import { Art } from '../art'
 import { chars, lettering } from '../look'
 import type { Dish, Section, WorldProps } from '../model'
 import { priceTable, type Table } from '../price-table'
-import { ContactLinks, Credit, LangSwitch, Price, Tags } from '../parts'
+import { ContactLinks, Credit, LangSwitch, Price, ReviewLink, Tags } from '../parts'
 import { CategoryNav } from '../category-nav'
 import { DishButton, MenuShell } from '../shell'
 import styles from './rapido.module.css'
 
 /** The fine net of stars and hexagons drawn over the ground. */
-const net = (() => {
+export const net = (() => {
   const star = (x: number, y: number) =>
     `M${x} ${y - 91}Q${x + 5} ${y - 12} ${x + 73} ${y}Q${x + 5} ${y + 12} ${x} ${y + 93}Q${x - 5} ${y + 12} ${x - 73} ${y}Q${x - 5} ${y - 12} ${x} ${y - 91}`
   const hexagon = (x: number, y: number) => `M${x - 72} ${y}l27-53h90l27 53-27 53h-90zM${x - 45} ${y + 53}l45 49 45-49M${x - 45} ${y - 53}l45-47 45 47M${x + 45} ${y + 53}l55 87M${x - 45} ${y + 53}l-55 87`
@@ -81,6 +81,7 @@ export function Rapido({ menu }: WorldProps) {
               {settings.hours}
             </p>
           )}
+          <ReviewLink menu={menu} />
           <ContactLinks menu={menu} className={styles.contact} />
           <Credit lang={lang} className={styles.credit} />
         </footer>
@@ -98,7 +99,7 @@ function Block({ section, lang }: { section: Section; lang: CardLang }) {
   // A short note is a badge on the frame; a longer one is a sentence inside it.
   const badge = section.description.length > 0 && section.description.length <= 24
   const title = (
-    <h2 id={id} className={styles.tab} dir="auto" style={chars(section.name, 8)}>
+    <h2 id={id} className={styles.tab} data-move={extras ? undefined : 'title'} dir="auto" style={chars(section.name, 8)}>
       {section.name}
     </h2>
   )
@@ -121,7 +122,7 @@ function Block({ section, lang }: { section: Section; lang: CardLang }) {
           </p>
         )}
         {!extras && (
-          <div className={styles.photo} aria-hidden>
+          <div className={styles.photo} data-move="dish" aria-hidden>
             {section.image ? <img src={section.image.url} width={section.image.width} height={section.image.height} data-cutout={section.image.cutout || undefined} alt="" loading="lazy" /> : <Art name={section.art} />}
             {section.items.some((dish) => dish.tags.includes('new')) && <NewSticker label={menuDict(lang).tags.new} />}
           </div>
@@ -175,7 +176,7 @@ function Row({ dish, lang }: { dish: Dish; lang: CardLang }) {
 function Extra({ dish, section, lang }: { dish: Dish; section: Section; lang: CardLang }) {
   return (
     <DishButton dish={dish} className={styles.extra}>
-      <span className={styles.extraPhoto}>{dish.image ? <img src={dish.image.url} alt="" loading="lazy" data-cutout={dish.image.cutout || undefined} /> : <Art name={dish.art ?? section.art} />}</span>
+      <span className={styles.extraPhoto} data-move="card">{dish.image ? <img src={dish.image.url} alt="" loading="lazy" data-cutout={dish.image.cutout || undefined} /> : <Art name={dish.art ?? section.art} />}</span>
       <strong dir="auto">{dish.name}</strong>
       {dish.available ? <Price dish={dish} lang={lang} className={styles.price} /> : <em>{menuDict(lang).soldOut}</em>}
     </DishButton>
@@ -196,7 +197,7 @@ function Prices({ table, lang, labelledBy }: { table: Table; lang: CardLang; lab
             <td />
             {groups.map((group, index) => (
               <th key={index} scope="colgroup" colSpan={group.sizes.length}>
-                {sauce(group.name) && <img className={styles.disc} src={`/menu/rapido/pizza-${sauce(group.name)}.webp`} width={360} height={360} alt="" />}
+                {sauce(group.name) && <img className={styles.disc} data-move="spin" src={`/menu/rapido/pizza-${sauce(group.name)}.webp`} width={360} height={360} alt="" />}
                 <span dir="auto">{group.name}</span>
               </th>
             ))}

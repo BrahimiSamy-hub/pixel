@@ -7,7 +7,7 @@ import { Art, type ArtName, burgerLayers } from '../art'
 import { Embers } from '../embers'
 import { chars, lettering } from '../look'
 import type { Dish, Section, WorldProps } from '../model'
-import { ContactLinks, Credit, LangSwitch, Price, Tags } from '../parts'
+import { ContactLinks, Credit, LangSwitch, Price, ReviewLink, Tags } from '../parts'
 import { CategoryNav } from '../category-nav'
 import { DishButton, MenuShell } from '../shell'
 import styles from './braise.module.css'
@@ -109,7 +109,7 @@ export function Braise({ menu }: WorldProps) {
           )}
         </header>
 
-        {sections.length > 0 && <CategoryNav items={sections.map(({ anchor, name }) => ({ anchor, name }))} label={t.categories} className={styles.nav} />}
+        {sections.length > 0 && <CategoryNav items={sections.map(({ anchor, name }) => ({ anchor, name }))} label={t.categories} />}
 
         <main>
           {sections.length === 0 && <p className={styles.empty}>{t.empty}</p>}
@@ -130,6 +130,7 @@ export function Braise({ menu }: WorldProps) {
               {settings.hours}
             </p>
           )}
+          <ReviewLink menu={menu} />
           <ContactLinks menu={menu} className={styles.contact} />
           <Credit lang={lang} className={styles.credit} />
         </footer>
@@ -145,10 +146,10 @@ function BraiseSection({ section, lang, index, ground }: { section: Section; lan
     <section id={section.anchor} className={styles.section} style={ground} data-side={index % 2 ? 'start' : 'end'} aria-labelledby={`${section.anchor}-t`}>
       <Tear />
       <div className={styles.head}>
-        <h2 id={`${section.anchor}-t`} style={chars(section.name, 6)} dir="auto">
+        <h2 id={`${section.anchor}-t`} data-move="stamp" style={chars(section.name, 6)} dir="auto">
           {section.name}
         </h2>
-        <div className={styles.headArt}>{section.image ? <img src={section.image.url} alt="" loading="lazy" data-cutout={section.image.cutout || undefined} /> : <Art name={section.art} />}</div>
+        <div className={styles.headArt} data-move="dish">{section.image ? <img src={section.image.url} alt="" loading="lazy" data-cutout={section.image.cutout || undefined} /> : <Art name={section.art} />}</div>
       </div>
       {section.description && (
         <p className={styles.note} dir="auto">
@@ -207,7 +208,7 @@ function Poster({ dish, art, lang }: { dish: Dish; art: ArtName; lang: CardLang 
   return (
     <DishButton dish={dish} className={styles.poster}>
       <span className={styles.posterRays} aria-hidden />
-      <span className={styles.shot} data-framed={framed || undefined}>
+      <span className={styles.shot} data-move="dish" data-framed={framed || undefined}>
         {dish.image ? <img src={dish.image.url} width={dish.image.width} height={dish.image.height} alt="" loading="lazy" /> : <Art name={art} />}
       </span>
       <span className={styles.posterText}>
@@ -217,7 +218,7 @@ function Poster({ dish, art, lang }: { dish: Dish; art: ArtName; lang: CardLang 
         </strong>
         {dish.description && <span dir="auto">{dish.description}</span>}
       </span>
-      <span className={styles.sticker}>
+      <span className={styles.sticker} data-move="stamp">
         <svg viewBox="0 0 100 100" aria-hidden>
           <polygon points={star} />
         </svg>

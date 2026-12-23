@@ -6,7 +6,7 @@ import { menuDict } from '@/lib/menu-i18n'
 import { Art } from '../art'
 import { chars, lettering } from '../look'
 import type { Dish, Section, WorldProps } from '../model'
-import { ContactLinks, Credit, LangSwitch, Price, Tags } from '../parts'
+import { ContactLinks, Credit, LangSwitch, Price, ReviewLink, Tags } from '../parts'
 import { CategoryNav } from '../category-nav'
 import { DishButton, MenuShell } from '../shell'
 import styles from './maison.module.css'
@@ -117,7 +117,7 @@ export function Maison({ menu }: WorldProps) {
           </div>
         </header>
 
-        {sections.length > 0 && <CategoryNav items={sections.map(({ anchor, name }) => ({ anchor, name }))} label={t.categories} className={styles.nav} />}
+        {sections.length > 0 && <CategoryNav items={sections.map(({ anchor, name }) => ({ anchor, name }))} label={t.categories} />}
 
         <main className={styles.pages}>
           {sections.length === 0 && <p className={styles.empty}>{t.empty}</p>}
@@ -136,6 +136,7 @@ export function Maison({ menu }: WorldProps) {
             {settings.address && settings.hours && <br />}
             {settings.hours}
           </p>
+          <ReviewLink menu={menu} />
           <ContactLinks menu={menu} className={styles.contact} />
           <Credit lang={lang} className={styles.credit} />
         </footer>
@@ -198,7 +199,7 @@ function Leaf({ section, index, lang }: { section: Section; index: number; lang:
 function Signature({ dish, section, lang }: { dish: Dish; section: Section; lang: CardLang }) {
   return (
     <DishButton dish={dish} className={styles.signature}>
-      <span className={styles.plate}>{dish.image ? <img src={dish.image.url} data-cutout={dish.image.cutout || undefined} alt="" loading="lazy" /> : <Art name={dish.art ?? section.art} />}</span>
+      <span className={styles.plate} data-move="dish">{dish.image ? <img src={dish.image.url} data-cutout={dish.image.cutout || undefined} alt="" loading="lazy" /> : <Art name={dish.art ?? section.art} />}</span>
       <span className={styles.signatureText}>
         <Tags tags={dish.tags} lang={lang} className={styles.tags} />
         <strong dir="auto">{dish.name}</strong>

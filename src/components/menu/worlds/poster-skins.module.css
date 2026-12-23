@@ -676,10 +676,6 @@
     background-image: url('/menu/poster/ground-soleil.webp');
   }
 
-  & nav {
-    --glass: #2a1a06;
-  }
-
   & [data-part='brand'] img {
     width: min(88cqi, 460px);
   }
@@ -827,6 +823,7 @@
   & [data-price='request'] {
     display: inline-block;
     padding: 1px 7px;
+    color: #231f20;
     background: #fff;
   }
 
@@ -1005,11 +1002,6 @@
 
 .labyrinthe {
   --body: var(--font-montserrat), var(--font-alexandria), system-ui, sans-serif;
-
-  & nav {
-    --pill: #fff;
-    --on-pill: var(--a);
-  }
 
   & [data-part='ground'] {
     background-image: url('/menu/poster/ground-labyrinthe.webp');
@@ -1407,11 +1399,6 @@
     background-size: 100% 100%;
   }
 
-  & nav {
-    --pill: #fff;
-    --on-pill: #d5121b;
-  }
-
   & [data-part='brand'] img {
     width: min(46cqi, 210px);
   }
@@ -1802,13 +1789,6 @@
     background: radial-gradient(120% 70% at 50% 0, rgb(255 255 255 / 0.5), transparent 60%), var(--a);
   }
 
-  & nav {
-    --glass: color-mix(in srgb, var(--p) 88%, #000);
-    background: color-mix(in srgb, var(--p) 55%, transparent);
-    --pill: var(--a);
-    --on-pill: var(--p);
-  }
-
   & [data-part='hero'] {
     gap: 14px;
     padding-block: 92px 40px;
@@ -1880,7 +1860,6 @@
 
   & img[data-cutout] {
     filter: none;
-    mix-blend-mode: multiply;
   }
 
   /* The clubs, framed at the top of the card. */
