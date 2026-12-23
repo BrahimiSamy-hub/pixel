@@ -1,12 +1,13 @@
-/* eslint-disable @next/next/no-img-element -- already resized WebP from the Pixel API's file server */
+ 
 import type { CSSProperties } from 'react'
 import type { CardLang } from '@/lib/card-types'
 import { ensureContrast, mix, onColor } from '@/lib/color'
-import { menuDict } from '@/lib/menu-i18n'
+import { dirOf, menuDict } from '@/lib/menu-i18n'
 import { Art, type ArtName } from '../art'
 import { chars, lettering } from '../look'
 import type { Dish, Section, WorldProps } from '../model'
-import { ContactLinks, Credit, LangSwitch, Price, ReviewLink, Tags } from '../parts'
+import { ContactLinks, FooterEnd, Price, ReviewLink, Tags } from '../parts'
+import { Brand, Photo } from '../photo'
 import { CategoryNav } from '../category-nav'
 import { DishButton, MenuShell } from '../shell'
 import styles from './comptoir.module.css'
@@ -81,7 +82,6 @@ export function Comptoir({ menu }: WorldProps) {
     <div className={styles.page} style={root}>
       <MenuShell sections={sections} lang={lang}>
         <header className={styles.hero}>
-          <LangSwitch menu={menu} className={styles.langs} />
           <div className={styles.table}>
             <CupFromAbove />
             <div className={styles.steam} aria-hidden>
@@ -91,11 +91,11 @@ export function Comptoir({ menu }: WorldProps) {
             </div>
           </div>
           <div className={styles.napkin}>
-            {media.logo && <img src={media.logo} alt="" />}
-            <h1 style={chars(settings.name, 5)} dir="auto">
+            {media.logo && <Brand menu={menu} alt="" />}
+            <h1 style={chars(settings.name, 5)} dir={dirOf(settings.name, lang)}>
               {settings.name}
             </h1>
-            {settings.tagline && <p dir="auto">{settings.tagline}</p>}
+            {settings.tagline && <p dir={dirOf(settings.tagline, lang)}>{settings.tagline}</p>}
           </div>
         </header>
 
@@ -109,7 +109,7 @@ export function Comptoir({ menu }: WorldProps) {
         </main>
 
         <footer className={styles.footer}>
-          <p className={styles.sign} dir="auto">
+          <p className={styles.sign} dir={dirOf(settings.name, lang)}>
             {settings.name}
           </p>
           <p dir="auto">
@@ -119,7 +119,7 @@ export function Comptoir({ menu }: WorldProps) {
           </p>
           <ReviewLink menu={menu} />
           <ContactLinks menu={menu} className={styles.contact} />
-          <Credit lang={lang} className={styles.credit} />
+          <FooterEnd menu={menu} className={styles.credit} />
         </footer>
       </MenuShell>
     </div>
@@ -134,17 +134,17 @@ function Receipt({ section, index, lang, shop }: { section: Section; index: numb
       <div className={styles.paper}>
         <Stain n={index} />
         <p className={styles.stub} aria-hidden>
-          <span dir="auto">{shop}</span>
+          <span dir={dirOf(shop, lang)}>{shop}</span>
           <span>N° {String(index + 1).padStart(3, '0')}</span>
         </p>
         <div className={styles.head}>
-          <h2 id={`${section.anchor}-t`} style={chars(section.name, 7)} dir="auto">
+          <h2 id={`${section.anchor}-t`} style={chars(section.name, 7)} dir={dirOf(section.name, lang)}>
             {section.name}
           </h2>
-          <span className={styles.stickerArt} data-move="dish">{section.image ? <img src={section.image.url} alt="" loading="lazy" /> : <Art name={section.art} />}</span>
+          <span className={styles.stickerArt} data-move="dish">{section.image ? <Photo image={section.image} size="half" /> : <Art name={section.art} />}</span>
         </div>
         {section.description && (
-          <p className={styles.note} dir="auto">
+          <p className={styles.note} dir={dirOf(section.description, lang)}>
             {section.description}
           </p>
         )}
@@ -162,15 +162,15 @@ function Receipt({ section, index, lang, shop }: { section: Section; index: numb
           {lines.map((dish) => (
             <li key={dish.id}>
               <DishButton dish={dish} className={styles.line}>
-                {dish.image && <img src={dish.image.thumb} alt="" loading="lazy" />}
+                {dish.image && <Photo image={dish.image} size="thumb" />}
                 <span className={styles.lineText}>
                   <span className={styles.lineTop}>
-                    <strong dir="auto">{dish.name}</strong>
+                    <strong dir={dirOf(dish.name, lang)}>{dish.name}</strong>
                     <i aria-hidden />
                     {dish.available ? <Price dish={dish} lang={lang} className={styles.price} /> : <em>{menuDict(lang).soldOut}</em>}
                   </span>
                   {dish.description && (
-                    <span className={styles.about} dir="auto">
+                    <span className={styles.about} dir={dirOf(dish.description, lang)}>
                       {dish.description}
                     </span>
                   )}
@@ -190,10 +190,10 @@ function Polaroid({ dish, art, lang }: { dish: Dish; art: ArtName; lang: CardLan
   return (
     <DishButton dish={dish} className={styles.polaroid}>
       <span className={styles.tape} aria-hidden />
-      <span className={styles.frame} data-move="card">{dish.image ? <img src={dish.image.url} data-cutout={dish.image.cutout || undefined} alt="" loading="lazy" /> : <Art name={art} />}</span>
-      <strong dir="auto">{dish.name}</strong>
+      <span className={styles.frame} data-move="card">{dish.image ? <Photo image={dish.image} size="card" /> : <Art name={art} />}</span>
+      <strong dir={dirOf(dish.name, lang)}>{dish.name}</strong>
       {dish.description && (
-        <span className={styles.about} dir="auto">
+        <span className={styles.about} dir={dirOf(dish.description, lang)}>
           {dish.description}
         </span>
       )}

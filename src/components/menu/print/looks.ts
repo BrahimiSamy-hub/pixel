@@ -37,7 +37,7 @@ export function printLook(world: MenuWorld, p: string, a: string): PrintLook {
     case 'festin':
       return { ground: picture('festin'), painted: '#c4141c', ink: '#fff', title: '#ffd21f', sign: '#231f20', signInk: '#ffc52f', tile: mix(p, '#000000', 0.25) }
     case 'labyrinthe':
-      return { ground: picture('labyrinthe'), painted: '#d40a10', ink: '#fff', title: '#fff', sign: '#fff', signInk: '#2a0f0a', tile: '#fff', decor: 'drip' }
+      return { ground: picture('labyrinthe'), painted: '#d40a10', ink: '#fff', title: '#fff', sign: '#fff', signInk: '#2a0f0a', tile: '#ffffff', decor: 'drip' }
     case 'prestige':
       return { ground: picture('prestige'), painted: '#161616', ink: '#fff', title: a, sign: a, signInk: '#161616', tile: p, decor: 'frame' }
     case 'piment':

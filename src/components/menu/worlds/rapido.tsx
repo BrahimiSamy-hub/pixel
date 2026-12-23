@@ -1,14 +1,15 @@
-/* eslint-disable @next/next/no-img-element -- already resized WebP from the Pixel API's file server */
+ 
 import { Leaf } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import type { CardLang } from '@/lib/card-types'
 import { luminance, mix, onColor } from '@/lib/color'
-import { amount, currency, menuDict } from '@/lib/menu-i18n'
+import { amount, currency, dirOf, menuDict } from '@/lib/menu-i18n'
 import { Art } from '../art'
 import { chars, lettering } from '../look'
 import type { Dish, Section, WorldProps } from '../model'
 import { priceTable, type Table } from '../price-table'
-import { ContactLinks, Credit, LangSwitch, Price, ReviewLink, Tags } from '../parts'
+import { ContactLinks, FooterEnd, Price, ReviewLink, Tags } from '../parts'
+import { Brand, Decor, Photo } from '../photo'
 import { CategoryNav } from '../category-nav'
 import { DishButton, MenuShell } from '../shell'
 import styles from './rapido.module.css'
@@ -50,17 +51,16 @@ export function Rapido({ menu }: WorldProps) {
     <div className={styles.page} style={root}>
       <MenuShell sections={sections} lang={lang}>
         <header className={styles.hero}>
-          <LangSwitch menu={menu} className={styles.langs} />
           {media.logo ? (
             <h1 className={styles.logo}>
-              <img src={media.logo} alt={settings.name} fetchPriority="high" />
+              <Brand menu={menu} />
             </h1>
           ) : (
-            <h1 className={styles.name} style={chars(settings.name, 5)} dir="auto">
+            <h1 className={styles.name} style={chars(settings.name, 5)} dir={dirOf(settings.name, lang)}>
               {settings.name}
             </h1>
           )}
-          {settings.tagline && <p dir="auto">{settings.tagline}</p>}
+          {settings.tagline && <p dir={dirOf(settings.tagline, lang)}>{settings.tagline}</p>}
           <ContactLinks menu={menu} className={styles.contact} />
         </header>
 
@@ -68,8 +68,8 @@ export function Rapido({ menu }: WorldProps) {
 
         <main className={styles.main}>
           {sections.length === 0 && <p className={styles.empty}>{t.empty}</p>}
-          {sections.map((section) => (
-            <Block key={section.id} section={section} lang={lang} />
+          {sections.map((section, index) => (
+            <Block key={section.id} section={section} lang={lang} first={index === 0} />
           ))}
         </main>
 
@@ -83,14 +83,14 @@ export function Rapido({ menu }: WorldProps) {
           )}
           <ReviewLink menu={menu} />
           <ContactLinks menu={menu} className={styles.contact} />
-          <Credit lang={lang} className={styles.credit} />
+          <FooterEnd menu={menu} className={styles.credit} />
         </footer>
       </MenuShell>
     </div>
   )
 }
 
-function Block({ section, lang }: { section: Section; lang: CardLang }) {
+function Block({ section, lang, first }: { section: Section; lang: CardLang; first: boolean }) {
   const id = `${section.anchor}-t`
   const extras = section.kind === 'EXTRAS'
   const table = extras ? null : priceTable(section.items)
@@ -99,7 +99,7 @@ function Block({ section, lang }: { section: Section; lang: CardLang }) {
   // A short note is a badge on the frame; a longer one is a sentence inside it.
   const badge = section.description.length > 0 && section.description.length <= 24
   const title = (
-    <h2 id={id} className={styles.tab} data-move={extras ? undefined : 'title'} dir="auto" style={chars(section.name, 8)}>
+    <h2 id={id} className={styles.tab} data-move={extras ? undefined : 'title'} dir={dirOf(section.name, lang)} style={chars(section.name, 8)}>
       {section.name}
     </h2>
   )
@@ -109,7 +109,7 @@ function Block({ section, lang }: { section: Section; lang: CardLang }) {
       <div className={styles.head}>
         {title}
         {badge && (
-          <p className={styles.badge} dir="auto">
+          <p className={styles.badge} dir={dirOf(section.description, lang)}>
             <Leaf size={20} aria-hidden />
             {section.description}
           </p>
@@ -117,13 +117,13 @@ function Block({ section, lang }: { section: Section; lang: CardLang }) {
       </div>
       <div className={styles.frame}>
         {section.description && !badge && (
-          <p className={styles.note} dir="auto">
+          <p className={styles.note} dir={dirOf(section.description, lang)}>
             {section.description}
           </p>
         )}
         {!extras && (
           <div className={styles.photo} data-move="dish" aria-hidden>
-            {section.image ? <img src={section.image.url} width={section.image.width} height={section.image.height} data-cutout={section.image.cutout || undefined} alt="" loading="lazy" /> : <Art name={section.art} />}
+            {section.image ? <Photo image={section.image} size="half" first={first} /> : <Art name={section.art} />}
             {section.items.some((dish) => dish.tags.includes('new')) && <NewSticker label={menuDict(lang).tags.new} />}
           </div>
         )}
@@ -148,7 +148,7 @@ function NewSticker({ label }: { label: string }) {
         <path d="M172 140l48 65c-2-28 4-46 14-62z" fill="#b51521" />
         <path d="M0 62Q150-6 310 8l-46 150Q150 128 50 160z" fill="#ec1c2b" />
       </svg>
-      <span dir="auto">{label}</span>
+      <span>{label}</span>
     </span>
   )
 }
@@ -158,13 +158,13 @@ function Row({ dish, lang }: { dish: Dish; lang: CardLang }) {
   const plus = dish.description.startsWith('+')
   return (
     <DishButton dish={dish} className={styles.row}>
-      {dish.image && <img className={styles.thumb} src={dish.image.thumb} alt="" loading="lazy" data-cutout={dish.image.cutout || undefined} />}
+      {dish.image && <Photo className={styles.thumb} image={dish.image} size="thumb" />}
       <span className={styles.top}>
-        <strong dir="auto">{dish.name}</strong>
+        <strong dir={dirOf(dish.name, lang)}>{dish.name}</strong>
         {dish.available ? <Price dish={dish} lang={lang} className={styles.price} /> : <em>{menuDict(lang).soldOut}</em>}
       </span>
       {dish.description && (
-        <span className={plus ? styles.plus : styles.about} dir="auto">
+        <span className={plus ? styles.plus : styles.about} dir={dirOf(dish.description, lang)}>
           {dish.description}
         </span>
       )}
@@ -176,8 +176,8 @@ function Row({ dish, lang }: { dish: Dish; lang: CardLang }) {
 function Extra({ dish, section, lang }: { dish: Dish; section: Section; lang: CardLang }) {
   return (
     <DishButton dish={dish} className={styles.extra}>
-      <span className={styles.extraPhoto} data-move="card">{dish.image ? <img src={dish.image.url} alt="" loading="lazy" data-cutout={dish.image.cutout || undefined} /> : <Art name={dish.art ?? section.art} />}</span>
-      <strong dir="auto">{dish.name}</strong>
+      <span className={styles.extraPhoto} data-move="card">{dish.image ? <Photo image={dish.image} size="card" /> : <Art name={dish.art ?? section.art} />}</span>
+      <strong dir={dirOf(dish.name, lang)}>{dish.name}</strong>
       {dish.available ? <Price dish={dish} lang={lang} className={styles.price} /> : <em>{menuDict(lang).soldOut}</em>}
     </DishButton>
   )
@@ -197,8 +197,8 @@ function Prices({ table, lang, labelledBy }: { table: Table; lang: CardLang; lab
             <td />
             {groups.map((group, index) => (
               <th key={index} scope="colgroup" colSpan={group.sizes.length}>
-                {sauce(group.name) && <img className={styles.disc} data-move="spin" src={`/menu/rapido/pizza-${sauce(group.name)}.webp`} width={360} height={360} alt="" />}
-                <span dir="auto">{group.name}</span>
+                {sauce(group.name) && <Decor className={styles.disc} data-move="spin" src={`/menu/rapido/pizza-${sauce(group.name)}.webp`} width={360} height={360} size="thumb" />}
+                <span dir={dirOf(group.name, lang)}>{group.name}</span>
               </th>
             ))}
           </tr>
@@ -221,7 +221,7 @@ function Prices({ table, lang, labelledBy }: { table: Table; lang: CardLang; lab
             <tr key={dish.id} data-sold-out={!dish.available || undefined}>
               <th scope="row">
                 <DishButton dish={dish} className={styles.cellName}>
-                  <span dir="auto">{dish.name}</span>
+                  <span dir={dirOf(dish.name, lang)}>{dish.name}</span>
                   {!dish.available && <em>{menuDict(lang).soldOut}</em>}
                 </DishButton>
               </th>

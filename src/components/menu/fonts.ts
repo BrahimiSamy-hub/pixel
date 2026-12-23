@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react'
 import { Alexandria, Amarante, Amiri, Anton, Antonio, Aref_Ruqaa, Archivo, Baloo_Bhaijaan_2, Bangers, Barlow, Bigshot_One, Cinzel, Courier_Prime, Damion, Federo, Fira_Sans, Fraunces, Fredoka, Josefin_Sans, Kaushan_Script, Lalezar, League_Gothic, Lemonada, Luckiest_Guy, Montserrat, Nunito, Outfit, Quicksand, Rakkas, Readex_Pro, Saira, Satisfy, Shrikhand, Source_Sans_3, Tilt_Neon, Titan_One } from 'next/font/google'
 
-// Body fonts are preloaded; lettering is declared here but only downloaded by menus that use it.
-const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap' })
+// All are declared here but only downloaded by the menus that use them, so none is preloaded.
+const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap', preload: false })
 const readex = Readex_Pro({ subsets: ['arabic', 'latin'], display: 'swap', preload: false })
 const fraunces = Fraunces({ subsets: ['latin', 'latin-ext'], style: ['normal', 'italic'], display: 'swap', preload: false })
 const bangers = Bangers({ weight: '400', subsets: ['latin', 'latin-ext'], display: 'swap', preload: false })

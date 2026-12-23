@@ -2,13 +2,17 @@ import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 import { after } from 'next/server'
 import { MenuPage } from '@/components/menu/menu-page'
+import { menuView } from '@/components/menu/model'
 import { menuDict } from '@/lib/menu-i18n'
+import { menuDescription, menuHref, menuLanguages } from '@/lib/menu-seo'
 import { menuFonts, menuWorlds } from '@/lib/menu-types'
 import { pixelApi } from '@/lib/pixel-api'
 import { getPublicMenu, resolveMenuRequest } from './resolve'
 
 // Always fresh: a new price or a sold-out dish shows immediately, and views are counted.
 export const dynamic = 'force-dynamic'
+
+const locales = { fr: 'fr_DZ', en: 'en_US', ar: 'ar_DZ' }
 
 export async function generateViewport({ params }: PageProps<'/m/[slug]/[[...lang]]'>): Promise<Viewport> {
   const menu = await getPublicMenu((await params).slug)
@@ -19,16 +23,34 @@ export async function generateMetadata({ params }: PageProps<'/m/[slug]/[[...lan
   const resolved = await resolveMenuRequest(await params)
   if (!resolved) return {}
   const { menu, lang } = resolved
-  const title = `${menu.settings.name} · ${menuDict(lang).menu}`
-  const description = menu.settings.tagline
-  const image = menu.media.cover ?? menu.media.logo
+  const { settings, sections } = menuView(menu, lang)
+  const title = `${settings.name} · ${menuDict(lang).prices}`
+  const description = menuDescription(settings.name, sections, lang)
+  const url = menuHref(menu, lang)
+  // The logo's id in the address, so a new logo is fetched again by the apps that keep previews.
+  const version = menu.media.logo?.match(/([\w-]{8})[\w-]*\.webp/)?.[1] ?? '1'
+  const picture = { url: `${menu.url}/og.jpg?v=${version}`, width: 1200, height: 630, type: 'image/jpeg', alt: settings.name }
+  const icon = `/m/${menu.username}/icon.png?v=${version}`
   return {
     metadataBase: new URL(menu.url),
     title,
     description,
-    alternates: { canonical: menu.url, languages: Object.fromEntries(menu.langs.map((l) => [l, `${menu.url}/${l}`])) },
-    openGraph: { type: 'website', title, description, url: menu.url, images: image ? [{ url: image }] : undefined },
-    icons: menu.media.logo ? { icon: menu.media.logo } : undefined,
+    applicationName: settings.name,
+    alternates: { canonical: url, languages: menuLanguages(menu), types: { 'text/markdown': `${menu.url}/menu.md?lang=${lang}` } },
+    openGraph: {
+      type: 'website',
+      siteName: settings.name,
+      title,
+      description,
+      url,
+      locale: locales[lang],
+      alternateLocale: menu.langs.filter((other) => other !== lang).map((other) => locales[other]),
+      images: menu.media.logo ? [picture] : undefined,
+    },
+    twitter: { card: 'summary_large_image', title, description, images: menu.media.logo ? [picture] : undefined },
+    icons: menu.media.logo ? { icon: { url: icon, type: 'image/png', sizes: '192x192' }, apple: icon } : undefined,
+    robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+    formatDetection: { telephone: false },
   }
 }
 

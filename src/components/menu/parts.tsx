@@ -1,10 +1,10 @@
 import { Navigation, Phone, Star } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import { SocialIcon, socialMeta } from '@/components/card/social-icon'
-import { langNames } from '@/lib/card-i18n'
 import type { CardLang } from '@/lib/card-types'
-import { amount, currency, menuDict } from '@/lib/menu-i18n'
+import { amount, currency, dirOf, menuDict } from '@/lib/menu-i18n'
 import type { ItemTag } from '@/lib/menu-types'
+import { LangSwitch } from './lang-switch'
 import type { Dish, MenuView } from './model'
 import styles from './review.module.css'
 
@@ -86,7 +86,7 @@ export function ContactLinks({ menu, className }: { menu: MenuView; className?: 
         <li key={index}>
           <a href={link.href} {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}>
             {link.icon}
-            <span dir="auto">{link.label}</span>
+            <span dir={dirOf(link.label, lang)}>{link.label}</span>
           </a>
         </li>
       ))}
@@ -125,24 +125,15 @@ function GoogleMark() {
   )
 }
 
-/** Shown only when the dishes exist in more than one language. */
-export function LangSwitch({ menu, className }: { menu: MenuView; className?: string }) {
-  if (menu.langs.length < 2) return null
+/** The end of every footer: the languages, then who made the menu. */
+export function FooterEnd({ menu, className }: { menu: MenuView; className?: string }) {
+  const t = menuDict(menu.lang)
   return (
-    <nav className={className} aria-label={menuDict(menu.lang).language}>
-      {menu.langs.map((lang) => (
-        <a key={lang} href={lang === menu.settings.defaultLang ? `/m/${menu.username}` : `/m/${menu.username}/${lang}`} hrefLang={lang} lang={lang} aria-current={lang === menu.lang ? 'true' : undefined}>
-          {langNames[lang]}
-        </a>
-      ))}
-    </nav>
-  )
-}
-
-export function Credit({ lang, className }: { lang: CardLang; className?: string }) {
-  return (
-    <a href="https://pixelcreativeagency.net" className={className} target="_blank" rel="noopener">
-      {menuDict(lang).madeBy} <strong>Pixel</strong>
-    </a>
+    <>
+      <LangSwitch username={menu.username} langs={menu.langs} lang={menu.lang} defaultLang={menu.settings.defaultLang} label={t.language} />
+      <a href="https://pixelcreativeagency.net" className={className} target="_blank" rel="noopener">
+        {t.madeBy} <strong>Pixel</strong>
+      </a>
+    </>
   )
 }

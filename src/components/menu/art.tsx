@@ -323,6 +323,11 @@ const words: [ArtName, RegExp][] = [
 
 /** The drawing for a dish or a category, from its names in any language. */
 export function artFor(...names: (Localized | null | undefined)[]): ArtName | null {
-  const text = names.flatMap((name) => Object.values(name ?? {})).join(' ').toLowerCase()
-  return words.find(([, pattern]) => pattern.test(text))?.[0] ?? null
+  // French first: the drawing must not change with the languages a dish is written in.
+  for (const lang of ['fr', 'ar', 'en'] as const) {
+    const text = names.map((name) => name?.[lang] ?? '').join(' ').toLowerCase()
+    const found = words.find(([, pattern]) => pattern.test(text))
+    if (found) return found[0]
+  }
+  return null
 }

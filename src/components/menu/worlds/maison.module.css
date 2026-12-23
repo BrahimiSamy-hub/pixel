@@ -89,26 +89,6 @@
   opacity: 0.42;
 }
 
-.langs {
-  position: absolute;
-  z-index: 3;
-  top: 30px;
-  display: flex;
-}
-
-.langs a {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  padding-inline: 14px;
-  color: var(--gold-light);
-  text-decoration: none;
-}
-
-.langs a[aria-current] {
-  border-bottom: 2px solid var(--gold);
-}
-
 .name {
   display: grid;
   justify-items: center;

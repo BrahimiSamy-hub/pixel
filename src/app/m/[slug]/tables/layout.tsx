@@ -1,3 +1,4 @@
+import '@/app/globals.css'
 import { menuFontVariables } from '@/components/menu/fonts'
 
 // Outside the menu's own layout: always laid out left to right, in the staff's language.

@@ -74,6 +74,13 @@ function Card({ menu, format, label, table }: { menu: PublicMenu; format: PrintF
       <div className={styles.ground} data-tint={(look.painted && look.painted !== primary.toLowerCase()) || undefined} />
       {look.decor === 'drip' && <img className={styles.drip} src="/menu/poster/drip.webp" alt="" />}
       {look.decor === 'curtain' && <div className={styles.valance} />}
+      {look.decor === 'mandala' && (
+        // Real elements: a drawing used as a mask on ::before is lost when the card becomes a PDF.
+        <>
+          <div className={styles.mandala} />
+          <div className={styles.mandala} data-end />
+        </>
+      )}
       <div className={styles.inner}>
         <div className={styles.logo}>{media.logo ? <img src={media.logo} alt={settings.name} /> : <strong>{settings.name}</strong>}</div>
         <div className={styles.scan}>
@@ -84,7 +91,7 @@ function Card({ menu, format, label, table }: { menu: PublicMenu; format: PrintF
             {scan[second]}
           </p>
         </div>
-        <div className={styles.middle}>
+        <div className={styles.middle} data-own>
           {left && <img className={styles.photo} data-side="left" src={left.url} alt="" />}
           {right && <img className={styles.photo} data-side="right" src={right.url} alt="" />}
           <div className={styles.panel}>{qr}</div>
@@ -94,7 +101,6 @@ function Card({ menu, format, label, table }: { menu: PublicMenu; format: PrintF
             </p>
           )}
         </div>
-        <p className={styles.address}>{menu.url.replace(/^https?:\/\//, '')}</p>
       </div>
     </article>
   )

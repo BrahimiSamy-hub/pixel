@@ -85,30 +85,6 @@
   background: var(--h);
 }
 
-.langs {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-self: end;
-  padding: 4px 10px;
-}
-
-.langs a {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  padding-inline: 12px;
-  color: var(--cream);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.langs a[aria-current] {
-  border-radius: 99px;
-  color: var(--ink);
-  background: var(--cream);
-}
-
 .sign {
   position: relative;
   z-index: 2;
@@ -119,10 +95,6 @@
   margin-top: 168px;
   padding-inline: 16px;
   box-sizing: border-box;
-}
-
-.langs ~ .sign {
-  margin-top: 122px;
 }
 
 .sign img {

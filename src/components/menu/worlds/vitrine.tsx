@@ -1,12 +1,13 @@
-/* eslint-disable @next/next/no-img-element -- already resized WebP from the Pixel API's file server */
+ 
 import type { CSSProperties } from 'react'
 import type { CardLang } from '@/lib/card-types'
 import { contrast, ensureContrast, mix, onColor } from '@/lib/color'
-import { menuDict } from '@/lib/menu-i18n'
+import { dirOf, menuDict } from '@/lib/menu-i18n'
 import { Art } from '../art'
 import { chars, lettering } from '../look'
 import type { Dish, Section, WorldProps } from '../model'
-import { ContactLinks, Credit, LangSwitch, Price, ReviewLink, Tags } from '../parts'
+import { ContactLinks, FooterEnd, Price, ReviewLink, Tags } from '../parts'
+import { Brand, Photo } from '../photo'
 import { CategoryNav } from '../category-nav'
 import { DishButton, MenuShell } from '../shell'
 import styles from './vitrine.module.css'
@@ -66,17 +67,16 @@ export function Vitrine({ menu }: WorldProps) {
               <i key={i} style={{ '--x': `${(i * 37) % 100}%`, '--d': `${-((i * 1.7) % 9)}s`, '--t': `${7 + (i % 5)}s`, '--h': ['var(--a)', 'var(--cream)', '#f46f9c', '#7cc7b8'][i % 4] } as CSSProperties} />
             ))}
           </div>
-          <LangSwitch menu={menu} className={styles.langs} />
           <div className={styles.sign}>
-            {media.logo && <img src={media.logo} alt="" />}
-            <h1 style={chars(settings.name, 6)} dir="auto">
+            {media.logo && <Brand menu={menu} alt="" />}
+            <h1 style={chars(settings.name, 6)} dir={dirOf(settings.name, lang)}>
               {settings.name}
             </h1>
-            {settings.tagline && <p dir="auto">{settings.tagline}</p>}
+            {settings.tagline && <p dir={dirOf(settings.tagline, lang)}>{settings.tagline}</p>}
           </div>
           <div className={styles.centre} aria-hidden>
             <span className={styles.beam} />
-            {media.cover ? <img className={styles.cover} src={media.cover} alt="" /> : centre ? <img src={centre.url} alt="" fetchPriority="high" /> : <Art name={sections[0]?.art ?? 'cake'} />}
+            {media.cover ? <Brand menu={menu} kind="cover" className={styles.cover} alt="" size="wide" /> : centre ? <Photo image={centre} size="half" first /> : <Art name={sections[0]?.art ?? 'cake'} />}
             <Stand />
           </div>
         </header>
@@ -92,7 +92,7 @@ export function Vitrine({ menu }: WorldProps) {
         </main>
 
         <footer className={styles.footer}>
-          <p className={styles.footerName} dir="auto">
+          <p className={styles.footerName} dir={dirOf(settings.name, lang)}>
             {settings.name}
           </p>
           <p dir="auto">
@@ -102,7 +102,7 @@ export function Vitrine({ menu }: WorldProps) {
           </p>
           <ReviewLink menu={menu} />
           <ContactLinks menu={menu} className={styles.contact} />
-          <Credit lang={lang} className={styles.credit} />
+          <FooterEnd menu={menu} className={styles.credit} />
         </footer>
       </MenuShell>
     </div>
@@ -130,10 +130,10 @@ function Shelf({ section, lang }: { section: Section; lang: CardLang }) {
   return (
     <section id={section.anchor} className={styles.section} aria-labelledby={`${section.anchor}-t`}>
       <div className={styles.head}>
-        <h2 id={`${section.anchor}-t`} style={chars(section.name, 8)} dir="auto">
+        <h2 id={`${section.anchor}-t`} style={chars(section.name, 8)} dir={dirOf(section.name, lang)}>
           {section.name}
         </h2>
-        {section.description && <p dir="auto">{section.description}</p>}
+        {section.description && <p dir={dirOf(section.description, lang)}>{section.description}</p>}
       </div>
       {shown.length > 0 && (
         <div className={styles.case}>
@@ -151,7 +151,7 @@ function Shelf({ section, lang }: { section: Section; lang: CardLang }) {
         <div className={styles.slate}>
           {shown.length === 0 && (
             <span className={styles.slateArt} data-move="dish" aria-hidden>
-              {section.image ? <img src={section.image.url} alt="" loading="lazy" /> : <Art name={section.art} />}
+              {section.image ? <Photo image={section.image} size="half" /> : <Art name={section.art} />}
             </span>
           )}
           <ul>
@@ -159,8 +159,8 @@ function Shelf({ section, lang }: { section: Section; lang: CardLang }) {
               <li key={dish.id}>
                 <DishButton dish={dish} className={styles.line}>
                   <span className={styles.lineText}>
-                    <strong dir="auto">{dish.name}</strong>
-                    {dish.description && <span dir="auto">{dish.description}</span>}
+                    <strong dir={dirOf(dish.name, lang)}>{dish.name}</strong>
+                    {dish.description && <span dir={dirOf(dish.description, lang)}>{dish.description}</span>}
                     <Tags tags={dish.tags} lang={lang} className={styles.tags} />
                   </span>
                   {dish.available ? <Price dish={dish} lang={lang} className={styles.linePrice} /> : <em>{menuDict(lang).soldOut}</em>}
@@ -180,11 +180,11 @@ function Piece({ dish, section, lang }: { dish: Dish; section: Section; lang: Ca
     <DishButton dish={dish} className={styles.piece}>
       <span className={styles.lamp} aria-hidden />
       <span className={styles.food} data-framed={framed || undefined}>
-        {dish.image ? <img src={dish.image.url} alt="" loading="lazy" /> : <Art name={dish.art ?? section.art} />}
+        {dish.image ? <Photo image={dish.image} size="half" /> : <Art name={dish.art ?? section.art} />}
       </span>
       <Stand />
       <span className={styles.card}>
-        <strong dir="auto">{dish.name}</strong>
+        <strong dir={dirOf(dish.name, lang)}>{dish.name}</strong>
         <Tags tags={dish.tags.slice(0, 1)} lang={lang} className={styles.tags} />
         {dish.available ? <Price dish={dish} lang={lang} className={styles.price} /> : <em>{menuDict(lang).soldOut}</em>}
       </span>

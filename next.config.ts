@@ -63,8 +63,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],
-    // Development reads images from the API on localhost, which Next blocks by default.
-    dangerouslyAllowLocalIP: process.env.NODE_ENV !== 'production',
+    // 480: half a phone's screen, by far the most common size on the menus.
+    imageSizes: [32, 48, 64, 96, 128, 256, 384, 480],
+    // Every upload gets a new name, so a resized picture never goes stale.
+    minimumCacheTTL: 31536000,
+    // An API on this computer or its Wi-Fi: Next blocks those addresses by default.
+    dangerouslyAllowLocalIP: /^(localhost|127\.|10\.|192\.168\.)/.test(filesUrl.hostname),
     remotePatterns: [
       {
         protocol: filesUrl.protocol.replace(':', '') as 'http' | 'https',

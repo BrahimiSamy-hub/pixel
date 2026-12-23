@@ -1,5 +1,7 @@
+import { cookies, headers } from 'next/headers'
 import { cache } from 'react'
 import { cardLangs, type CardLang } from '@/lib/card-types'
+import { LANG_COOKIE, visitorLang } from '@/lib/menu-lang'
 import type { PublicMenu } from '@/lib/menu-types'
 import { PixelApiError, pixelApi } from '@/lib/pixel-api'
 
@@ -13,10 +15,12 @@ export const getPublicMenu = cache(async (slug: string): Promise<PublicMenu | nu
   }
 })
 
-/** `/m/<slug>` uses the menu's own language; `/m/<slug>/<fr|en|ar>` forces one. */
+/** `/m/<slug>`, the QR code's address, opens in the visitor's language; `/m/<slug>/<fr|en|ar>` forces one. */
 export async function resolveMenuRequest({ slug, lang }: { slug: string; lang?: string[] }) {
   if (lang && (lang.length > 1 || !cardLangs.includes(lang[0] as CardLang))) return null
   const menu = await getPublicMenu(slug)
   if (!menu) return null
-  return { menu, lang: (lang?.[0] as CardLang | undefined) ?? menu.settings.defaultLang }
+  if (lang) return { menu, lang: lang[0] as CardLang }
+  const [kept, asked] = [await cookies(), await headers()]
+  return { menu, lang: visitorLang(menu.langs, menu.settings.defaultLang, kept.get(LANG_COOKIE)?.value, asked.get('accept-language')) }
 }

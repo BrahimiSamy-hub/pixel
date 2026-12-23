@@ -46,6 +46,8 @@ export type PublicMenu = {
   settings: {
     name: string
     tagline?: string
+    /** The tagline in the other languages. */
+    taglines?: Localized
     phones: { label?: string; number: string }[]
     whatsapp?: string
     socials: { platform: SocialPlatform; url: string }[]
@@ -59,7 +61,8 @@ export type PublicMenu = {
     colors: { primary: string; accent: string }
     defaultLang: CardLang
   }
-  media: { logo: string | null; cover: string | null }
+  media: { logo: string | null; cover: string | null; logoSize?: { width: number; height: number } | null; coverSize?: { width: number; height: number } | null }
+  updatedAt?: string
   /** Languages the dishes are written in. */
   langs: CardLang[]
   categories: MenuCategory[]

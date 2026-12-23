@@ -1,3 +1,4 @@
+import '@/app/globals.css'
 import { Archivo, Fraunces, Readex_Pro } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import { resolveCardRequest } from './resolve'

@@ -57,26 +57,6 @@
   overflow: clip;
 }
 
-.langs {
-  display: flex;
-  justify-self: end;
-}
-
-.langs a {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  padding-inline: 12px;
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.langs a[aria-current] {
-  color: var(--ink);
-  background: var(--paper);
-}
-
 .table {
   position: relative;
   width: min(100%, 460px);

@@ -112,26 +112,6 @@
   object-fit: contain;
 }
 
-.langs {
-  display: flex;
-}
-
-.langs a {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  padding-inline: 12px;
-  color: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.langs a[aria-current] {
-  color: var(--on-a);
-  background: var(--a);
-}
-
 .show {
   position: relative;
   display: grid;

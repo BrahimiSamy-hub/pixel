@@ -1,5 +1,7 @@
-# Pixel Creative Agency — llms.txt
-# https://pixelcreativeagency.net
+/** What AI assistants are told about the agency; the menus are added in src/app/llms.txt. */
+export const agencyGuide = `# Pixel Creative Agency
+
+> Creative and communication agency in Batna, Algeria: design, print, signage, photo, weddings, websites, sound, NFC cards and digital restaurant menus.
 
 ## About
 Pixel Creative Agency is a creative and communication agency based in Batna, Algeria, founded in 2018.
@@ -15,21 +17,21 @@ It works across Algeria in French, Arabic and English, through seven studios.
 - Tapini (NFC): NFC PVC business cards from 3,500 DA, NFC stickers 2,000 DA, Google review cards.
 
 ## Key pages (French; replace /fr/ with /en/ or /ar/)
-- Home: https://pixelcreativeagency.net/fr
-- Services: https://pixelcreativeagency.net/fr/services
-- Graphic design & print quotes: https://pixelcreativeagency.net/fr/design-graphique
-- Signage estimator: https://pixelcreativeagency.net/fr/publicite
-- Wedding packages: https://pixelcreativeagency.net/fr/mariage
-- Photo & video: https://pixelcreativeagency.net/fr/photo-lab
-- Web development: https://pixelcreativeagency.net/fr/developpement
-- Voice-over & audio: https://pixelcreativeagency.net/fr/sons
-- NFC cards (Tapini): https://pixelcreativeagency.net/fr/tapini
-- Portfolio: https://pixelcreativeagency.net/fr/portfolio
-- Agency in Batna: https://pixelcreativeagency.net/fr/agence-batna
-- Contact: https://pixelcreativeagency.net/fr/contact
+- [Home](https://pixelcreativeagency.net/fr)
+- [Services](https://pixelcreativeagency.net/fr/services)
+- [Graphic design & print quotes](https://pixelcreativeagency.net/fr/design-graphique)
+- [Signage estimator](https://pixelcreativeagency.net/fr/publicite)
+- [Wedding packages](https://pixelcreativeagency.net/fr/mariage)
+- [Photo & video](https://pixelcreativeagency.net/fr/photo-lab)
+- [Web development](https://pixelcreativeagency.net/fr/developpement)
+- [Voice-over & audio](https://pixelcreativeagency.net/fr/sons)
+- [NFC cards (Tapini)](https://pixelcreativeagency.net/fr/tapini)
+- [Portfolio](https://pixelcreativeagency.net/fr/portfolio)
+- [Agency in Batna](https://pixelcreativeagency.net/fr/agence-batna)
+- [Contact](https://pixelcreativeagency.net/fr/contact)
 
 ## Mobile app
-- Pixel Creative Agency on the App Store (iPhone, free, French/Arabic/English): https://apps.apple.com/app/pixel-creative-agency/id6832631315
+- [Pixel Creative Agency on the App Store (iPhone, free, French/Arabic/English)](https://apps.apple.com/app/pixel-creative-agency/id6832631315)
 - Browse every service, build a quote with live prices, send the request, and manage a digital business card.
 
 ## Contact
@@ -39,6 +41,7 @@ It works across Algeria in French, Arabic and English, through seven studios.
 - Studios: Algiers and Batna, Algeria
 
 ## Social
-- Instagram: https://www.instagram.com/_pixeldz
-- TikTok: https://www.tiktok.com/@pixel.creativeagency
-- Facebook: https://www.facebook.com/pixel.lab.3110
+- [Instagram](https://www.instagram.com/_pixeldz)
+- [TikTok](https://www.tiktok.com/@pixel.creativeagency)
+- [Facebook](https://www.facebook.com/pixel.lab.3110)
+`

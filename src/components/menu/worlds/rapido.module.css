@@ -5,6 +5,8 @@
  */
 
 .page {
+  /* Outlines white letters on the accent colour, so they stay readable on a light one. */
+  --edge: color-mix(in srgb, var(--a), #000 45%);
   --body: var(--font-archivo), var(--font-readex), system-ui, sans-serif;
   position: relative;
   isolation: isolate;
@@ -83,26 +85,6 @@
   container-type: inline-size;
 }
 
-.langs {
-  display: flex;
-  justify-self: end;
-  margin-top: -32px;
-}
-
-.langs a {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  padding-inline: 12px;
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.langs a[aria-current] {
-  border-bottom: 3px solid var(--a);
-}
-
 .logo img {
   display: block;
   width: min(78cqi, 420px);
@@ -173,7 +155,12 @@
   border-end-end-radius: 16px;
   background: var(--a);
   font-size: min(calc(56cqi / var(--chars) / var(--letter)), 48px);
-  text-shadow: 0 2px 0 rgb(0 0 0 / 0.22);
+  text-shadow:
+    1px 0 var(--edge),
+    -1px 0 var(--edge),
+    0 1px var(--edge),
+    0 -1px var(--edge),
+    0 3px 0 rgb(0 0 0 / 0.22);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -281,7 +268,11 @@
   border-radius: 8px;
   background: var(--a);
   font-size: 19px;
-  text-shadow: 0 1px 0 rgb(0 0 0 / 0.25);
+  text-shadow:
+    1px 0 var(--edge),
+    -1px 0 var(--edge),
+    0 1px var(--edge),
+    0 -1px var(--edge);
   text-transform: uppercase;
 }
 
@@ -457,7 +448,11 @@
   border-radius: 9px;
   background: var(--a);
   font-size: min(4.1cqi, 25px);
-  text-shadow: 0 1px 0 rgb(0 0 0 / 0.25);
+  text-shadow:
+    1px 0 var(--edge),
+    -1px 0 var(--edge),
+    0 1px var(--edge),
+    0 -1px var(--edge);
 }
 
 .disc {
@@ -732,7 +727,6 @@
 @keyframes arrive {
   from {
     transform: translateY(-40px) scale(0.7);
-    opacity: 0;
   }
 }
 

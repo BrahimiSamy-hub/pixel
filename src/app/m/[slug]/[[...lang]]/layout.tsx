@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { menuFontVariables } from '@/components/menu/fonts'
+import '@/components/menu/menu.css'
 import { resolveMenuRequest } from './resolve'
 
 // Menus have their own <html>, like the cards: no site header, and `lang`/`dir` follow the menu.

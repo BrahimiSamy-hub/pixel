@@ -1,12 +1,13 @@
-/* eslint-disable @next/next/no-img-element -- already resized WebP from the Pixel API's file server */
+ 
 import type { CSSProperties } from 'react'
 import type { CardLang } from '@/lib/card-types'
 import { contrast, ensureContrast, luminance, mix } from '@/lib/color'
-import { menuDict } from '@/lib/menu-i18n'
+import { dirOf, menuDict } from '@/lib/menu-i18n'
 import { Art } from '../art'
 import { chars, lettering } from '../look'
 import type { Dish, Section, WorldProps } from '../model'
-import { ContactLinks, Credit, LangSwitch, Price, ReviewLink, Tags } from '../parts'
+import { ContactLinks, FooterEnd, Price, ReviewLink, Tags } from '../parts'
+import { Brand, Photo } from '../photo'
 import { CategoryNav } from '../category-nav'
 import { DishButton, MenuShell } from '../shell'
 import styles from './maison.module.css'
@@ -95,16 +96,15 @@ export function Maison({ menu }: WorldProps) {
     <div className={styles.page} style={root}>
       <MenuShell sections={sections} lang={lang}>
         <header className={styles.hero}>
-          {media.cover && <img className={styles.cover} src={media.cover} alt="" />}
+          {media.cover && <Brand menu={menu} kind="cover" className={styles.cover} alt="" size="wide" />}
           <Mandala className={styles.heroMandala} />
-          <LangSwitch menu={menu} className={styles.langs} />
           <div className={styles.name}>
-            {media.logo && <img src={media.logo} alt="" />}
-            <h1 className={styles.foil} style={chars(settings.name, 5)} dir="auto">
+            {media.logo && <Brand menu={menu} alt="" />}
+            <h1 className={styles.foil} style={chars(settings.name, 5)} dir={dirOf(settings.name, lang)}>
               {settings.name}
             </h1>
             <Flourish />
-            {settings.tagline && <p dir="auto">{settings.tagline}</p>}
+            {settings.tagline && <p dir={dirOf(settings.tagline, lang)}>{settings.tagline}</p>}
           </div>
           <Corners />
           <div className={styles.doors} aria-hidden>
@@ -128,7 +128,7 @@ export function Maison({ menu }: WorldProps) {
 
         <footer className={styles.footer}>
           <Mandala className={styles.footerMandala} />
-          <p className={`${styles.foil} ${styles.footerName}`} dir="auto">
+          <p className={`${styles.foil} ${styles.footerName}`} dir={dirOf(settings.name, lang)}>
             {settings.name}
           </p>
           <p dir="auto">
@@ -138,7 +138,7 @@ export function Maison({ menu }: WorldProps) {
           </p>
           <ReviewLink menu={menu} />
           <ContactLinks menu={menu} className={styles.contact} />
-          <Credit lang={lang} className={styles.credit} />
+          <FooterEnd menu={menu} className={styles.credit} />
         </footer>
       </MenuShell>
     </div>
@@ -154,14 +154,14 @@ function Leaf({ section, index, lang }: { section: Section; index: number; lang:
         <Mandala className={styles.leafMandala} />
         <Corners />
         <div className={styles.arch} aria-hidden>
-          <span>{section.image ? <img src={section.image.url} alt="" loading="lazy" data-cutout={section.image.cutout || undefined} /> : <Art name={section.art} />}</span>
+          <span>{section.image ? <Photo image={section.image} size="half" /> : <Art name={section.art} />}</span>
         </div>
-        <h2 id={`${section.anchor}-t`} className={styles.foil} style={chars(section.name, 7)} dir="auto">
+        <h2 id={`${section.anchor}-t`} className={styles.foil} style={chars(section.name, 7)} dir={dirOf(section.name, lang)}>
           {section.name}
         </h2>
         <Flourish />
         {section.description && (
-          <p className={styles.note} dir="auto">
+          <p className={styles.note} dir={dirOf(section.description, lang)}>
             {section.description}
           </p>
         )}
@@ -172,15 +172,15 @@ function Leaf({ section, index, lang }: { section: Section; index: number; lang:
           {rows.map((dish) => (
             <li key={dish.id}>
               <DishButton dish={dish} className={styles.row}>
-                {dish.image && <img src={dish.image.thumb} alt="" loading="lazy" />}
+                {dish.image && <Photo image={dish.image} size="thumb" />}
                 <span className={styles.rowText}>
                   <span className={styles.rowTop}>
-                    <strong dir="auto">{dish.name}</strong>
+                    <strong dir={dirOf(dish.name, lang)}>{dish.name}</strong>
                     <i aria-hidden />
                     {dish.available ? <Price dish={dish} lang={lang} className={styles.price} /> : <em>{menuDict(lang).soldOut}</em>}
                   </span>
                   {dish.description && (
-                    <span className={styles.about} dir="auto">
+                    <span className={styles.about} dir={dirOf(dish.description, lang)}>
                       {dish.description}
                     </span>
                   )}
@@ -199,12 +199,12 @@ function Leaf({ section, index, lang }: { section: Section; index: number; lang:
 function Signature({ dish, section, lang }: { dish: Dish; section: Section; lang: CardLang }) {
   return (
     <DishButton dish={dish} className={styles.signature}>
-      <span className={styles.plate} data-move="dish">{dish.image ? <img src={dish.image.url} data-cutout={dish.image.cutout || undefined} alt="" loading="lazy" /> : <Art name={dish.art ?? section.art} />}</span>
+      <span className={styles.plate} data-move="dish">{dish.image ? <Photo image={dish.image} size="half" /> : <Art name={dish.art ?? section.art} />}</span>
       <span className={styles.signatureText}>
         <Tags tags={dish.tags} lang={lang} className={styles.tags} />
-        <strong dir="auto">{dish.name}</strong>
+        <strong dir={dirOf(dish.name, lang)}>{dish.name}</strong>
         {dish.description && (
-          <span className={styles.about} dir="auto">
+          <span className={styles.about} dir={dirOf(dish.description, lang)}>
             {dish.description}
           </span>
         )}

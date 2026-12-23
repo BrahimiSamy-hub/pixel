@@ -5,11 +5,12 @@ import { X } from 'lucide-react'
 import { createContext, type ReactNode, use, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import type { CardLang } from '@/lib/card-types'
-import { menuDict } from '@/lib/menu-i18n'
+import { dirOf, menuDict } from '@/lib/menu-i18n'
 import { Art } from './art'
 import type { Dish, Section } from './model'
 import { fly, MenuMotion, slideSheet, useTilt } from './motion'
 import { Price, Tags } from './parts'
+import { sheetPhoto } from './photo'
 import styles from './shell.module.css'
 
 type Shell = { openDish: (id: string, from?: HTMLImageElement | null) => void }
@@ -90,15 +91,15 @@ export function MenuShell({ sections, lang, children }: { sections: Section[]; l
               </div>
             )}
             {dish.image && (
-              <img key={dish.id} ref={picture as React.RefObject<HTMLImageElement | null>} className={styles.photo} data-cutout={dish.image.cutout || undefined} src={dish.image.url} width={dish.image.width} height={dish.image.height} alt="" />
+              <img key={dish.id} ref={picture as React.RefObject<HTMLImageElement | null>} className={styles.photo} data-cutout={dish.image.cutout || undefined} {...sheetPhoto(dish.image)} alt="" />
             )}
             <div className={styles.text}>
               <Tags tags={dish.tags} lang={lang} className={styles.tags} />
-              <h2 id="dish-name" className={styles.name} dir="auto">
+              <h2 id="dish-name" className={styles.name} dir={dirOf(dish.name, lang)}>
                 {dish.name}
               </h2>
               {dish.description && (
-                <p className={styles.description} dir="auto">
+                <p className={styles.description} dir={dirOf(dish.description, lang)}>
                   {dish.description}
                 </p>
               )}

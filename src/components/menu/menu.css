@@ -1,0 +1,35 @@
+/* What every menu starts from: the site's own stylesheet is not loaded here. */
+@import 'tailwindcss/preflight.css' layer(base);
+
+@layer base {
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Arabic has no italics or capitals, and its joined letters must not be spaced out. */
+html[lang='ar'] body *:not([lang='fr'], [lang='en']) {
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* The one Arabic word on a French page must not download an Arabic font. */
+html:not([lang='ar']) a[hreflang='ar'] {
+  font-family: system-ui, sans-serif;
+}

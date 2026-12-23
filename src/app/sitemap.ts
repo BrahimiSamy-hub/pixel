@@ -4,10 +4,12 @@ import { routing } from '@/i18n/routing'
 import { getCategories, getProducts } from '@/lib/api'
 import { landings } from '@/data/landings'
 import { posts } from '@/data/posts'
+import { getMenuList, menuHref, menuLanguages } from '@/lib/menu-seo'
 import { cities } from '@/lib/nav'
 import { languageAlternates, localizedUrl } from '@/lib/seo'
 
-export const revalidate = 86400
+// Hourly: a new client's menu should be found the same day.
+export const revalidate = 3600
 
 const staticPaths: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }> = [
   { path: '/', priority: 1, changeFrequency: 'weekly' },
@@ -36,7 +38,7 @@ const staticPaths: Array<{ path: string; priority: number; changeFrequency: Meta
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [categories, products, portfolioCategories] = await Promise.all([getCategories(), getProducts(), getPortfolioCategoriesWithWork()])
+  const [categories, products, portfolioCategories, menus] = await Promise.all([getCategories(), getProducts(), getPortfolioCategoriesWithWork(), getMenuList()])
   // A real date or none: a lastmod that is always 'now' teaches Google to ignore it.
   const postDates = new Map(posts.map((p) => [`/blog/${p.slug}`, new Date(p.date)]))
 
@@ -53,7 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   // One entry per locale, each listing its siblings so Google pairs the translations.
-  return paths.flatMap(({ path, priority, changeFrequency, lastModified }) =>
+  const site = paths.flatMap(({ path, priority, changeFrequency, lastModified }) =>
     routing.locales.map((locale) => ({
       url: localizedUrl(locale, path),
       ...(lastModified && { lastModified }),
@@ -62,4 +64,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       alternates: { languages: languageAlternates(path) },
     })),
   )
+  // The clients' digital menus: one entry per language too.
+  const menuPages = menus.flatMap(({ url, defaultLang, langs, updatedAt }) => {
+    const menu = { url, langs, settings: { defaultLang } }
+    return langs.map((lang) => ({ url: menuHref(menu, lang), lastModified: new Date(updatedAt), changeFrequency: 'weekly' as const, priority: 0.6, alternates: { languages: menuLanguages(menu) } }))
+  })
+  return [...site, ...menuPages]
 }

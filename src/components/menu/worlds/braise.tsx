@@ -1,13 +1,14 @@
-/* eslint-disable @next/next/no-img-element -- already resized WebP from the Pixel API's file server */
+ 
 import type { CSSProperties } from 'react'
 import type { CardLang } from '@/lib/card-types'
 import { contrast, mix, onColor } from '@/lib/color'
-import { menuDict } from '@/lib/menu-i18n'
+import { dirOf, menuDict } from '@/lib/menu-i18n'
 import { Art, type ArtName, burgerLayers } from '../art'
 import { Embers } from '../embers'
 import { chars, lettering } from '../look'
 import type { Dish, Section, WorldProps } from '../model'
-import { ContactLinks, Credit, LangSwitch, Price, ReviewLink, Tags } from '../parts'
+import { ContactLinks, FooterEnd, Price, ReviewLink, Tags } from '../parts'
+import { Brand, Photo } from '../photo'
 import { CategoryNav } from '../category-nav'
 import { DishButton, MenuShell } from '../shell'
 import styles from './braise.module.css'
@@ -74,8 +75,7 @@ export function Braise({ menu }: WorldProps) {
           <div className={styles.dots} aria-hidden />
           <Embers color={accent} className={styles.embers} />
           <div className={styles.heroTop}>
-            {media.logo ? <img className={styles.logo} src={media.logo} alt="" /> : <span />}
-            <LangSwitch menu={menu} className={styles.langs} />
+            {media.logo ? <Brand menu={menu} className={styles.logo} alt="" size="half" /> : <span />}
           </div>
           <div className={styles.show} aria-hidden>
             {around.map((name, index) => (
@@ -85,7 +85,7 @@ export function Braise({ menu }: WorldProps) {
             ))}
             {media.cover ? (
               <span className={styles.coverFrame}>
-                <img src={media.cover} alt="" fetchPriority="high" />
+                <Brand menu={menu} kind="cover" alt="" size="wide" />
               </span>
             ) : star === 'burger' ? (
               <svg className={styles.build} viewBox="-6 -6 212 212">
@@ -99,11 +99,11 @@ export function Braise({ menu }: WorldProps) {
               <Art name={star} className={styles.solo} />
             )}
           </div>
-          <h1 className={styles.title} style={chars(settings.name)} dir="auto">
+          <h1 className={styles.title} style={chars(settings.name)} dir={dirOf(settings.name, lang)}>
             {settings.name}
           </h1>
           {settings.tagline && (
-            <p className={styles.tagline} dir="auto">
+            <p className={styles.tagline} dir={dirOf(settings.tagline, lang)}>
               <span>{settings.tagline}</span>
             </p>
           )}
@@ -120,7 +120,7 @@ export function Braise({ menu }: WorldProps) {
 
         <footer className={styles.footer} style={grounds[0]}>
           <Tear />
-          <p className={styles.footerName} dir="auto">
+          <p className={styles.footerName} dir={dirOf(settings.name, lang)}>
             {settings.name}
           </p>
           {(settings.address || settings.hours) && (
@@ -132,7 +132,7 @@ export function Braise({ menu }: WorldProps) {
           )}
           <ReviewLink menu={menu} />
           <ContactLinks menu={menu} className={styles.contact} />
-          <Credit lang={lang} className={styles.credit} />
+          <FooterEnd menu={menu} className={styles.credit} />
         </footer>
       </MenuShell>
     </div>
@@ -146,13 +146,13 @@ function BraiseSection({ section, lang, index, ground }: { section: Section; lan
     <section id={section.anchor} className={styles.section} style={ground} data-side={index % 2 ? 'start' : 'end'} aria-labelledby={`${section.anchor}-t`}>
       <Tear />
       <div className={styles.head}>
-        <h2 id={`${section.anchor}-t`} data-move="stamp" style={chars(section.name, 6)} dir="auto">
+        <h2 id={`${section.anchor}-t`} data-move="stamp" style={chars(section.name, 6)} dir={dirOf(section.name, lang)}>
           {section.name}
         </h2>
-        <div className={styles.headArt} data-move="dish">{section.image ? <img src={section.image.url} alt="" loading="lazy" data-cutout={section.image.cutout || undefined} /> : <Art name={section.art} />}</div>
+        <div className={styles.headArt} data-move="dish">{section.image ? <Photo image={section.image} size="half" /> : <Art name={section.art} />}</div>
       </div>
       {section.description && (
-        <p className={styles.note} dir="auto">
+        <p className={styles.note} dir={dirOf(section.description, lang)}>
           {section.description}
         </p>
       )}
@@ -162,7 +162,7 @@ function BraiseSection({ section, lang, index, ground }: { section: Section; lan
           {section.items.map((dish) => (
             <li key={dish.id}>
               <DishButton dish={dish} className={styles.extra}>
-                <span dir="auto">{dish.name}</span>
+                <span dir={dirOf(dish.name, lang)}>{dish.name}</span>
                 <Price dish={dish} lang={lang} />
               </DishButton>
             </li>
@@ -184,10 +184,10 @@ function BraiseSection({ section, lang, index, ground }: { section: Section; lan
               {rows.map((dish) => (
                 <li key={dish.id}>
                   <DishButton dish={dish} className={styles.row}>
-                    {dish.image && <img src={dish.image.thumb} data-cutout={dish.image.cutout || undefined} alt="" loading="lazy" />}
+                    {dish.image && <Photo image={dish.image} size="thumb" />}
                     <span className={styles.rowText}>
-                      <strong dir="auto">{dish.name}</strong>
-                      {dish.description && <span dir="auto">{dish.description}</span>}
+                      <strong dir={dirOf(dish.name, lang)}>{dish.name}</strong>
+                      {dish.description && <span dir={dirOf(dish.description, lang)}>{dish.description}</span>}
                       <Tags tags={dish.tags} lang={lang} className={styles.tags} />
                     </span>
                     {dish.available ? <Price dish={dish} lang={lang} className={styles.label} /> : <span className={styles.gone}>{menuDict(lang).soldOut}</span>}
@@ -209,14 +209,14 @@ function Poster({ dish, art, lang }: { dish: Dish; art: ArtName; lang: CardLang 
     <DishButton dish={dish} className={styles.poster}>
       <span className={styles.posterRays} aria-hidden />
       <span className={styles.shot} data-move="dish" data-framed={framed || undefined}>
-        {dish.image ? <img src={dish.image.url} width={dish.image.width} height={dish.image.height} alt="" loading="lazy" /> : <Art name={art} />}
+        {dish.image ? <Photo image={dish.image} size="wide" /> : <Art name={art} />}
       </span>
       <span className={styles.posterText}>
         <Tags tags={dish.tags} lang={lang} className={styles.tags} />
-        <strong style={chars(dish.name, 6)} dir="auto">
+        <strong style={chars(dish.name, 6)} dir={dirOf(dish.name, lang)}>
           {dish.name}
         </strong>
-        {dish.description && <span dir="auto">{dish.description}</span>}
+        {dish.description && <span dir={dirOf(dish.description, lang)}>{dish.description}</span>}
       </span>
       <span className={styles.sticker} data-move="stamp">
         <svg viewBox="0 0 100 100" aria-hidden>

@@ -89,26 +89,6 @@
   container-type: inline-size;
 }
 
-.langs {
-  display: flex;
-  justify-self: end;
-  margin-top: -30px;
-}
-
-.langs a {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  padding-inline: 12px;
-  color: inherit;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.langs a[aria-current] {
-  border-bottom: 3px solid currentcolor;
-}
-
 .brand {
   position: relative;
   font-family: var(--display);
@@ -758,7 +738,6 @@
 @keyframes arrive {
   from {
     transform: translateY(-34px) scale(0.75);
-    opacity: 0;
   }
 }
 

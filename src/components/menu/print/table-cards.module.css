@@ -157,12 +157,6 @@
   rotate: 8deg;
 }
 
-.address {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 2.9cqw;
-  letter-spacing: 0.02em;
-  opacity: 0.85;
-}
 
 /* ── Window sticker: square, no table number ─────────────── */
 
@@ -191,9 +185,6 @@
     padding: 4cqw;
   }
 
-  & .address {
-    font-size: 2.4cqw;
-  }
 }
 
 /* ── What some designs add ───────────────────────────────── */
@@ -241,10 +232,11 @@
   outline: 0.8cqw solid var(--ink);
 }
 
-.card[data-decor='mandala'] .ground::before,
-.card[data-decor='mandala'] .ground::after {
-  content: '';
+.mandala {
   position: absolute;
+  z-index: -1;
+  top: 4cqw;
+  left: -50cqw;
   width: 92cqw;
   aspect-ratio: 1;
   background: #b9a24a;
@@ -252,14 +244,8 @@
   mask: url('/menu/poster/mandala.webp') center / contain no-repeat;
 }
 
-.card[data-decor='mandala'] .ground::before {
-  top: 4cqw;
-  left: -50cqw;
-}
-
-.card[data-decor='mandala'] .ground::after {
-  right: -50cqw;
-  bottom: 4cqw;
+.mandala[data-end] {
+  inset: auto -50cqw 4cqw auto;
 }
 
 /* A thin gold line, far enough from the cut to survive a crooked blade. */
@@ -377,6 +363,13 @@
   font: 15px / 1.45 Arial, Helvetica, sans-serif;
 }
 
+.bar div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .bar button {
   min-height: 44px;
   padding-inline: 22px;
@@ -385,7 +378,14 @@
   color: #17171c;
   background: #fff;
   font: 700 15px Arial, Helvetica, sans-serif;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
+}
+
+.bar button:not([data-main]) {
+  color: #fff;
+  background: none;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5);
 }
 
 @media print {
