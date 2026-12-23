@@ -30,6 +30,8 @@ type Item = {
 const sways = new Set<Move>(['dish', 'spin', 'card', 'wide'])
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+const picturesOf = ({ node }: Item) => (node instanceof HTMLImageElement ? [node] : [...node.querySelectorAll('img')])
+
 function draw({ node, move, enter, sway, base }: Item, side: number) {
   const p = sway.get()
   const out = 1 - enter
@@ -79,13 +81,15 @@ export function MenuMotion() {
     }
     const onScroll = () => frame.read(follow)
 
-    for (const host of document.querySelectorAll<HTMLElement>('[data-move]')) {
-      const move = host.dataset.move as Move
-      const picture = sways.has(move) && host.tagName !== 'IMG' ? host.querySelector<HTMLElement | SVGElement>(':scope > img, :scope > svg') : null
+    for (const marked of document.querySelectorAll<HTMLElement>('[data-move]')) {
+      const move = marked.dataset.move as Move
+      // What is watched must not be what moves: a photo pushed aside counts as off screen.
+      const host = marked instanceof HTMLImageElement ? marked.parentElement! : marked
+      const picture = sways.has(move) && host === marked ? host.querySelector<HTMLElement | SVGElement>(':scope > img, :scope > svg') : null
       // A photo cut by its frame moves with the frame, or the frame would show empty corners.
       const frameStyle = getComputedStyle(host)
       const cut = frameStyle.overflow !== 'visible' || frameStyle.clipPath !== 'none'
-      const node = picture && !cut ? picture : host
+      const node = host !== marked ? marked : picture && !cut ? picture : host
       const { transform } = getComputedStyle(node)
       const item: Item = { host, node, move, enter: 1, sway: springValue<number>(0, { stiffness: 85, damping: 17, mass: 0.7 }), base: transform === 'none' ? '' : transform }
       const { top, bottom } = host.getBoundingClientRect()
@@ -102,18 +106,21 @@ export function MenuMotion() {
       items.set(host, item)
     }
 
-    // Awake a little before it shows, asleep once it has left.
+    // Awake, and loading, well before it shows, asleep once it has left.
     const near = new IntersectionObserver(
       (entries) => {
         for (const { target, isIntersecting } of entries) {
           const item = items.get(target)!
-          if (isIntersecting) live.add(item)
-          else live.delete(item)
+          if (isIntersecting) {
+            live.add(item)
+            // Lazy loading looks at where the photo itself is, so it would wait for ever.
+            for (const image of picturesOf(item)) image.loading = 'eager'
+          } else live.delete(item)
           item.node.style.willChange = isIntersecting ? 'transform' : ''
         }
         follow()
       },
-      { rootMargin: '12% 0px' },
+      { rootMargin: '70% 0px' },
     )
 
     const shown = new IntersectionObserver(
@@ -142,7 +149,7 @@ export function MenuMotion() {
             running.add(run)
           }
           // A picture still on its way would make its entrance unseen.
-          const image = item.host instanceof HTMLImageElement ? item.host : item.host.querySelector('img')
+          const image = picturesOf(item)[0]
           if (!image || image.complete) start()
           else for (const event of ['load', 'error']) image.addEventListener(event, start, { once: true })
         }
