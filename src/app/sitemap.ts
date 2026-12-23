@@ -4,6 +4,7 @@ import { routing } from '@/i18n/routing'
 import { getCategories, getProducts } from '@/lib/api'
 import { landings } from '@/data/landings'
 import { posts } from '@/data/posts'
+import { solutionPaths } from '@/data/solution-paths'
 import { getMenuList, menuHref, menuLanguages } from '@/lib/menu-seo'
 import { cities } from '@/lib/nav'
 import { languageAlternates, localizedUrl } from '@/lib/seo'
@@ -14,6 +15,7 @@ export const revalidate = 3600
 const staticPaths: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }> = [
   { path: '/', priority: 1, changeFrequency: 'weekly' },
   { path: '/services', priority: 0.9, changeFrequency: 'monthly' },
+  ...Object.values(solutionPaths).map((path) => ({ path, priority: 0.9, changeFrequency: 'monthly' as const })),
   { path: '/photo-lab', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/design-graphique', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/mariage', priority: 0.9, changeFrequency: 'monthly' },

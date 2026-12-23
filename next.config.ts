@@ -65,6 +65,8 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     // 480: half a phone's screen, by far the most common size on the menus.
     imageSizes: [32, 48, 64, 96, 128, 256, 384, 480],
+    // No 2048 and 3840: no layout is that wide, and converting such large photos costs memory.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     // Every upload gets a new name, so a resized picture never goes stale.
     minimumCacheTTL: 31536000,
     // An API on this computer or its Wi-Fi: Next blocks those addresses by default.

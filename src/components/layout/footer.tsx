@@ -8,6 +8,7 @@ import { AppleIcon, FacebookIcon, GooglePlayIcon, InstagramIcon, TikTokIcon, Wha
 import { ButtonLink } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { Link } from '@/i18n/navigation'
+import { solutionKeys, solutionPaths } from '@/data/solution-paths'
 import { cities } from '@/lib/nav'
 import { site } from '@/lib/site'
 import { studioList } from '@/lib/studios'
@@ -147,6 +148,21 @@ export function Footer({ contact }: { contact: Contact }) {
                 <li key={s.key}>
                   <Link href={s.href} className="text-lavender hover:text-white">
                     {tStudios(`${s.key}.category`)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-labelledby="footer-sell" className="flex-[1_1_12rem]">
+            <FooterHeading>
+              <span id="footer-sell">{tNav('sell')}</span>
+            </FooterHeading>
+            <ul className="flex flex-col gap-3 text-[0.9375rem]">
+              {solutionKeys.map((key) => (
+                <li key={key}>
+                  <Link href={solutionPaths[key]} className="text-lavender hover:text-white">
+                    {tNav(`solutions.${key}.title`)}
                   </Link>
                 </li>
               ))}

@@ -18,6 +18,7 @@ const dict = {
     share: 'Partager',
     copied: 'Lien copié',
     madeBy: 'Carte digitale par',
+    wantOne: 'Je veux la mienne',
     language: 'Langue',
   },
   en: {
@@ -36,6 +37,7 @@ const dict = {
     share: 'Share',
     copied: 'Link copied',
     madeBy: 'Digital card by',
+    wantOne: 'I want one',
     language: 'Language',
   },
   ar: {
@@ -54,6 +56,7 @@ const dict = {
     share: 'مشاركة',
     copied: 'تم نسخ الرابط',
     madeBy: 'بطاقة رقمية من',
+    wantOne: 'أريد مثلها',
     language: 'اللغة',
   },
 } satisfies Record<CardLang, Record<string, string>>

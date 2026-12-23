@@ -19,6 +19,8 @@ import { cn } from '@/lib/cn'
 import { staticPageMetadata } from '@/lib/seo'
 import { serviceThemeClass, studioListFeatured, toneClasses, type StudioKey } from '@/lib/studios'
 import { getPriceSheets } from '@/lib/price-sheets'
+import { SolutionCards } from '@/components/solutions/solution-cards'
+import { solutionLabels } from '@/data/solutions'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/services'>) {
   const { locale } = await params
@@ -125,6 +127,12 @@ export default async function ServicesPage({ params }: PageProps<'/[locale]/serv
           )
         })}
       </Container>
+      <section className="section-y border-t border-line bg-ink-2">
+        <Container>
+          <h2 className="mb-10 text-h2">{solutionLabels[locale as Locale].groupTitle}</h2>
+          <SolutionCards locale={locale as Locale} />
+        </Container>
+      </section>
     </>
   )
 }

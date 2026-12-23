@@ -27,6 +27,8 @@ import { ServiceLogo } from '@/components/sections/service-logo'
 import { serviceThemeClass, studioList, studioListFeatured, studios, toneClasses, type StudioKey } from '@/lib/studios'
 import type { PortfolioSub } from '@/data/portfolio'
 import { getPriceSheets } from '@/lib/price-sheets'
+import { SolutionCards } from '@/components/solutions/solution-cards'
+import { solutionLabels } from '@/data/solutions'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>) {
   const { locale } = await params
@@ -123,6 +125,10 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
             </div>
           ))}
         </dl>
+        <Link href="/a-propos" className={cn(arrowLink, 'mt-6 w-fit')}>
+          {solutionLabels[locale].aboutLink}
+          <ArrowRight size={18} aria-hidden className="flip-rtl" />
+        </Link>
       </Container>
 
       {/* Studios: a numbered editorial index instead of cards. */}
@@ -159,6 +165,17 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
               </li>
             ))}
           </ol>
+        </Container>
+      </section>
+
+      {/* Products for shops and restaurants: the "Vendez plus" menu. */}
+      <section className="pb-[clamp(4.5rem,9vw,8rem)]">
+        <Container>
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+            <h2 className="text-h2">{solutionLabels[locale].groupTitle}</h2>
+            <p className="max-w-md text-[1.0625rem] leading-relaxed text-mist">{solutionLabels[locale].groupLead}</p>
+          </div>
+          <SolutionCards locale={locale} />
         </Container>
       </section>
 

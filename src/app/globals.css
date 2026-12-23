@@ -85,6 +85,12 @@
     to { transform: translateX(-50%); }
   }
 
+  /* The receipt coming out of the printer (caisse-pos). */
+  @keyframes receipt {
+    from { transform: translateY(-92%); }
+    to { transform: none; }
+  }
+
   /* Project carousel: autoplay progress (its end advances the slide), image settle, copy rise. */
   @keyframes px-progress {
     from { transform: scaleX(0); }

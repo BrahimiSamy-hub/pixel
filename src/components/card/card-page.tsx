@@ -1,3 +1,4 @@
+import { site } from '@/lib/site'
 /* eslint-disable @next/next/no-img-element -- media is already resized WebP served by the Pixel API's file server with immutable caching */
 import { ChevronRight, Download, Globe, Link2, Mail, MapPin, Navigation, Phone } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
@@ -218,8 +219,8 @@ export function CardPage({ username, card, media, lang, pageUrl, vcardUrl }: Pro
               </a>
             ))}
           </nav>
-          <a href="https://pixelcreativeagency.net" className={styles.credit} target="_blank" rel="noopener">
-            {t.madeBy} <strong>Pixel</strong>
+          <a href={`${site.url}/${lang}/carte-visite-digitale?utm_source=card&utm_medium=footer&utm_campaign=${username}`} className={styles.credit} target="_blank" rel="noopener">
+            {t.madeBy} <strong>Pixel</strong> · <u style={{ textUnderlineOffset: '0.25em' }}>{t.wantOne}</u>
           </a>
         </footer>
       </main>

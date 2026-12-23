@@ -50,7 +50,7 @@ export function MobileMenu() {
           </button>
         </div>
         <nav aria-label={t('main')} className="flex-1 overflow-y-auto px-4 py-6 sm:px-10">
-          <NavLinks onNavigate={close} className="flex-col items-stretch gap-1 [&_a]:min-h-14 [&_a]:text-base" />
+          <NavLinks stacked onNavigate={close} className="flex-col items-stretch gap-1" />
         </nav>
         <div className="flex flex-col gap-3 border-t border-line px-4 py-6 sm:px-10">
           <ButtonLink href="/contact" onClick={close}>

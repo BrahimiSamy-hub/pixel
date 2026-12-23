@@ -8,6 +8,8 @@ import elriadh from '@/assets/signs/elriadh.jpg'
 import groom from '@/assets/portfolio/wedding/wedding3.jpg'
 import beleghni from '@/assets/portfolio/landingPage/BeleghniMockup.jpg'
 import lavilla from '@/assets/signs/lavilla.jpg'
+import menusCover from '@/assets/solutions/menus-cover.jpg'
+import posCover from '@/assets/solutions/pos-cover.jpg'
 
 /**
  * Blog articles. Written for the questions clients ask before a quote; each one links to the
@@ -30,6 +32,339 @@ export type Post = {
 }
 
 export const posts: Post[] = [
+  {
+    slug: 'menu-qr-code-restaurant-algerie',
+    category: 'web',
+    service: 'dev',
+    date: '2026-12-23',
+    image: menusCover,
+    href: '/menu-digital',
+    copy: {
+      fr: {
+        title: 'Menu QR code pour restaurant : le guide pratique en Algérie',
+        seoTitle: 'Menu QR code restaurant en Algérie : le guide',
+        excerpt: 'PDF, photo ou vrai menu digital ? Ce qui change pour vos clients, où placer vos QR codes et les erreurs qui font fermer la page.',
+        sections: [
+          {
+            h: 'Un QR code n’est qu’une porte',
+            p: [
+              'Le QR code ne fait qu’ouvrir une adresse. Ce qui compte, c’est ce que le client trouve derrière. S’il doit zoomer dans un PDF ou attendre une grande image, il redemande la carte papier.',
+            ],
+          },
+          {
+            h: 'PDF, photo ou menu digital ?',
+            p: [
+              'Un PDF est rapide à mettre en ligne, mais il est pensé pour une feuille A4, pas pour un téléphone. Une photo de la carte pose le même problème, et chaque changement de prix oblige à refaire l’image.',
+              'Un vrai menu digital est une page web : le texte se lit sans zoomer, les catégories sont à portée de pouce et un prix se corrige sans toucher au QR code. Google peut aussi lire les plats, ce qui est difficile avec une image.',
+            ],
+          },
+          {
+            h: 'Ce qu’un bon menu digital doit avoir',
+            p: [
+            ],
+            list: [
+              'Un texte lisible sans zoomer',
+              'Des catégories toujours accessibles',
+              'Des prix visibles, avec les tailles (L, XL…)',
+              'Les ingrédients, utiles en cas d’allergie',
+              'Le français et l’arabe, et l’anglais si vous recevez des visiteurs',
+              'Un bouton pour appeler ou vous suivre',
+            ],
+          },
+          {
+            h: 'Où placer vos QR codes',
+            p: [
+              'Sur chaque table d’abord, sur un support stable et facile à nettoyer. Ensuite en vitrine, pour ceux qui hésitent à entrer, puis sur les emballages à emporter.',
+              'Prévoyez au moins 2 cm de côté sur une table et beaucoup plus en vitrine : plus on scanne de loin, plus le code doit être grand. Gardez une marge blanche autour et testez avec deux téléphones avant d’imprimer.',
+            ],
+          },
+          {
+            h: 'Les erreurs à éviter',
+            p: [
+            ],
+            list: [
+              'Un QR code gratuit qui expire ou affiche de la publicité',
+              'Un Wi-Fi ou un réseau trop faible en salle : vérifiez depuis le fond',
+              'Des prix différents entre le menu en ligne et la caisse',
+              'Aucune carte papier de secours pour ceux qui n’ont pas de téléphone',
+            ],
+          },
+          {
+            h: 'Combien ça coûte ?',
+            p: [
+              'Cela dépend du nombre de plats, des photos à réaliser et des supports à imprimer. Chez Pixel, le menu digital est sur devis, avec une réponse sous 24 h. Vous pouvez essayer les menus de nos clients sur notre page Menu digital avant de vous décider.',
+            ],
+          },
+        ],
+        cta: 'Voir le menu digital',
+      },
+      en: {
+        title: 'QR code menus for restaurants: a practical guide for Algeria',
+        seoTitle: 'QR Code Menu for Restaurants in Algeria: a Guide',
+        excerpt: 'PDF, photo or a real digital menu? What changes for your customers, where to place QR codes and the mistakes that make people close the page.',
+        sections: [
+          {
+            h: 'A QR code is only a door',
+            p: [
+              'The QR code just opens an address. What matters is what the customer finds behind it. If they have to zoom into a PDF or wait for a huge picture, they ask for the paper menu.',
+            ],
+          },
+          {
+            h: 'PDF, photo or digital menu?',
+            p: [
+              'A PDF is quick to put online, but it is made for a sheet of A4, not a phone. A photo of the menu has the same problem, and every new price means redoing the picture.',
+              'A real digital menu is a web page: the text is readable without zooming, categories are within thumb’s reach and a price is corrected without touching the QR code. Google can read the dishes too, which is hard with a picture.',
+            ],
+          },
+          {
+            h: 'What a good digital menu needs',
+            p: [
+            ],
+            list: [
+              'Text you can read without zooming',
+              'Categories that are always within reach',
+              'Clear prices, with sizes (L, XL…)',
+              'Ingredients, which help with allergies',
+              'French and Arabic, plus English if you welcome visitors',
+              'A button to call or follow you',
+            ],
+          },
+          {
+            h: 'Where to put your QR codes',
+            p: [
+              'On every table first, on a stable stand that is easy to clean. Then in the window, for people who hesitate to come in, and on takeaway packaging.',
+              'Allow at least 2 cm across on a table and much more in a window: the further away people scan, the larger the code must be. Keep a white margin around it and test it with two phones before printing.',
+            ],
+          },
+          {
+            h: 'Mistakes to avoid',
+            p: [
+            ],
+            list: [
+              'A free QR code that expires or shows ads',
+              'Weak Wi-Fi or mobile signal indoors: check from the back of the room',
+              'Prices that differ between the online menu and the till',
+              'No paper menu for people without a phone',
+            ],
+          },
+          {
+            h: 'How much does it cost?',
+            p: [
+              'It depends on the number of dishes, the photos to take and what needs printing. At Pixel, the digital menu is priced on quote, with a reply within 24 h. You can try our clients’ menus on our Digital menu page before you decide.',
+            ],
+          },
+        ],
+        cta: 'See the digital menu',
+      },
+      ar: {
+        title: 'قائمة الطعام برمز QR للمطاعم: دليل عملي في الجزائر',
+        excerpt: 'ملف PDF أم صورة أم قائمة رقمية حقيقية؟ ما الذي يتغير لزبائنك، وأين تضع رموز QR، والأخطاء التي تجعلهم يغلقون الصفحة.',
+        sections: [
+          {
+            h: 'رمز QR مجرد باب',
+            p: [
+              'الرمز لا يفعل سوى فتح عنوان. المهم هو ما يجده الزبون خلفه. إذا اضطر إلى تكبير ملف PDF أو انتظار صورة ضخمة، سيطلب القائمة الورقية.',
+            ],
+          },
+          {
+            h: 'PDF أم صورة أم قائمة رقمية؟',
+            p: [
+              'ملف PDF سريع النشر، لكنه مصمم لورقة A4 وليس للهاتف. وصورة القائمة لها نفس المشكلة، وكل تغيير في السعر يعني إعادة الصورة.',
+              'القائمة الرقمية الحقيقية صفحة ويب: يُقرأ النص دون تكبير، والأقسام في متناول الإبهام، ويُصحَّح السعر دون المساس برمز QR. كما يستطيع Google قراءة الأطباق، وهذا صعب مع الصورة.',
+            ],
+          },
+          {
+            h: 'ما تحتاجه القائمة الرقمية الجيدة',
+            p: [
+            ],
+            list: [
+              'نص يُقرأ دون تكبير',
+              'أقسام في المتناول دائمًا',
+              'أسعار واضحة مع الأحجام (L وXL…)',
+              'المكونات، وهي مفيدة لمن لديه حساسية',
+              'العربية والفرنسية، والإنجليزية إذا كنت تستقبل زوارًا',
+              'زر للاتصال بك أو متابعتك',
+            ],
+          },
+          {
+            h: 'أين تضع رموز QR',
+            p: [
+              'على كل طاولة أولًا، فوق حامل ثابت وسهل التنظيف. ثم على الواجهة لمن يتردد في الدخول، وعلى أكياس الطلبات الخارجية.',
+              'اجعل عرض الرمز سنتيمترين على الأقل فوق الطاولة، وأكبر بكثير على الواجهة: كلما ابتعد الزبون وجب أن يكبر الرمز. احتفظ بهامش أبيض حوله وجرّبه بهاتفين قبل الطباعة.',
+            ],
+          },
+          {
+            h: 'أخطاء يجب تجنبها',
+            p: [
+            ],
+            list: [
+              'رمز QR مجاني تنتهي صلاحيته أو يعرض إشهارات',
+              'شبكة ضعيفة داخل القاعة: تحقق من آخر القاعة',
+              'أسعار مختلفة بين القائمة والصندوق',
+              'عدم توفير قائمة ورقية لمن ليس لديه هاتف',
+            ],
+          },
+          {
+            h: 'كم التكلفة؟',
+            p: [
+              'يتوقف ذلك على عدد الأطباق والصور المطلوبة والمطبوعات. عند Pixel السعر حسب الطلب والرد خلال 24 ساعة. يمكنك تجربة قوائم زبائننا في صفحة القائمة الرقمية قبل أن تقرر.',
+            ],
+          },
+        ],
+        cta: 'شاهد القائمة الرقمية',
+      },
+    },
+  },
+  {
+    slug: 'choisir-caisse-pos-algerie',
+    category: 'web',
+    service: 'dev',
+    date: '2026-12-23',
+    image: posCover,
+    href: '/caisse-pos',
+    copy: {
+      fr: {
+        title: 'Bien choisir sa caisse POS en Algérie : 7 questions à poser',
+        seoTitle: 'Choisir sa caisse POS en Algérie : 7 questions',
+        excerpt: 'Restaurant, boutique ou supérette : les questions à poser avant d’acheter un logiciel de caisse, le matériel à prévoir et notre prix.',
+        sections: [
+          {
+            h: 'À quoi sert une caisse POS ?',
+            p: [
+              'POS veut dire « point of sale », le point de vente. C’est le logiciel qui enregistre chaque vente, calcule le total, imprime le ticket et met le stock à jour. Le soir, vous savez ce qui s’est vendu sans tout recompter.',
+            ],
+          },
+          {
+            h: 'Les 7 questions à poser avant d’acheter',
+            p: [
+            ],
+            list: [
+              'L’installation et la formation sont-elles comprises ?',
+              'Le prix est-il payé une fois ou chaque mois ?',
+              'La caisse fonctionne-t-elle sans connexion internet ?',
+              'Puis-je modifier mes produits et mes prix moi-même ?',
+              'Mes données sont-elles sauvegardées, et puis-je les récupérer ?',
+              'Quel matériel dois-je acheter en plus ?',
+              'Qui appeler un jour de panne, et à quelles heures ?',
+            ],
+          },
+          {
+            h: 'Restaurant ou commerce : des besoins différents',
+            p: [
+              'Un restaurant regarde les tables, les suppléments, la vente à emporter et la livraison. Une supérette a surtout besoin d’un lecteur code-barres et d’un stock fiable. Une boutique suit les tailles et les couleurs. Faites une vraie vente pendant la démonstration, avec vos produits.',
+            ],
+          },
+          {
+            h: 'Le matériel à prévoir',
+            p: [
+              'Un ordinateur ou un écran tactile, une imprimante ticket, un tiroir-caisse et, pour un commerce, un lecteur code-barres. Avant d’acheter, demandez ce qui est compatible : votre matériel actuel suffit peut-être.',
+            ],
+          },
+          {
+            h: 'Combien coûte une caisse ?',
+            p: [
+              'Chez Pixel, la caisse POS pour restaurant ou commerce coûte 30 000 DA, installation sur place et prise en main incluses. Une version sur mesure, avec tables, livraisons ou plusieurs magasins, est sur devis. Le matériel se compte à part.',
+              'Pour vos obligations fiscales et vos factures, demandez conseil à votre comptable : elles dépendent de votre activité.',
+            ],
+          },
+        ],
+        cta: 'Voir la caisse POS',
+      },
+      en: {
+        title: 'Choosing a POS system in Algeria: 7 questions to ask',
+        seoTitle: 'Choosing a POS in Algeria: 7 Questions to Ask',
+        excerpt: 'Restaurant, shop or convenience store: what to ask before buying POS software, the equipment to plan for and our price.',
+        sections: [
+          {
+            h: 'What is a POS for?',
+            p: [
+              'POS means “point of sale”. It is the software that records each sale, works out the total, prints the receipt and updates the stock. In the evening you know what sold without counting everything again.',
+            ],
+          },
+          {
+            h: '7 questions to ask before you buy',
+            p: [
+            ],
+            list: [
+              'Are installation and training included?',
+              'Is the price paid once or every month?',
+              'Does it work without an internet connection?',
+              'Can I change my products and prices myself?',
+              'Is my data backed up, and can I get it back?',
+              'What equipment do I need to buy as well?',
+              'Who do I call when it breaks down, and at what hours?',
+            ],
+          },
+          {
+            h: 'Restaurants and shops need different things',
+            p: [
+              'A restaurant looks at tables, extras, takeaway and delivery. A convenience store mostly needs a barcode scanner and reliable stock. A clothes shop tracks sizes and colours. Make a real sale during the demo, with your own products.',
+            ],
+          },
+          {
+            h: 'Equipment to plan for',
+            p: [
+              'A computer or touch screen, a receipt printer, a cash drawer and, for a shop, a barcode scanner. Ask what is compatible before buying: what you already have may be enough.',
+            ],
+          },
+          {
+            h: 'How much does a POS cost?',
+            p: [
+              'At Pixel, the POS for restaurants or shops costs 30,000 DA, with on-site installation and onboarding included. A custom version with tables, delivery or several stores is priced on quote. Equipment is separate.',
+              'For tax obligations and invoices, ask your accountant: they depend on your activity.',
+            ],
+          },
+        ],
+        cta: 'See the POS',
+      },
+      ar: {
+        title: 'كيف تختار نظام نقاط البيع POS في الجزائر: 7 أسئلة',
+        excerpt: 'مطعم أو محل أو متجر صغير: ما يجب سؤاله قبل شراء برنامج البيع، والعتاد اللازم، وسعرنا.',
+        sections: [
+          {
+            h: 'ما فائدة نظام POS؟',
+            p: [
+              'POS تعني «نقطة البيع». هو البرنامج الذي يسجل كل عملية بيع ويحسب المجموع ويطبع التذكرة ويحدّث المخزون. في المساء تعرف ما بيع دون إعادة الحساب.',
+            ],
+          },
+          {
+            h: '7 أسئلة قبل الشراء',
+            p: [
+            ],
+            list: [
+              'هل التركيب والتدريب مشمولان؟',
+              'هل يُدفع السعر مرة واحدة أم كل شهر؟',
+              'هل يعمل النظام دون إنترنت؟',
+              'هل يمكنني تغيير المنتجات والأسعار بنفسي؟',
+              'هل بياناتي محفوظة، وهل يمكنني استرجاعها؟',
+              'ما العتاد الذي يجب شراؤه؟',
+              'بمن أتصل عند العطل، وفي أي أوقات؟',
+            ],
+          },
+          {
+            h: 'المطعم والمحل: احتياجات مختلفة',
+            p: [
+              'يهتم المطعم بالطاولات والإضافات والطلبات الخارجية والتوصيل. ويحتاج المتجر الصغير خصوصًا إلى قارئ باركود ومخزون موثوق. ويتابع محل الملابس المقاسات والألوان. قم بعملية بيع حقيقية أثناء العرض وبمنتجاتك.',
+            ],
+          },
+          {
+            h: 'العتاد اللازم',
+            p: [
+              'حاسوب أو شاشة لمس، طابعة تذاكر، درج نقود، وقارئ باركود للمحلات. اسأل عن التوافق قبل الشراء: قد يكفيك ما لديك.',
+            ],
+          },
+          {
+            h: 'كم يكلف النظام؟',
+            p: [
+              'عند Pixel، يكلف نظام POS للمطاعم أو المحلات 30.000 د.ج، والتركيب في المكان والتدريب مشمولان. النسخة المخصصة مع الطاولات أو التوصيل أو عدة محلات حسب الطلب. ويُحسب العتاد على حدة.',
+              'بخصوص الالتزامات الضريبية والفواتير، استشر محاسبك لأنها تختلف حسب النشاط.',
+            ],
+          },
+        ],
+        cta: 'شاهد نظام البيع',
+      },
+    },
+  },
   {
     slug: 'prix-site-web-algerie',
     category: 'web',

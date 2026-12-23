@@ -76,6 +76,9 @@ const serviceCatalog = [
   ['/publicite', 'Illuminated signs & printing'],
   ['/sons', 'Voice-over & jingles'],
   ['/tapini', 'NFC business cards'],
+  ['/menu-digital', 'Digital restaurant menus with QR code'],
+  ['/caisse-pos', 'Point of sale (POS) systems'],
+  ['/carte-visite-digitale', 'Digital business cards'],
 ] as const
 
 const openingHours = {

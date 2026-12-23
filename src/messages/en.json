@@ -144,6 +144,13 @@
     "main": "Main navigation",
     "home": "Home",
     "services": "Services",
+    "sell": "Sell more",
+    "solutions": {
+      "menu": { "title": "Digital menu", "text": "Your menu on every phone, by QR code" },
+      "pos": { "title": "POS system", "text": "Sales, receipts and stock" },
+      "card": { "title": "Digital business card", "text": "Your contacts in one scan or tap" },
+      "qr": { "title": "Free QR code", "text": "Make yours, with your logo" }
+    },
     "portfolio": "Portfolio",
     "shop": "Shop",
     "about": "About",

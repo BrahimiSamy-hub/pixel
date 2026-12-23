@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { ogLocales, routing, type Locale } from '@/i18n/routing'
+import { solutionPaths } from '@/data/solution-paths'
 import { site } from './site'
 
 const hreflang: Record<Locale, string> = { fr: 'fr-DZ', en: 'en', ar: 'ar-DZ' }
@@ -19,7 +20,7 @@ export function languageAlternates(path = '/') {
 }
 
 /** Pages with their own generated share card (an opengraph-image file in their route folder). */
-const ogCardPaths = new Set(['/', '/design-graphique', '/developpement', '/mariage', '/photo-lab', '/publicite', '/sons', '/tapini'])
+const ogCardPaths = new Set<string>([...Object.values(solutionPaths), '/', '/design-graphique', '/developpement', '/mariage', '/photo-lab', '/publicite', '/sons', '/tapini'])
 
 /** The page's own share card when it has one, else the site-wide card in public/. */
 function shareImage(locale: Locale, path: string) {

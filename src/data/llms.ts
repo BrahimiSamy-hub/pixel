@@ -14,6 +14,10 @@ It works across Algeria in French, Arabic and English, through seven studios.
 - Pixel Photo Lab: product, food, portrait, fashion and event photography; video production; social media content.
 - Pixel Development: showcase websites, e-commerce, mobile apps; domain, hosting and maintenance included; payment 20 % / 30 % / 50 %.
 - Pixel Sounds: voice-over in French, English, Arabic and Darija from 5,000 DA; original soundtracks.
+- Digital menu (menu digital): QR code menus for restaurants, cafés and pastry shops, designed for each client, in French, Arabic and English, with prices that change without reprinting; numbered QR codes per table; on quote.
+- POS (caisse): point of sale software for restaurants, fast food, cafés and shops: receipts, products, stock, sales reports; 30,000 DA with on-site installation and onboarding; custom versions on quote.
+- Digital business card: a page with phone, WhatsApp, social media and address, opened by QR code or NFC card.
+- Free QR code generator: link, WhatsApp or Wi-Fi, with a logo, PNG or SVG, no account and no expiry.
 - Tapini (NFC): NFC PVC business cards from 3,500 DA, NFC stickers 2,000 DA, Google review cards.
 
 ## Key pages (French; replace /fr/ with /en/ or /ar/)
@@ -25,6 +29,10 @@ It works across Algeria in French, Arabic and English, through seven studios.
 - [Photo & video](https://pixelcreativeagency.net/fr/photo-lab)
 - [Web development](https://pixelcreativeagency.net/fr/developpement)
 - [Voice-over & audio](https://pixelcreativeagency.net/fr/sons)
+- [Digital menu for restaurants](https://pixelcreativeagency.net/fr/menu-digital)
+- [POS system](https://pixelcreativeagency.net/fr/caisse-pos)
+- [Digital business card](https://pixelcreativeagency.net/fr/carte-visite-digitale)
+- [Free QR code generator](https://pixelcreativeagency.net/fr/generateur-qr-code)
 - [NFC cards (Tapini)](https://pixelcreativeagency.net/fr/tapini)
 - [Portfolio](https://pixelcreativeagency.net/fr/portfolio)
 - [Agency in Batna](https://pixelcreativeagency.net/fr/agence-batna)

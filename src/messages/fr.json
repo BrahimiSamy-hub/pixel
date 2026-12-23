@@ -144,6 +144,13 @@
     "main": "Navigation principale",
     "home": "Accueil",
     "services": "Services",
+    "sell": "Vendez plus",
+    "solutions": {
+      "menu": { "title": "Menu digital", "text": "Votre carte sur le téléphone, par QR code" },
+      "pos": { "title": "Caisse POS", "text": "Ventes, tickets et stock" },
+      "card": { "title": "Carte de visite digitale", "text": "Vos contacts en un scan ou un geste" },
+      "qr": { "title": "QR code gratuit", "text": "Créez le vôtre, avec votre logo" }
+    },
     "portfolio": "Portfolio",
     "shop": "Boutique",
     "about": "À propos",

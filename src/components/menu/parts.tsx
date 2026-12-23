@@ -7,6 +7,7 @@ import type { ItemTag } from '@/lib/menu-types'
 import { LangSwitch } from './lang-switch'
 import type { Dish, MenuView } from './model'
 import styles from './review.module.css'
+import { site } from '@/lib/site'
 
 function Money({ value, lang }: { value: number; lang: CardLang }) {
   return (
@@ -131,8 +132,8 @@ export function FooterEnd({ menu, className }: { menu: MenuView; className?: str
   return (
     <>
       <LangSwitch username={menu.username} langs={menu.langs} lang={menu.lang} defaultLang={menu.settings.defaultLang} label={t.language} />
-      <a href="https://pixelcreativeagency.net" className={className} target="_blank" rel="noopener">
-        {t.madeBy} <strong>Pixel</strong>
+      <a href={`${site.url}/${menu.lang}/menu-digital?utm_source=menu&utm_medium=footer&utm_campaign=${menu.username}`} className={className} target="_blank" rel="noopener">
+        {t.madeBy} <strong>Pixel</strong> · <u style={{ textUnderlineOffset: '0.25em' }}>{t.wantOne}</u>
       </a>
     </>
   )

@@ -66,7 +66,8 @@ export default async function ClientMenuPage({ params, searchParams }: PageProps
   const color = (value: unknown) => (typeof value === 'string' && /^[0-9a-f]{6}$/i.test(value) ? `#${value}` : undefined)
   const primary = color(query.primary)
   const accent = color(query.accent)
-  if (!world && !font && !primary && !accent) {
+  // `?demo=1`: the menu shown on the site's own Menu digital page.
+  if (!world && !font && !primary && !accent && !query.demo) {
     // Counted after the response is sent so it never slows the page down; a failure is ignored.
     after(() => pixelApi(`/v1/public/menus/${menu.username}/view`, { method: 'POST', cache: 'no-store' }).catch(() => undefined))
   }

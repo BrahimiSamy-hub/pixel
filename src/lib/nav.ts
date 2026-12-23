@@ -1,9 +1,12 @@
+import { solutionPaths } from '@/data/solution-paths'
+
+/** `sell` has no page of its own: it opens the list of products (data/solution-paths.ts). */
 export const mainNav = [
   { key: 'home', href: '/' },
   { key: 'services', href: '/services' },
+  { key: 'sell', href: null },
   { key: 'portfolio', href: '/portfolio' },
   { key: 'shop', href: '/boutique' },
-  { key: 'about', href: '/a-propos' },
   { key: 'blog', href: '/blog' },
   { key: 'contact', href: '/contact' },
 ] as const
@@ -20,11 +23,11 @@ const sections: Record<string, NavKey> = {
   '/sons': 'services',
   '/publicite': 'services',
   '/tapini': 'services',
+  ...Object.fromEntries(Object.values(solutionPaths).map((path) => [path, 'sell' as const])),
   '/portfolio': 'portfolio',
   '/boutique': 'shop',
   '/product': 'shop',
   '/loup-garou-regles': 'shop',
-  '/a-propos': 'about',
   '/blog': 'blog',
   '/contact': 'contact',
 }
