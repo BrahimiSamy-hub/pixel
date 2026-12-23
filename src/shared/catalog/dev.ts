@@ -237,7 +237,7 @@ export let devProjects: readonly DevProject[] = [
     group: 'pos',
     label: l('Caisse POS restauration ou commerce', 'POS for restaurants or shops', 'نظام نقاط بيع للمطاعم أو المحلات'),
     desc: l('Logiciel de caisse prêt à l’emploi, installation incluse.', 'Ready-to-use point of sale software, installation included.', 'برنامج نقاط بيع جاهز للاستعمال، التركيب مشمول.'),
-    price: 30000,
+    price: 35000,
   },
   {
     id: 'pos-custom',

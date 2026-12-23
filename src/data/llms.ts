@@ -15,7 +15,7 @@ It works across Algeria in French, Arabic and English, through seven studios.
 - Pixel Development: showcase websites, e-commerce, mobile apps; domain, hosting and maintenance included; payment 20 % / 30 % / 50 %.
 - Pixel Sounds: voice-over in French, English, Arabic and Darija from 5,000 DA; original soundtracks.
 - Digital menu (menu digital): QR code menus for restaurants, cafés and pastry shops, designed for each client, in French, Arabic and English, with prices that change without reprinting; numbered QR codes per table; on quote.
-- POS (caisse): point of sale software for restaurants, fast food, cafés and shops: receipts, products, stock, sales reports; 30,000 DA with on-site installation and onboarding; custom versions on quote.
+- POS (caisse): point of sale software for restaurants, fast food, cafés and shops: receipts, products, stock, sales reports; 35,000 DA with on-site installation and onboarding; custom versions on quote.
 - Digital business card: a page with phone, WhatsApp, social media and address, opened by QR code or NFC card.
 - Free QR code generator: link, WhatsApp or Wi-Fi, with a logo, PNG or SVG, no account and no expiry.
 - Tapini (NFC): NFC PVC business cards from 3,500 DA, NFC stickers 2,000 DA, Google review cards.

@@ -263,7 +263,7 @@ export const posts: Post[] = [
           {
             h: 'Combien coûte une caisse ?',
             p: [
-              'Chez Pixel, la caisse POS pour restaurant ou commerce coûte 30 000 DA, installation sur place et prise en main incluses. Une version sur mesure, avec tables, livraisons ou plusieurs magasins, est sur devis. Le matériel se compte à part.',
+              'Chez Pixel, la caisse POS pour restaurant ou commerce coûte 35 000 DA, installation sur place et prise en main incluses. Une version sur mesure, avec tables, livraisons ou plusieurs magasins, est sur devis. Le matériel se compte à part.',
               'Pour vos obligations fiscales et vos factures, demandez conseil à votre comptable : elles dépendent de votre activité.',
             ],
           },
@@ -310,7 +310,7 @@ export const posts: Post[] = [
           {
             h: 'How much does a POS cost?',
             p: [
-              'At Pixel, the POS for restaurants or shops costs 30,000 DA, with on-site installation and onboarding included. A custom version with tables, delivery or several stores is priced on quote. Equipment is separate.',
+              'At Pixel, the POS for restaurants or shops costs 35,000 DA, with on-site installation and onboarding included. A custom version with tables, delivery or several stores is priced on quote. Equipment is separate.',
               'For tax obligations and invoices, ask your accountant: they depend on your activity.',
             ],
           },
@@ -356,7 +356,7 @@ export const posts: Post[] = [
           {
             h: 'كم يكلف النظام؟',
             p: [
-              'عند Pixel، يكلف نظام POS للمطاعم أو المحلات 30.000 د.ج، والتركيب في المكان والتدريب مشمولان. النسخة المخصصة مع الطاولات أو التوصيل أو عدة محلات حسب الطلب. ويُحسب العتاد على حدة.',
+              'عند Pixel، يكلف نظام POS للمطاعم أو المحلات 35.000 د.ج، والتركيب في المكان والتدريب مشمولان. النسخة المخصصة مع الطاولات أو التوصيل أو عدة محلات حسب الطلب. ويُحسب العتاد على حدة.',
               'بخصوص الالتزامات الضريبية والفواتير، استشر محاسبك لأنها تختلف حسب النشاط.',
             ],
           },
