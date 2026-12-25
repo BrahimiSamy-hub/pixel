@@ -49,7 +49,7 @@ const securityHeaders = [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
 ]
 
-// The dashboard shows a live preview of a client's menu in a frame; nobody else may.
+// The dashboard shows a live preview of a client's menu or card in a frame; nobody else may.
 const erpOrigin = process.env.ERP_ORIGIN ?? 'http://localhost:3000'
 
 // Phones on the same Wi-Fi open the development site by this computer's address. Without this,
@@ -84,11 +84,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: '/((?!m/).*)',
+        source: '/((?!m/|c/).*)',
         headers: [...securityHeaders, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
       },
       {
-        source: '/m/:path*',
+        source: '/:kind(m|c)/:path*',
         headers: [...securityHeaders, { key: 'Content-Security-Policy', value: `frame-ancestors 'self' ${erpOrigin}` }],
       },
       {

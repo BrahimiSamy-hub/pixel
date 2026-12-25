@@ -5,8 +5,17 @@
 export const cardLangs = ['fr', 'en', 'ar'] as const
 export type CardLang = (typeof cardLangs)[number]
 
+/** Every card has the same layout: the theme is only kept for app versions already in the stores. */
 export const cardThemes = ['aurora', 'minimal', 'bold', 'card', 'elegant'] as const
 export type CardTheme = (typeof cardThemes)[number]
+
+export const cardFonts = ['modern', 'round', 'geo', 'elegant', 'classic', 'poster'] as const
+export type CardFont = (typeof cardFonts)[number]
+export const iconShapes = ['circle', 'rounded', 'plain'] as const
+export type IconShape = (typeof iconShapes)[number]
+/** `brand`: each network's own colour. `client`: the card's main colour. */
+export const iconColors = ['brand', 'client'] as const
+export type IconColor = (typeof iconColors)[number]
 
 export const socialPlatforms = [
   'instagram',
@@ -43,6 +52,11 @@ export type CardData = {
   theme: CardTheme
   colors: { primary: string; accent: string }
   defaultLang: CardLang
+  font: CardFont
+  iconShape: IconShape
+  iconColor: IconColor
+  /** Exact position, read by the API from `mapsUrl`. */
+  mapPoint?: { lat: number; lng: number }
 }
 
 /** Absolute image URLs (the API's file server). */

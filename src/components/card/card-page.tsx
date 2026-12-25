@@ -1,13 +1,16 @@
 import { site } from '@/lib/site'
 /* eslint-disable @next/next/no-img-element -- media is already resized WebP served by the Pixel API's file server with immutable caching */
-import { ChevronRight, Download, Globe, Link2, Mail, MapPin, Navigation, Phone } from 'lucide-react'
+import { ChevronRight, Globe, Link2, Mail, MapPin, Navigation, Phone, UserRoundPlus } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 import { cardDict, langNames } from '@/lib/card-i18n'
+import { contrast, ensureContrast } from '@/lib/color'
 import { cardLangs, type CardData, type CardLang, type CardMedia } from '@/lib/card-types'
 import styles from './card-page.module.css'
+import { Cover } from './cover'
+import { SaveBar } from './save-bar'
 import { ShareButton } from './share-button'
 import { SocialIcon, socialMeta } from './social-icon'
-import { themeVars } from './theme-vars'
+import { cardVars } from './theme-vars'
 
 type Props = { username: string; card: CardData; media: CardMedia; lang: CardLang; pageUrl: string; vcardUrl: string }
 
@@ -32,195 +35,133 @@ const initials = (name: string) =>
     .map((w) => w[0]?.toUpperCase())
     .join('')
 
+/** One icon, its shape and colour chosen by the client. `brand` is a network's own colour. */
+function Icon({ card, brand, children }: { card: CardData; brand?: string; children: ReactNode }) {
+  // Networks draw their mark in white. Only a very pale colour, Snapchat's yellow, takes a dark one.
+  const pale = brand && contrast(brand, '#ffffff') < 1.5
+  const deep = brand && ensureContrast(brand, '#ffffff', 3)
+  const vars = brand && card.iconColor === 'brand' ? { '--icon': pale ? brand : deep, '--on-icon': pale ? '#111111' : '#ffffff', '--icon-text': deep } : undefined
+  return (
+    <span className={styles.icon} data-shape={card.iconShape} data-solid={brand ? '' : undefined} style={vars as CSSProperties} aria-hidden>
+      {children}
+    </span>
+  )
+}
+
+/** The client's page, built like a social profile: the map is the cover, their picture sits on it. */
 export function CardPage({ username, card, media, lang, pageUrl, vcardUrl }: Props) {
   const t = cardDict(lang)
   const { logo, avatar, cover } = media
   const firstPhone = card.phones[0]
   const firstEmail = card.emails[0]
-  const directions =
-    card.mapsUrl ?? (card.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(card.address)}` : undefined)
+  const place = card.mapPoint ? `${card.mapPoint.lat},${card.mapPoint.lng}` : card.address
+  const directions = card.mapsUrl ?? (place ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}` : undefined)
 
-  const actions: Array<{ key: string; href: string; label: string; icon: ReactNode; external?: boolean }> = []
-  if (firstPhone) actions.push({ key: 'call', href: `tel:${digits(firstPhone.number)}`, label: t.call, icon: <Phone size={20} /> })
-  if (card.whatsapp)
-    actions.push({ key: 'wa', href: `https://wa.me/${waNumber(card.whatsapp)}`, label: t.whatsapp, icon: <SocialIcon platform="whatsapp" size={20} />, external: true })
-  if (firstEmail) actions.push({ key: 'mail', href: `mailto:${firstEmail.address}`, label: t.email, icon: <Mail size={20} /> })
-  if (directions) actions.push({ key: 'map', href: directions, label: t.directions, icon: <Navigation size={20} />, external: true })
-  if (actions.length < 4 && card.website)
-    actions.push({ key: 'web', href: card.website, label: t.website, icon: <Globe size={20} />, external: true })
+  const tiles: Array<{ href: string; label: string; icon: ReactNode; brand?: string; external?: boolean }> = []
+  if (firstPhone) tiles.push({ href: `tel:${digits(firstPhone.number)}`, label: t.call, icon: <Phone /> })
+  if (card.whatsapp) tiles.push({ href: `https://wa.me/${waNumber(card.whatsapp)}`, label: t.whatsapp, icon: <SocialIcon platform="whatsapp" />, brand: socialMeta.whatsapp.color, external: true })
+  if (firstEmail) tiles.push({ href: `mailto:${firstEmail.address}`, label: t.email, icon: <Mail /> })
+  if (directions) tiles.push({ href: directions, label: t.directions, icon: <Navigation />, external: true })
+  for (const { platform, url } of card.socials) tiles.push({ href: url, label: socialMeta[platform].name, icon: <SocialIcon platform={platform} />, brand: socialMeta[platform].color, external: true })
 
-  const contactRows = [
-    ...card.phones.map((p) => ({ href: `tel:${digits(p.number)}`, icon: <Phone size={18} />, label: p.label ?? t.phone, value: p.number })),
-    ...card.emails.map((e) => ({ href: `mailto:${e.address}`, icon: <Mail size={18} />, label: e.label ?? t.email, value: e.address })),
+  // A single number or address is already behind its button above.
+  const rows = [
+    ...card.links.map(({ label, url }) => ({ href: url, icon: <Link2 />, label, note: host(url), external: true })),
+    ...(card.website ? [{ href: card.website, icon: <Globe />, label: t.website, note: host(card.website), external: true }] : []),
+    ...(card.phones.length > 1 ? card.phones.map(({ label, number }) => ({ href: `tel:${digits(number)}`, icon: <Phone />, label: label ?? t.phone, note: number, external: false })) : []),
+    ...(card.emails.length > 1 ? card.emails.map(({ label, address }) => ({ href: `mailto:${address}`, icon: <Mail />, label: label ?? t.email, note: address, external: false })) : []),
   ]
-  const linkRows = [
-    ...(card.website ? [{ label: t.website, url: card.website }] : []),
-    ...card.links,
-  ]
+  const outside = { target: '_blank', rel: 'noopener noreferrer' }
 
+  const role = [card.title, card.company].filter((part) => part && part !== card.displayName).join(' · ')
   const portrait = avatar ?? logo
-  const showLogoBadge = Boolean(avatar && logo)
+  const kind = avatar ? 'avatar' : logo ? 'logo' : 'initials'
+  const face = portrait ? <img src={portrait} alt="" /> : <span>{initials(card.displayName)}</span>
+  const save = (
+    <a href={vcardUrl} className={styles.save}>
+      <UserRoundPlus size={19} aria-hidden />
+      {t.saveContact}
+    </a>
+  )
 
   return (
-    <div className={styles.page} data-theme={card.theme} style={themeVars(card.theme, card.colors) as CSSProperties}>
-      <div className={styles.decor} aria-hidden>
-        <span />
-        <span />
-        <span />
-      </div>
-
-      <main className={styles.shell}>
-        <header className={styles.hero}>
-          <div className={styles.cover}>{cover && <img src={cover} alt="" />}</div>
-          <div className={styles.identity}>
-            <div className={styles.portrait} data-kind={avatar ? 'avatar' : logo ? 'logo' : 'initials'}>
-              {portrait ? <img src={portrait} alt="" /> : <span>{initials(card.displayName)}</span>}
-              {showLogoBadge && (
-                <span className={styles.logoBadge}>
+    <div className={styles.page} style={cardVars(card) as CSSProperties}>
+      <main className={styles.sheet}>
+        <header>
+          <Cover card={card} photo={cover} lang={lang} directions={directions} label={t.directions} />
+          <ShareButton url={pageUrl} title={card.displayName} label={t.share} copiedLabel={t.copied} className={styles.share} />
+          <div className={styles.top}>
+            <div className={styles.portrait} data-kind={kind}>
+              {face}
+              {avatar && logo && (
+                <span className={styles.badge}>
                   <img src={logo} alt="" />
                 </span>
               )}
             </div>
-            <h1 className={styles.name} dir="auto">{card.displayName}</h1>
-            {(card.title || card.company) && (
-              <p className={styles.role} dir="auto">
-                {card.title}
-                {card.title && card.company && <span aria-hidden> · </span>}
-                {card.company && <strong>{card.company}</strong>}
-              </p>
-            )}
-            {card.bio && <p className={styles.bio} dir="auto">{card.bio}</p>}
+            {save}
           </div>
+          <h1 className={styles.name} data-long={card.displayName.length > 34 || undefined} dir="auto">{card.displayName}</h1>
+          {role && <p className={styles.role} dir="auto">{role}</p>}
+          {card.address && (
+            <a href={directions} {...outside} className={styles.address}>
+              <MapPin size={17} aria-hidden />
+              <span dir="auto">{card.address}</span>
+            </a>
+          )}
+          {card.bio && <p className={styles.bio} dir="auto">{card.bio}</p>}
         </header>
 
-        {actions.length > 0 && (
-          <nav className={styles.actions} data-count={actions.length} aria-label={t.contact}>
-            {actions.map((a) => (
-              <a key={a.key} href={a.href} className={styles.action} {...(a.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                <span className={styles.actionIcon}>{a.icon}</span>
-                <span>{a.label}</span>
-              </a>
-            ))}
+        <SaveBar>
+          <span className={styles.barFace} data-kind={kind}>{face}</span>
+          <strong dir="auto">{card.displayName}</strong>
+          {save}
+        </SaveBar>
+
+        {tiles.length > 0 && (
+          <nav aria-label={t.contact}>
+            <ul className={styles.tiles} data-few={tiles.length < 4 || undefined}>
+              {tiles.map(({ href, label, icon, brand, external }, i) => (
+                <li key={i}>
+                  <a href={href} {...(external && outside)}>
+                    <Icon card={card} brand={brand}>{icon}</Icon>
+                    <span>{label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </nav>
         )}
 
-        <a href={vcardUrl} className={styles.save}>
-          <Download size={18} aria-hidden />
-          <span>{t.saveContact}</span>
-        </a>
-
-        {card.socials.length > 0 && (
-          <section className={styles.section} aria-labelledby="socials">
-            <h2 id="socials" className={styles.sectionTitle}>
-              {t.follow}
-            </h2>
-            <ul className={styles.socials}>
-              {card.socials.map((s, i) => (
-                <li key={`${s.platform}-${i}`}>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.social}
-                    style={{ '--brand': socialMeta[s.platform].color } as CSSProperties}
-                  >
-                    <span className={styles.socialIcon}>
-                      <SocialIcon platform={s.platform} />
-                    </span>
-                    <span className={styles.socialName}>{socialMeta[s.platform].name}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {contactRows.length > 1 && (
-          <section className={styles.section} aria-labelledby="contact">
-            <h2 id="contact" className={styles.sectionTitle}>
-              {t.contact}
-            </h2>
+        {rows.length > 0 && (
+          <section aria-label={t.links}>
             <ul className={styles.rows}>
-              {contactRows.map((r) => (
-                <li key={r.href}>
-                  <a href={r.href} className={styles.row}>
-                    <span className={styles.rowIcon}>{r.icon}</span>
+              {rows.map(({ href, icon, label, note, external }, i) => (
+                <li key={i}>
+                  <a href={href} {...(external && outside)}>
+                    <Icon card={card}>{icon}</Icon>
                     <span className={styles.rowText}>
-                      <span className={styles.rowLabel} dir="auto">{r.label}</span>
-                      <span dir="ltr">{r.value}</span>
+                      <strong dir="auto">{label}</strong>
+                      <bdi dir="ltr">{note}</bdi>
                     </span>
-                    <ChevronRight size={18} className={styles.chevron} aria-hidden />
+                    <ChevronRight size={20} className={styles.chevron} aria-hidden />
                   </a>
                 </li>
               ))}
             </ul>
-          </section>
-        )}
-
-        {linkRows.length > 0 && (
-          <section className={styles.section} aria-labelledby="links">
-            <h2 id="links" className={styles.sectionTitle}>
-              {t.links}
-            </h2>
-            <ul className={styles.rows}>
-              {linkRows.map((l, i) => (
-                <li key={`${l.url}-${i}`}>
-                  <a href={l.url} target="_blank" rel="noopener noreferrer" className={styles.row}>
-                    <span className={styles.rowIcon}>
-                      <Link2 size={18} />
-                    </span>
-                    <span className={styles.rowText}>
-                      <span dir="auto">{l.label}</span>
-                      <span className={styles.rowLabel} dir="ltr">
-                        {host(l.url)}
-                      </span>
-                    </span>
-                    <ChevronRight size={18} className={styles.chevron} aria-hidden />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {card.address && (
-          <section className={styles.section} aria-labelledby="location">
-            <h2 id="location" className={styles.sectionTitle}>
-              {t.location}
-            </h2>
-            <div className={styles.map}>
-              <iframe
-                title={t.location}
-                src={`https://www.google.com/maps?q=${encodeURIComponent(card.address)}&output=embed&hl=${lang}`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-              <a href={directions} target="_blank" rel="noopener noreferrer" className={styles.mapFooter}>
-                <MapPin size={18} aria-hidden />
-                <span dir="auto">{card.address}</span>
-                <span className={styles.mapCta}>{t.openMaps}</span>
-              </a>
-            </div>
           </section>
         )}
 
         <footer className={styles.footer}>
-          <ShareButton url={pageUrl} title={card.displayName} label={t.share} copiedLabel={t.copied} className={styles.share} />
           <nav className={styles.langs} aria-label={t.language}>
             {cardLangs.map((l) => (
-              <a
-                key={l}
-                href={l === card.defaultLang ? `/c/${username}` : `/c/${username}/${l}`}
-                hrefLang={l}
-                lang={l}
-                aria-current={l === lang ? 'true' : undefined}
-              >
+              <a key={l} href={l === card.defaultLang ? `/c/${username}` : `/c/${username}/${l}`} hrefLang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
                 {langNames[l]}
               </a>
             ))}
           </nav>
           <a href={`${site.url}/${lang}/carte-visite-digitale?utm_source=card&utm_medium=footer&utm_campaign=${username}`} className={styles.credit} target="_blank" rel="noopener">
-            {t.madeBy} <strong>Pixel</strong> · <u style={{ textUnderlineOffset: '0.25em' }}>{t.wantOne}</u>
+            {t.madeBy} <strong>Pixel</strong> · <u>{t.wantOne}</u>
           </a>
         </footer>
       </main>
