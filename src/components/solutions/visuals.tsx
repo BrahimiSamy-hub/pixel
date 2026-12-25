@@ -1,5 +1,8 @@
+import { ArrowRight } from 'lucide-react'
 import Image, { type StaticImageData } from 'next/image'
-import card from '@/assets/solutions/card.webp'
+import cardAr from '@/assets/solutions/card-ar.webp'
+import cardEn from '@/assets/solutions/card-en.webp'
+import cardFr from '@/assets/solutions/card-fr.webp'
 import fifty from '@/assets/solutions/fifty-fifty.webp'
 import kinder from '@/assets/solutions/kinder-family.webp'
 import mandala from '@/assets/solutions/le-mandala.webp'
@@ -40,13 +43,21 @@ export async function MenuVisual({ locale }: { locale: Locale }) {
   return <MenuDemo menus={menus} locale={locale} labels={solutionLabels[locale]} />
 }
 
+const cards: Record<Locale, StaticImageData> = { fr: cardFr, en: cardEn, ar: cardAr }
+
+/** Pixel's own card, and a link to the real one. */
 export function CardVisual({ locale }: { locale: Locale }) {
   return (
     <figure className="flex flex-col items-center gap-5">
       <Phone className="w-[min(19.5rem,82vw)]">
-        <Image src={card} alt="Café El Bahia" preload sizes="312px" className="size-full object-cover object-top" />
+        <Image src={cards[locale]} alt="Pixel Creative Agency" preload sizes="312px" className="size-full object-cover object-top" />
       </Phone>
-      <figcaption className="text-label text-mist">{solutionLabels[locale].example}</figcaption>
+      <figcaption>
+        <a href={`/c/pixel/${locale}`} target="_blank" rel="noopener" className="flex min-h-11 items-center gap-2.5 font-semibold text-orange hover:text-orange-light">
+          {solutionLabels[locale].realCard}
+          <ArrowRight size={18} aria-hidden className="flip-rtl" />
+        </a>
+      </figcaption>
     </figure>
   )
 }

@@ -470,15 +470,15 @@ export const solutions: Record<SolutionKey, Record<Locale, SolutionCopy>> = {
 /** Labels shared by the four pages and the places that link to them. */
 export const solutionLabels = {
   fr: {
-    group: 'Vendez plus', groupTitle: 'De quoi vendre plus.', groupLead: 'Des outils simples pour les restaurants, les cafés et les commerces.', discover: 'Découvrir', more: 'Allez plus loin', example: 'Exemple',
+    group: 'Vendez plus', groupTitle: 'De quoi vendre plus.', groupLead: 'Des outils simples pour les restaurants, les cafés et les commerces.', discover: 'Découvrir', more: 'Allez plus loin', realCard: 'Ouvrir notre vraie carte',
     aboutLink: 'Qui est derrière Pixel ?', live: 'Menus de nos clients', try: 'Essayer ce menu', loading: 'Ouverture du menu…', scan: 'Scannez pour l’ouvrir sur votre téléphone', pick: 'Choisir un menu',
   },
   en: {
-    group: 'Sell more', groupTitle: 'Everything you need to sell more.', groupLead: 'Simple tools for restaurants, cafés and shops.', discover: 'Discover', more: 'Go further', example: 'Example',
+    group: 'Sell more', groupTitle: 'Everything you need to sell more.', groupLead: 'Simple tools for restaurants, cafés and shops.', discover: 'Discover', more: 'Go further', realCard: 'Open our real card',
     aboutLink: 'Who is behind Pixel?', live: 'Our clients’ menus', try: 'Try this menu', loading: 'Opening the menu…', scan: 'Scan to open it on your phone', pick: 'Choose a menu',
   },
   ar: {
-    group: 'بِع أكثر', groupTitle: 'كل ما تحتاجه لتبيع أكثر.', groupLead: 'أدوات بسيطة للمطاعم والمقاهي والمحلات.', discover: 'اكتشف', more: 'اذهب أبعد', example: 'مثال',
+    group: 'بِع أكثر', groupTitle: 'كل ما تحتاجه لتبيع أكثر.', groupLead: 'أدوات بسيطة للمطاعم والمقاهي والمحلات.', discover: 'اكتشف', more: 'اذهب أبعد', realCard: 'افتح بطاقتنا الحقيقية',
     aboutLink: 'من يقف وراء Pixel؟', live: 'قوائم زبائننا', try: 'جرّب هذه القائمة', loading: 'جارٍ فتح القائمة…', scan: 'امسح الرمز لفتحها على هاتفك', pick: 'اختر قائمة',
   },
 } as const
