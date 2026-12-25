@@ -147,7 +147,7 @@
     "sell": "Vendez plus",
     "solutions": {
       "menu": { "title": "Menu digital", "text": "Votre carte sur le téléphone, par QR code" },
-      "pos": { "title": "Caisse POS", "text": "Ventes, tickets et stock" },
+      "pos": { "title": "Caisse POS", "text": "La caisse pour restaurants" },
       "card": { "title": "Carte de visite digitale", "text": "Vos contacts en un scan ou un geste" },
       "qr": { "title": "QR code gratuit", "text": "Créez le vôtre, avec votre logo" }
     },
@@ -827,7 +827,7 @@
       },
       "pos": {
         "q": "Que comprend la caisse POS ?",
-        "a": "La caisse POS pour restaurants, fast-foods et commerces coûte 35 000 DA, installation sur place incluse. Elle gère l’encaissement, les produits, les stocks et les rapports de ventes. Une caisse sur mesure (multi-magasins, tables, livraisons) est chiffrée sur devis."
+        "a": "La caisse POS pour restaurants, fast-foods et commerces coûte 35 000 DA, installation sur place incluse. Elle gère l’encaissement, les produits, les stocks et les rapports de ventes. Une caisse sur mesure (multi-magasins, multi-caisses) est chiffrée sur devis."
       },
       "delay": {
         "q": "Combien de temps faut-il pour créer mon site ou mon application ?",

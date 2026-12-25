@@ -43,6 +43,8 @@ export type MenuCategory = {
 export type PublicMenu = {
   username: string
   url: string
+  /** The same business's card page, when it has one. */
+  cardUrl?: string | null
   settings: {
     name: string
     tagline?: string

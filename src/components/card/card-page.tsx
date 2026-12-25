@@ -1,6 +1,6 @@
 import { site } from '@/lib/site'
 /* eslint-disable @next/next/no-img-element -- media is already resized WebP served by the Pixel API's file server with immutable caching */
-import { ChevronRight, Globe, Link2, Mail, MapPin, Navigation, Phone, UserRoundPlus } from 'lucide-react'
+import { ChevronRight, Globe, Link2, Mail, MapPin, Navigation, Phone, UserRoundPlus, Utensils } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 import { cardDict, langNames } from '@/lib/card-i18n'
 import { contrast, ensureContrast } from '@/lib/color'
@@ -12,7 +12,7 @@ import { ShareButton } from './share-button'
 import { SocialIcon, socialMeta } from './social-icon'
 import { cardVars } from './theme-vars'
 
-type Props = { username: string; card: CardData; media: CardMedia; lang: CardLang; pageUrl: string; vcardUrl: string }
+type Props = { username: string; card: CardData; media: CardMedia; lang: CardLang; pageUrl: string; vcardUrl: string; hasMenu?: boolean }
 
 const digits = (phone: string) => phone.replace(/[^+0-9]/g, '')
 const waNumber = (phone: string) => {
@@ -49,7 +49,7 @@ function Icon({ card, brand, children }: { card: CardData; brand?: string; child
 }
 
 /** The client's page, built like a social profile: the map is the cover, their picture sits on it. */
-export function CardPage({ username, card, media, lang, pageUrl, vcardUrl }: Props) {
+export function CardPage({ username, card, media, lang, pageUrl, vcardUrl, hasMenu }: Props) {
   const t = cardDict(lang)
   const { logo, avatar, cover } = media
   const firstPhone = card.phones[0]
@@ -64,9 +64,12 @@ export function CardPage({ username, card, media, lang, pageUrl, vcardUrl }: Pro
   if (directions) tiles.push({ href: directions, label: t.directions, icon: <Navigation />, external: true })
   for (const { platform, url } of card.socials) tiles.push({ href: url, label: socialMeta[platform].name, icon: <SocialIcon platform={platform} />, brand: socialMeta[platform].color, external: true })
 
+  // The menu has its own button: a link the client once added to it by hand would show it twice.
+  const links = hasMenu ? card.links.filter(({ url }) => !new RegExp(`/m/${username}(/|\\?|#|$)`).test(url)) : card.links
+
   // A single number or address is already behind its button above.
   const rows = [
-    ...card.links.map(({ label, url }) => ({ href: url, icon: <Link2 />, label, note: host(url), external: true })),
+    ...links.map(({ label, url }) => ({ href: url, icon: <Link2 />, label, note: host(url), external: true })),
     ...(card.website ? [{ href: card.website, icon: <Globe />, label: t.website, note: host(card.website), external: true }] : []),
     ...(card.phones.length > 1 ? card.phones.map(({ label, number }) => ({ href: `tel:${digits(number)}`, icon: <Phone />, label: label ?? t.phone, note: number, external: false })) : []),
     ...(card.emails.length > 1 ? card.emails.map(({ label, address }) => ({ href: `mailto:${address}`, icon: <Mail />, label: label ?? t.email, note: address, external: false })) : []),
@@ -111,6 +114,14 @@ export function CardPage({ username, card, media, lang, pageUrl, vcardUrl }: Pro
           )}
           {card.bio && <p className={styles.bio} dir="auto">{card.bio}</p>}
         </header>
+
+        {hasMenu && (
+          <a href={lang === card.defaultLang ? `/m/${username}` : `/m/${username}/${lang}`} className={styles.menu}>
+            <Utensils size={22} aria-hidden />
+            <span>{t.seeMenu}</span>
+            <ChevronRight size={22} className={styles.chevron} aria-hidden />
+          </a>
+        )}
 
         <SaveBar>
           <span className={styles.barFace} data-kind={kind}>{face}</span>

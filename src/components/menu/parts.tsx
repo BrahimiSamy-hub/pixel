@@ -1,9 +1,10 @@
-import { Navigation, Phone, Star } from 'lucide-react'
+import { ContactRound, Navigation, Phone, Star } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import { SocialIcon, socialMeta } from '@/components/card/social-icon'
 import type { CardLang } from '@/lib/card-types'
 import { amount, currency, dirOf, menuDict } from '@/lib/menu-i18n'
 import type { ItemTag } from '@/lib/menu-types'
+import langStyles from './lang-switch.module.css'
 import { LangSwitch } from './lang-switch'
 import type { Dish, MenuView } from './model'
 import styles from './review.module.css'
@@ -126,11 +127,17 @@ function GoogleMark() {
   )
 }
 
-/** The end of every footer: the languages, then who made the menu. */
+/** The end of every footer: the business's card if it has one, the languages, then who made the menu. */
 export function FooterEnd({ menu, className }: { menu: MenuView; className?: string }) {
   const t = menuDict(menu.lang)
   return (
     <>
+      {menu.cardUrl && (
+        <a href={`/c/${menu.username}/${menu.lang}`} className={langStyles.card}>
+          <ContactRound size={20} strokeWidth={1.8} aria-hidden />
+          {t.card}
+        </a>
+      )}
       <LangSwitch username={menu.username} langs={menu.langs} lang={menu.lang} defaultLang={menu.settings.defaultLang} label={t.language} />
       <a href={`${site.url}/${menu.lang}/menu-digital?utm_source=menu&utm_medium=footer&utm_campaign=${menu.username}`} className={className} target="_blank" rel="noopener">
         {t.madeBy} <strong>Pixel</strong> · <u style={{ textUnderlineOffset: '0.25em' }}>{t.wantOne}</u>

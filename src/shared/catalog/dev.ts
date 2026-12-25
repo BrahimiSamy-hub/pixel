@@ -115,7 +115,7 @@ export const devFeatures: Readonly<Record<string, readonly L10n[]>> = {
     l('Installation sur place et prise en main incluses', 'On-site installation and onboarding included', 'التركيب في المكان والتدريب على الاستعمال مشمولان'),
   ],
   'pos-custom': [
-    l('Adaptée à vos flux : tables, livraisons, multi-caisses', 'Built around your workflow: tables, delivery, multiple tills', 'مكيّف حسب عملك: الطاولات، التوصيل، عدة صناديق'),
+    l('Adaptée à vos flux : multi-caisses, commandes en ligne', 'Built around your workflow: multiple tills, online orders', 'مكيّف حسب عملك: عدة صناديق، الطلبات عبر الإنترنت'),
     l('Multi-magasins et rôles des employés', 'Multiple stores and staff roles', 'عدة محلات وصلاحيات الموظفين'),
     l('Connexion à votre boutique en ligne ou ERP', 'Connected to your online store or ERP', 'ربط بمتجرك الإلكتروني أو ERP'),
     l('Imprimante ticket, tiroir-caisse, lecteur code-barres', 'Receipt printer, cash drawer, barcode scanner', 'طابعة التذاكر، درج النقود، قارئ الباركود'),

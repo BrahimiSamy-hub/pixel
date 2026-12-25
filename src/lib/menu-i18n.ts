@@ -6,19 +6,19 @@ const dict = {
   fr: {
     menu: 'Menu', close: 'Fermer', soldOut: 'Épuisé', onRequest: 'Sur demande',
     prices: 'Menu et prix', about: (name: string, kinds: string, count: number) => `Menu de ${name} avec les prix en dinars (DA) : ${kinds}. ${count} plats et boissons, à consulter en ligne.`,
-    call: 'Appeler', directions: 'Itinéraire', language: 'Langue', madeBy: 'Menu digital par', wantOne: 'Je veux le mien', empty: 'Le menu arrive bientôt.', categories: 'Catégories', from: 'dès', top: 'Retour en haut', enjoyed: 'Vous vous êtes régalé ?', review: 'Laissez-nous un avis Google',
+    card: 'Contact et infos', call: 'Appeler', directions: 'Itinéraire', language: 'Langue', madeBy: 'Menu digital par', wantOne: 'Je veux le mien', empty: 'Le menu arrive bientôt.', categories: 'Catégories', from: 'dès', top: 'Retour en haut', enjoyed: 'Vous vous êtes régalé ?', review: 'Laissez-nous un avis Google',
     tags: { popular: 'Populaire', new: 'Nouveau', spicy: 'Épicé', vegetarian: 'Végétarien', chef: 'Choix du chef' },
   },
   en: {
     menu: 'Menu', close: 'Close', soldOut: 'Sold out', onRequest: 'On request',
     prices: 'Menu and prices', about: (name: string, kinds: string, count: number) => `${name} menu with prices in Algerian dinars (DA): ${kinds}. ${count} dishes and drinks to browse online.`,
-    call: 'Call', directions: 'Directions', language: 'Language', madeBy: 'Digital menu by', wantOne: 'I want one', empty: 'The menu is coming soon.', categories: 'Categories', from: 'from', top: 'Back to top', enjoyed: 'Did you enjoy it?', review: 'Leave us a Google review',
+    card: 'Contact and info', call: 'Call', directions: 'Directions', language: 'Language', madeBy: 'Digital menu by', wantOne: 'I want one', empty: 'The menu is coming soon.', categories: 'Categories', from: 'from', top: 'Back to top', enjoyed: 'Did you enjoy it?', review: 'Leave us a Google review',
     tags: { popular: 'Popular', new: 'New', spicy: 'Spicy', vegetarian: 'Vegetarian', chef: "Chef's choice" },
   },
   ar: {
     menu: 'القائمة', close: 'إغلاق', soldOut: 'نفدت الكمية', onRequest: 'حسب الطلب',
     prices: 'القائمة والأسعار', about: (name: string, kinds: string, count: number) => `قائمة ${name} مع الأسعار بالدينار الجزائري (دج): ${kinds}. عدد الأطباق والمشروبات: ${count}.`,
-    call: 'اتصال', directions: 'الاتجاهات', language: 'اللغة', madeBy: 'قائمة رقمية من', wantOne: 'أريد مثلها', empty: 'القائمة قريبًا.', categories: 'الأقسام', from: 'من', top: 'إلى الأعلى', enjoyed: 'هل أعجبكم الطعام؟', review: 'اتركوا لنا تقييمًا على Google',
+    card: 'التواصل والمعلومات', call: 'اتصال', directions: 'الاتجاهات', language: 'اللغة', madeBy: 'قائمة رقمية من', wantOne: 'أريد مثلها', empty: 'القائمة قريبًا.', categories: 'الأقسام', from: 'من', top: 'إلى الأعلى', enjoyed: 'هل أعجبكم الطعام؟', review: 'اتركوا لنا تقييمًا على Google',
     tags: { popular: 'الأكثر طلبًا', new: 'جديد', spicy: 'حار', vegetarian: 'نباتي', chef: 'اختيار الشيف' },
   },
 } satisfies Record<CardLang, Record<string, unknown> & { tags: Record<ItemTag, string> }>

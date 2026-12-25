@@ -421,6 +421,33 @@
   text-align: right;
 }
 
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding-inline: 18px 14px;
+  border-radius: 18px;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--p-text) 28%, transparent);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.page .menu {
+  color: var(--p-text);
+}
+
+.menu span {
+  flex: 1;
+}
+
+.menu .chevron {
+  color: inherit;
+}
+
 .chevron {
   flex: none;
   color: #9a9da8;
@@ -570,11 +597,13 @@
   }
 
   .save,
+  .menu,
   .icon {
     transition: scale 0.16s ease-out;
   }
 
   .save:active,
+  .menu:active,
   .tiles a:active .icon {
     scale: 0.95;
   }

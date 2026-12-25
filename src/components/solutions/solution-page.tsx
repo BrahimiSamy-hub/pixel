@@ -16,10 +16,11 @@ import { localizedUrl, pageMetadata } from '@/lib/seo'
 import { serviceJsonLd } from '@/lib/structured-data'
 import { devProjects } from '@/shared/catalog/dev'
 import { tapiniProducts } from '@/shared/catalog/tapini'
+import { PosScreens, PosVisual } from './pos-visuals'
 import { SolutionCards } from './solution-cards'
-import { CardVisual, MenuVisual, QrVisual, ReceiptVisual } from './visuals'
+import { CardVisual, MenuVisual, QrVisual } from './visuals'
 
-const visuals = { menu: MenuVisual, pos: ReceiptVisual, card: CardVisual, qr: QrVisual }
+const visuals = { menu: MenuVisual, pos: PosVisual, card: CardVisual, qr: QrVisual }
 
 export function solutionMetadata(locale: Locale, key: SolutionKey) {
   const { title, description } = solutions[key][locale]
@@ -95,6 +96,8 @@ export async function SolutionPage({ locale, solution }: { locale: Locale; solut
           </div>
         </Container>
       </section>
+
+      {solution === 'pos' ? <PosScreens locale={locale} /> : null}
 
       <section className="section-y border-b border-line">
         <Container>

@@ -69,6 +69,8 @@ export type PublicCard = {
   url: string
   card: CardData
   media: CardMedia
+  /** The same business's menu page, while visitors can open it. */
+  menuUrl?: string | null
   /** Path on the API, e.g. /v1/public/cards/<username>/vcard */
   vcardUrl: string
 }

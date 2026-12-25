@@ -75,6 +75,7 @@ export default async function ClientCardPage({ params, searchParams }: PageProps
       media={page.media}
       lang={lang}
       pageUrl={page.url}
+      hasMenu={!!page.menuUrl}
       vcardUrl={pixelApiUrl(page.vcardUrl)}
     />
   )
