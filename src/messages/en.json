@@ -204,7 +204,7 @@
   },
   "Cookie": {
     "title": "Cookies",
-    "text": "We use analytics cookies (Google Analytics) to improve the site. You can accept or decline at any time.",
+    "text": "We use analytics cookies (Google Analytics) and anonymous visit statistics to improve the site. You can accept or decline at any time.",
     "accept": "Accept",
     "decline": "Decline",
     "policy": "Learn more"
@@ -1413,6 +1413,16 @@
         "title": "How we use data",
         "text": "Your data is used exclusively to:",
         "items": ["Reply to your quote or information requests", "Manage your orders and the delivery of our services", "Improve our services and your experience on our website"]
+      },
+      "stats": {
+        "title": "Visit statistics",
+        "text": "To learn which pages are useful, we count visits to the site without cookies, and without recording your name or IP address:",
+        "items": [
+          "What we note: pages viewed, time spent, how far a page is read, the site you came from, device type, language and country (from your time zone).",
+          "We also note whether a form is started or sent, or a call, WhatsApp or email link is opened, never what you write in it.",
+          "These statistics are deleted after 400 days.",
+          "To not be counted, choose “Decline” in the cookie banner."
+        ]
       },
       "app": {
         "title": "Pixel mobile app",

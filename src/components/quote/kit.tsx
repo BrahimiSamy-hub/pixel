@@ -7,6 +7,7 @@ import { quoteText } from '@/shared/catalog/text'
 import { inputClass } from '@/components/forms/field'
 import { buttonClass } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
+import { trackStat } from '@/lib/web-stats'
 import { sendLead } from '@/app/actions/lead'
 import { useContact } from '@/components/providers/contact-provider'
 
@@ -80,7 +81,7 @@ export function useDraft<T>(key: string, initial: T) {
 
 export function QSection({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-4">
+    <section data-stats-form="quote" className="flex flex-col gap-4">
       <div className="flex flex-col gap-1.5">
         <h3 className="text-2xl font-semibold tracking-[-0.02em]">{title}</h3>
         {hint ? <p className="text-[0.9375rem] text-mist">{hint}</p> : null}
@@ -323,6 +324,7 @@ export function Ticket({ request }: { request: QuoteRequest }) {
     // Saved in the ERP first ("Demandes"), so nothing is lost if the visitor never sends the
     // WhatsApp message. If the API is down, WhatsApp still opens, without a reference.
     const { reference } = await sendLead({ ...request, lang })
+    if (reference) trackStat('quote_sent')
     setSending(false)
     const url = `${contact.whatsapp.href}?text=${encodeURIComponent(requestText(request, L, reference))}`
     if (tab) {
@@ -335,7 +337,7 @@ export function Ticket({ request }: { request: QuoteRequest }) {
   }
 
   return (
-    <div className="flex flex-col gap-5 rounded-card border border-orange bg-ink-2 p-6 sm:p-8">
+    <div data-stats-form="quote" className="flex flex-col gap-5 rounded-card border border-orange bg-ink-2 p-6 sm:p-8">
       <p className="text-label text-mist">{L(quoteText.ticket)}</p>
       {request.lines.length ? (
         <ul className="flex flex-col gap-3">

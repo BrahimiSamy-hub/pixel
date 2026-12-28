@@ -1,5 +1,6 @@
 'use client'
 
+import { trackStat } from '@/lib/web-stats'
 import { ArrowLeft, Banknote, Minus, Plus, Trash2, X } from 'lucide-react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
@@ -173,6 +174,7 @@ function DrawerBody({
   useEffect(() => {
     if (state.status === 'success') {
       trackPurchase(state.reference ?? 'unknown', subtotal + (delivery ?? 0))
+      trackStat('order_sent')
       clear()
       setDone(true)
     }
@@ -274,7 +276,7 @@ function DrawerBody({
   }
 
   return (
-    <form action={action} noValidate className="flex flex-1 flex-col overflow-hidden">
+    <form data-stats-form="order" action={action} noValidate className="flex flex-1 flex-col overflow-hidden">
       <div className="flex flex-1 flex-col gap-6 overflow-y-auto p-6">
         <input
           type="hidden"

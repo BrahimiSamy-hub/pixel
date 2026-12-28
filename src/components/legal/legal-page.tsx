@@ -12,7 +12,7 @@ type Doc = 'terms' | 'privacy'
 
 const sectionsOf = {
   terms: ['acceptance', 'services', 'property', 'data', 'liability', 'law', 'changes', 'contact'],
-  privacy: ['intro', 'collected', 'usage', 'app', 'retention', 'rights', 'contact'],
+  privacy: ['intro', 'collected', 'usage', 'stats', 'app', 'retention', 'rights', 'contact'],
 } as const
 
 export async function LegalPage({ doc, locale }: { doc: Doc; locale: Locale }) {

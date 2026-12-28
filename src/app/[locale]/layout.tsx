@@ -10,6 +10,7 @@ import { getWilayas } from '@/lib/delivery'
 import { ConsentAndAnalytics } from '@/components/layout/cookie-consent'
 import { Footer } from '@/components/layout/footer'
 import { Header } from '@/components/layout/header'
+import { WebStats } from '@/components/layout/web-stats'
 import { RouteTheme } from '@/components/layout/route-theme'
 import { JsonLd } from '@/components/ui/json-ld'
 import { getDirection, routing } from '@/i18n/routing'
@@ -124,6 +125,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             <Footer contact={contact} />
           </RouteTheme>
           <ConsentAndAnalytics />
+          <WebStats />
           <ClientProviders dir={dir} wilayas={wilayas} />
           </ContactProvider>
         </NextIntlClientProvider>

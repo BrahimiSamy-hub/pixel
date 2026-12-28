@@ -3,6 +3,7 @@
 import { ArrowRight } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useActionState, useEffect, useRef } from 'react'
+import { trackStat } from '@/lib/web-stats'
 import { sendContact, type ContactField } from '@/app/actions/contact'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
@@ -26,6 +27,7 @@ export function ContactForm() {
     if (state.status === 'success') {
       form.current?.reset()
       trackLead('contact')
+      trackStat('contact_sent')
     }
   }, [state])
 
@@ -33,6 +35,7 @@ export function ContactForm() {
 
   return (
     <form
+      data-stats-form="contact"
       ref={form}
       action={action}
       noValidate

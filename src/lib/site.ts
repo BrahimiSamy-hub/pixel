@@ -43,5 +43,5 @@ export const site = {
     android: { package: 'com.PixelCreativeAgency.app', url: 'https://play.google.com/store/apps/details?id=com.PixelCreativeAgency.app' },
   },
   gaId: 'G-86F35330NS',
-  privacyUpdatedAt: '2026-11-13',
+  privacyUpdatedAt: '2026-12-28',
 } as const

@@ -204,7 +204,7 @@
   },
   "Cookie": {
     "title": "Cookies",
-    "text": "Nous utilisons des cookies analytiques (Google Analytics) pour améliorer le site. Vous pouvez accepter ou refuser à tout moment.",
+    "text": "Nous utilisons des cookies analytiques (Google Analytics) et des statistiques de visite anonymes pour améliorer le site. Vous pouvez accepter ou refuser à tout moment.",
     "accept": "Accepter",
     "decline": "Refuser",
     "policy": "En savoir plus"
@@ -1413,6 +1413,16 @@
         "title": "Utilisation des données",
         "text": "Vos données sont utilisées exclusivement pour :",
         "items": ["Répondre à vos demandes de devis ou d'informations", "Gérer vos commandes et la livraison de nos services", "Améliorer nos services et votre expérience sur notre site"]
+      },
+      "stats": {
+        "title": "Statistiques de visite",
+        "text": "Pour savoir quelles pages sont utiles, nous comptons les visites du site sans cookie, et sans enregistrer votre nom ni votre adresse IP :",
+        "items": [
+          "Ce que nous notons : les pages vues, le temps passé, la partie de la page lue, le site d’où vous venez, le type d’appareil, la langue et le pays (d’après votre fuseau horaire).",
+          "Nous notons aussi si un formulaire est commencé ou envoyé, ou si un lien d’appel, WhatsApp ou e-mail est ouvert, jamais ce que vous y écrivez.",
+          "Ces statistiques sont supprimées après 400 jours.",
+          "Pour ne pas être compté, choisissez « Refuser » dans le bandeau des cookies."
+        ]
       },
       "app": {
         "title": "Application mobile Pixel",
