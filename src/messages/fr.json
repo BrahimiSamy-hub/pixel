@@ -36,7 +36,7 @@
         "events": "Mariages, fiançailles et événements filmés et photographiés par Pixel Events à Batna, Alger et dans toute l'Algérie : galeries complètes et films.",
         "creative": "Logos, identités visuelles, packaging, menus et publications réseaux sociaux réalisés par Pixel Creative pour des marques à Alger, Batna et partout en Algérie.",
         "photo": "Photos de produits, photographie culinaire, portraits et vidéos tournés par Pixel Photo Lab dans nos studios d'Alger et de Batna.",
-        "dev": "Sites vitrines, boutiques e-commerce, landing pages et applications mobiles développés par Pixel Development pour des entreprises algériennes.",
+        "dev": "Sites web, applications mobiles, ERP, caisse et menus digitaux créés par Pixel Development pour des entreprises algériennes, projet par projet.",
         "enseigne": "Enseignes lumineuses, lettres découpées, boîtiers PMMA et néons LED fabriqués et posés par Pixel Enseigne à Batna, Alger et dans toute l'Algérie."
       }
     },
@@ -487,6 +487,17 @@
     "number": "Portfolio {number}",
     "cta": "Je veux un projet comme ça",
     "intro": "Le projet",
+    "compare": {
+      "eyebrow": "Avant et après",
+      "label": "Faites glisser pour comparer l’ancien site (V1) et le nouveau (V2)",
+      "before": "Ancien site : {title}",
+      "after": "Nouveau site : {title}"
+    },
+    "results": {
+      "eyebrow": "Résultats",
+      "title": "Ce qui a changé, mesuré.",
+      "measure": "Mesure"
+    },
     "screens": {
       "eyebrow": "Sur tous les écrans",
       "title": "Le même soin, du bureau à la poche."
@@ -502,9 +513,10 @@
     },
     "identity": {
       "eyebrow": "Identité",
-      "title": "Cinq couleurs, trois polices.",
+      "title": "Les couleurs et les polices.",
       "colors": "Couleurs",
-      "fonts": "Polices"
+      "fonts": "Polices",
+      "colorsTitle": "Les couleurs du projet."
     },
     "stack": {
       "eyebrow": "Technologies",
@@ -515,9 +527,36 @@
       "title": "Une couleur par service."
     },
     "end": {
-      "title": "Votre site peut être le prochain.",
-      "text": "Décrivez votre activité, choisissez votre formule et recevez votre devis gratuit.",
-      "back": "Voir les autres sites"
+      "back": "Voir les autres projets",
+      "web": {
+        "title": "Votre site peut être le prochain.",
+        "text": "Décrivez votre activité, choisissez votre formule et recevez votre devis gratuit."
+      },
+      "app": {
+        "title": "Votre application peut être la prochaine.",
+        "text": "Décrivez votre idée et recevez votre devis gratuit."
+      },
+      "software": {
+        "title": "Votre logiciel peut être le prochain.",
+        "text": "Racontez-nous votre façon de travailler et recevez votre devis gratuit."
+      },
+      "menu": {
+        "title": "Et votre menu, il ressemblerait à quoi ?",
+        "text": "Votre logo, vos couleurs, vos plats : votre menu ne ressemblera à aucun autre."
+      },
+      "card": {
+        "title": "Votre nom, en un scan.",
+        "text": "Votre carte de visite digitale, à vos couleurs."
+      }
+    },
+    "all": "Voir les {count} projets",
+    "next": "À voir aussi",
+    "groups": {
+      "web": "Sites web",
+      "app": "Applications mobiles",
+      "software": "ERP et caisse",
+      "menu": "Menus digitaux",
+      "card": "Cartes digitales"
     }
   },
   "Portfolio": {
@@ -841,8 +880,7 @@
     "lead": "Création de sites web, boutiques e-commerce, applications mobiles, caisses POS et logiciels de gestion en Algérie : conçus, développés et hébergés par la même équipe, à Alger et à Batna.",
     "ctaPrimary": "Devis sous 24 h",
     "ctaSecondary": "Les offres",
-    "browser": "Projet client · Beleghni",
-    "heroAlt": "Site Beleghni affiché sur ordinateur, tablette et mobile",
+    "heroAlt": "Le site Pixel Creative Agency sur un iMac",
     "offers": {
       "eyebrow": "Offres & tarifs",
       "title": "Des prix clairs, du site vitrine à l’ERP.",
@@ -892,21 +930,10 @@
       "crumb": "Devis"
     },
     "work": {
-      "eyebrow": "Projets en ligne",
-      "title": "Déjà en ligne.",
-      "lead": "Sites vitrines, boutiques en ligne et plateformes livrés à nos clients, sur ordinateur, tablette et mobile.",
-      "all": "Voir tout le portfolio",
-      "devices": "sur ordinateur, tablette et mobile",
-      "items": {
-        "aladdinar": { "title": "Aladdinar", "kind": "Site vitrine · art" },
-        "bamboo": { "title": "Coffrets en bambou", "kind": "Boutique e-commerce" },
-        "cosmetics": { "title": "Cosmétiques premium", "kind": "Boutique e-commerce" },
-        "industry": { "title": "Équipements industriels", "kind": "Site vitrine" },
-        "qhse": { "title": "Conseil QHSE & ISO", "kind": "Site vitrine" },
-        "ecomPlatform": { "title": "Plateforme e-commerce", "kind": "Plateforme SaaS" },
-        "marketDark": { "title": "Marketplace de services", "kind": "Plateforme web · thème sombre" },
-        "marketLight": { "title": "Marketplace de services", "kind": "Plateforme web · thème clair" }
-      }
+      "eyebrow": "Projets",
+      "title": "Nos projets récents.",
+      "lead": "Des sites, des applications, des logiciels et des menus que nous avons créés, présentés en détail.",
+      "all": "Voir tout le portfolio"
     }
   },
   "Sound": {

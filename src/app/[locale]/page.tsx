@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import quincaillerie from '@/assets/portfolio/sam/banner/banner8.webp'
-import aladdinar from '@/assets/portfolio/sam/web/web1.webp'
+import laScene from '@/assets/projects/menus/la-scene/cover.webp'
 import studioShoot from '@/assets/portfolio/Shooting/shooting12.jpg'
 import weddingFlares from '@/assets/portfolio/wedding/wedding.jpg'
 import mic from '@/assets/services/audio.png'
@@ -28,6 +28,7 @@ import { serviceThemeClass, studioList, studioListFeatured, studios, toneClasses
 import type { PortfolioSub } from '@/data/portfolio'
 import { getPriceSheets } from '@/lib/price-sheets'
 import { SolutionCards } from '@/components/solutions/solution-cards'
+import { projects } from '@/data/projects'
 import { solutionLabels } from '@/data/solutions'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>) {
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]'>) {
 const work = [
   { studio: 'design', title: 'Quincaillerie Générale', image: quincaillerie, wide: true },
   { studio: 'photo', titleSub: 'studio', image: studioShoot, wide: false },
-  { studio: 'dev', title: 'Aladdinar', image: aladdinar, wide: false },
+  { studio: 'dev', title: 'La Scène', image: laScene, wide: false },
   { studio: 'sound', titleSub: null, image: mic, wide: false },
   { studio: 'ads', title: 'El Riadh Bijouterie', image: elRiadh, wide: false },
   { studio: 'wedding', titleSub: 'wedding', image: weddingFlares, wide: true },
@@ -77,7 +78,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
     .map((name) => products.find((p) => p.name === name))
     .filter((p) => p !== undefined)
   const shopPicks = featured.length >= 4 ? featured : products.slice(0, 4)
-  const projectCount = Math.floor(portfolio.length / 10) * 10
+  const projectCount = Math.floor((portfolio.length + projects.length) / 10) * 10
 
   const label = 'font-mono text-[0.9375rem] font-semibold tracking-[0.24em] uppercase'
   const arrowLink = 'flex min-h-11 items-center gap-2.5 font-mono text-[1.0625rem] font-bold tracking-[0.16em] text-orange uppercase'

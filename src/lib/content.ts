@@ -1,3 +1,4 @@
+import { projects } from '@/data/projects'
 import 'server-only'
 import type { StaticImageData } from 'next/image'
 import { cache } from 'react'
@@ -114,7 +115,8 @@ function toPortfolioItem(item: ApiPortfolioItem, locale: Locale): PortfolioItem 
 export const getPortfolio = cache(async (locale: Locale): Promise<PortfolioItem[]> => {
   try {
     const items = await pixelApi<ApiPortfolioItem[]>('/v1/public/portfolio', { next: { revalidate: 300, tags: ['portfolio'] } })
-    return items.flatMap((item) => toPortfolioItem(item, locale) ?? [])
+    // `study-…`: the app's copy of a case study, which the site shows in full (data/projects.ts).
+    return items.filter((item) => !item.legacyId?.startsWith('study-')).flatMap((item) => toPortfolioItem(item, locale) ?? [])
   } catch (error) {
     console.error('Portfolio unavailable', error)
     return []
@@ -124,5 +126,5 @@ export const getPortfolio = cache(async (locale: Locale): Promise<PortfolioItem[
 /** Services that have work to show; the others get no filter and no page. */
 export async function getPortfolioCategoriesWithWork(locale: Locale = 'fr') {
   const items = await getPortfolio(locale)
-  return portfolioCategories.filter((category) => items.some((item) => item.category === category))
+  return portfolioCategories.filter((category) => items.some((item) => item.category === category) || projects.some((p) => p.category === category))
 }

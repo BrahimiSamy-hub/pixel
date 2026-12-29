@@ -1,12 +1,12 @@
 import type { StaticImageData } from 'next/image'
 import type { Locale } from '@/i18n/routing'
 import type { ServiceId } from '@/lib/studios'
-import comfort from '@/assets/portfolio/landingPage/ComfortSpaceMockup.jpg'
+import pixelShop from '@/assets/projects/pixel-site/macbook-shop.webp'
 import logo4 from '@/assets/portfolio/logo/logo4.jpg'
 import redBox from '@/assets/portfolio/product/product1.jpg'
 import elriadh from '@/assets/signs/elriadh.jpg'
 import groom from '@/assets/portfolio/wedding/wedding3.jpg'
-import beleghni from '@/assets/portfolio/landingPage/BeleghniMockup.jpg'
+import pixelSite from '@/assets/projects/pixel-site/imac-portfolio.webp'
 import lavilla from '@/assets/signs/lavilla.jpg'
 import menusCover from '@/assets/solutions/menus-cover.jpg'
 import posCover from '@/assets/solutions/pos-cover.jpg'
@@ -370,7 +370,7 @@ export const posts: Post[] = [
     category: 'web',
     service: 'dev',
     date: '2026-12-21',
-    image: beleghni,
+    image: pixelSite,
     href: '/developpement/devis',
     copy: {
       fr: {
@@ -868,7 +868,7 @@ export const posts: Post[] = [
     category: 'web',
     service: 'dev',
     date: '2026-12-03',
-    image: comfort,
+    image: pixelShop,
     href: '/developpement',
     copy: {
       fr: {

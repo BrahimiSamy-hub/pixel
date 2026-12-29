@@ -36,7 +36,7 @@
         "events": "Weddings, engagements and events photographed and filmed by Pixel Events in Batna, Algiers and across Algeria: full galleries and films.",
         "creative": "Logos, brand identities, packaging, menus and social media posts designed by Pixel Creative for brands in Algiers, Batna and across Algeria.",
         "photo": "Product photos, food photography, portraits and videos shot by Pixel Photo Lab in our Algiers and Batna studios.",
-        "dev": "Showcase websites, e-commerce stores, landing pages and mobile apps built by Pixel Development for Algerian businesses.",
+        "dev": "Websites, mobile apps, ERP, POS and digital menus built by Pixel Development for businesses in Algeria, project by project.",
         "enseigne": "Illuminated signs, cut letters, PMMA light boxes and LED neon made and installed by Pixel Enseigne in Batna, Algiers and across Algeria."
       }
     },
@@ -487,6 +487,17 @@
     "number": "Portfolio {number}",
     "cta": "I want a project like this",
     "intro": "The project",
+    "compare": {
+      "eyebrow": "Before and after",
+      "label": "Slide to compare the old website (V1) with the new one (V2)",
+      "before": "Old website: {title}",
+      "after": "New website: {title}"
+    },
+    "results": {
+      "eyebrow": "Results",
+      "title": "What changed, measured.",
+      "measure": "Measure"
+    },
     "screens": {
       "eyebrow": "On every screen",
       "title": "The same care, from desk to pocket."
@@ -502,9 +513,10 @@
     },
     "identity": {
       "eyebrow": "Identity",
-      "title": "Five colours, three typefaces.",
+      "title": "Colours and typefaces.",
       "colors": "Colours",
-      "fonts": "Typefaces"
+      "fonts": "Typefaces",
+      "colorsTitle": "The project’s colours."
     },
     "stack": {
       "eyebrow": "Technology",
@@ -515,9 +527,36 @@
       "title": "A colour for each service."
     },
     "end": {
-      "title": "Your website could be next.",
-      "text": "Describe your business, choose your package and get a free quote.",
-      "back": "See the other websites"
+      "back": "See the other projects",
+      "web": {
+        "title": "Your website could be next.",
+        "text": "Describe your business, choose your package and get a free quote."
+      },
+      "app": {
+        "title": "Your app could be next.",
+        "text": "Describe your idea and get a free quote."
+      },
+      "software": {
+        "title": "Your software could be next.",
+        "text": "Tell us how you work and get a free quote."
+      },
+      "menu": {
+        "title": "And your menu, what would it look like?",
+        "text": "Your logo, your colours, your dishes: your menu won’t look like any other."
+      },
+      "card": {
+        "title": "Your name, in one scan.",
+        "text": "Your digital business card, in your colours."
+      }
+    },
+    "all": "See all {count} projects",
+    "next": "See also",
+    "groups": {
+      "web": "Websites",
+      "app": "Mobile apps",
+      "software": "ERP and point of sale",
+      "menu": "Digital menus",
+      "card": "Digital cards"
     }
   },
   "Portfolio": {
@@ -841,8 +880,7 @@
     "lead": "Websites, online stores, mobile apps, POS systems and business software in Algeria: designed, built and hosted by the same team, in Algiers and Batna.",
     "ctaPrimary": "Quote within 24 h",
     "ctaSecondary": "The offers",
-    "browser": "Client project · Beleghni",
-    "heroAlt": "Beleghni website on desktop, tablet and mobile",
+    "heroAlt": "The Pixel Creative Agency website on an iMac",
     "offers": {
       "eyebrow": "Offers & pricing",
       "title": "Clear prices, from showcase site to ERP.",
@@ -892,21 +930,10 @@
       "crumb": "Quote"
     },
     "work": {
-      "eyebrow": "Live projects",
-      "title": "Already online.",
-      "lead": "Showcase websites, online stores and platforms delivered to our clients, on desktop, tablet and mobile.",
-      "all": "See the full portfolio",
-      "devices": "on desktop, tablet and mobile",
-      "items": {
-        "aladdinar": { "title": "Aladdinar", "kind": "Showcase website · art" },
-        "bamboo": { "title": "Bamboo boxes", "kind": "Online store" },
-        "cosmetics": { "title": "Premium cosmetics", "kind": "Online store" },
-        "industry": { "title": "Industrial equipment", "kind": "Showcase website" },
-        "qhse": { "title": "QHSE & ISO consulting", "kind": "Showcase website" },
-        "ecomPlatform": { "title": "E-commerce platform", "kind": "SaaS platform" },
-        "marketDark": { "title": "Services marketplace", "kind": "Web platform · dark theme" },
-        "marketLight": { "title": "Services marketplace", "kind": "Web platform · light theme" }
-      }
+      "eyebrow": "Projects",
+      "title": "Our recent projects.",
+      "lead": "Websites, apps, software and menus we have built, shown in detail.",
+      "all": "See the full portfolio"
     }
   },
   "Sound": {

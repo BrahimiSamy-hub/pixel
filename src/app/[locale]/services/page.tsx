@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import photoImg from '@/assets/portfolio/Shooting/shooting5.jpg'
 import designImg from '@/assets/portfolio/logo/logo5.jpg'
 import weddingImg from '@/assets/portfolio/wedding/wedding11.jpg'
-import devImg from '@/assets/portfolio/landingPage/ComfortSpaceMockup.jpg'
+import devImg from '@/assets/projects/pixel-site/iphone-app.webp'
 import soundImg from '@/assets/services/audio.png'
 import adsImg from '@/assets/services/publicité.png'
 import tapiniImg from '@/assets/portfolio/carte-visite/carte5.jpg'
@@ -34,7 +34,7 @@ const images: Record<StudioKey, { src: typeof photoImg; alt: (t: Translator) => 
   photo: { src: photoImg, alt: (t) => t('Photo.heroHexAlt') },
   design: { src: designImg, alt: () => 'La Dolce Vita' },
   wedding: { src: weddingImg, alt: (t) => t('Wedding.alts.hands') },
-  dev: { src: devImg, alt: () => 'Comfort Space' },
+  dev: { src: devImg, alt: () => 'Pixel Creative Agency' },
   sound: { src: soundImg, alt: (t) => t('Sound.micAlt') },
   ads: { src: adsImg, alt: (t) => t('Ads.gallery.billboard') },
   tapini: { src: tapiniImg, alt: () => 'Tapini' },

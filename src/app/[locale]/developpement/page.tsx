@@ -1,20 +1,14 @@
 import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import beleghni from '@/assets/portfolio/landingPage/BeleghniMockup.jpg'
-import web1 from '@/assets/portfolio/sam/web/web1.webp'
-import web2 from '@/assets/portfolio/sam/web/web2.webp'
-import web3 from '@/assets/portfolio/sam/web/web3.webp'
-import web4 from '@/assets/portfolio/sam/web/web4.webp'
-import web5 from '@/assets/portfolio/sam/web/web5.webp'
-import web6 from '@/assets/portfolio/sam/web/web6.webp'
-import web7 from '@/assets/portfolio/sam/web/web7.webp'
-import web8 from '@/assets/portfolio/sam/web/web8.webp'
+import hero from '@/assets/projects/pixel-site/imac-portfolio.webp'
 import { Breadcrumbs } from '@/components/ui/breadcrumbs'
 import { ButtonLink } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { HexDot } from '@/components/ui/hex'
 import { JsonLd } from '@/components/ui/json-ld'
 import { Eyebrow, SectionHeader } from '@/components/ui/section-header'
+import { ProjectTiles } from '@/components/projects/project-cards'
+import { projects } from '@/data/projects'
 import { Faq } from '@/components/ui/faq'
 import { CheckList } from '@/components/sections/check-list'
 import type { Locale } from '@/i18n/routing'
@@ -32,17 +26,10 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/developp
 
 const faqKeys = ['price', 'renewal', 'ecommerce', 'pos', 'delay', 'payment', 'seo', 'where'] as const
 
-/** Delivered projects (portfolio, dev / web): captions under `Dev.work.items`. */
-const projects = [
-  { key: 'aladdinar', src: web1 },
-  { key: 'bamboo', src: web2 },
-  { key: 'cosmetics', src: web3 },
-  { key: 'industry', src: web4 },
-  { key: 'qhse', src: web5 },
-  { key: 'ecomPlatform', src: web6 },
-  { key: 'marketDark', src: web7 },
-  { key: 'marketLight', src: web8 },
-] as const
+/** A taste of the case studies; /portfolio/dev has them all. */
+const shown = ['site-pixel-creative-agency', 'erp-azir-parapharm', 'application-wasla', 'caisse-pos', 'menu-digital-kinder-family', 'site-wasla', 'application-pixel', 'menu-digital-la-scene'].flatMap(
+  (slug) => projects.find((p) => p.slug === slug) ?? [],
+)
 
 export default async function DevPage({ params }: PageProps<'/[locale]/developpement'>) {
   await getPriceSheets()
@@ -89,15 +76,7 @@ export default async function DevPage({ params }: PageProps<'/[locale]/developpe
             </div>
           </div>
           <figure className="min-w-0 flex-[1_1_30rem] overflow-hidden rounded-tile border border-line bg-ink-2">
-            <div className="flex items-center gap-3.5 border-b border-line px-4.5 py-3.5" dir="ltr">
-              <span aria-hidden className="flex gap-1.75">
-                <i className="size-2.75 rounded-full bg-red" />
-                <i className="size-2.75 rounded-full bg-yellow" />
-                <i className="size-2.75 rounded-full bg-lime" />
-              </span>
-              <figcaption className="flex-1 rounded-lg bg-ink px-3.5 py-1.5 font-mono text-xs text-mist">{t('browser')}</figcaption>
-            </div>
-            <Image src={beleghni} alt={t('heroAlt')} preload placeholder="blur" sizes="(min-width: 1024px) 620px, 100vw" className="h-auto w-full" />
+            <Image src={hero} alt={t('heroAlt')} preload placeholder="blur" sizes="(min-width: 1024px) 620px, 100vw" className="h-auto w-full" />
           </figure>
         </Container>
       </section>
@@ -148,23 +127,7 @@ export default async function DevPage({ params }: PageProps<'/[locale]/developpe
       <section className="section-y border-y border-line bg-ink-2">
         <Container>
           <SectionHeader index="02" tone="lime" eyebrow={t('work.eyebrow')} title={t('work.title')} aside={t('work.lead')} />
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(15rem,100%),1fr))] gap-5">
-            {projects.map((p) => {
-              const title = t(`work.items.${p.key}.title`)
-              const kind = t(`work.items.${p.key}.kind`)
-              return (
-                <figure key={p.key} className="overflow-hidden rounded-card border border-line bg-ink">
-                  <div className="relative aspect-3/4">
-                    <Image src={p.src} alt={`${title} — ${kind}, ${t('work.devices')}`} fill placeholder="blur" sizes="(min-width: 1360px) 330px, (min-width: 640px) 45vw, 100vw" className="object-cover" />
-                  </div>
-                  <figcaption className="flex flex-col gap-0.5 px-5 py-4 text-[0.9375rem]">
-                    <strong className="font-semibold">{title}</strong>
-                    <span className="text-sm text-mist">{kind}</span>
-                  </figcaption>
-                </figure>
-              )
-            })}
-          </div>
+          <ProjectTiles projects={shown} locale={locale} />
           <div className="mt-10 flex justify-center">
             <ButtonLink href="/portfolio/dev" variant="secondary" size="sm">
               {t('work.all')}

@@ -23,7 +23,7 @@ function TopBar({ contact }: { contact: Contact }) {
             {t('location')} · {t('hours')}
           </span>
           <a href={contact.whatsapp.href} className="flex items-center gap-2 hover:text-white">
-            <WhatsAppIcon size={15} className="text-whatsapp" />
+            <WhatsAppIcon size={15} className="text-orange" />
             WhatsApp <bdi dir="ltr">{contact.whatsapp.display}</bdi>
           </a>
           <a href={`mailto:${contact.email}`} className="hidden items-center gap-2 hover:text-white lg:flex">

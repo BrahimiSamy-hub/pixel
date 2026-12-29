@@ -22,16 +22,25 @@ import macbookSounds from '@/assets/projects/pixel-site/macbook-sounds.webp'
 import type { TechIcon } from '@/components/projects/tech-icons'
 import type { Locale } from '@/i18n/routing'
 import type { PortfolioCategory } from './portfolio'
+import { azirErp, byLaFamille, caissePos, pixelApp, pixelCard, waslaApp, waslaSite } from './projects-dev'
+import { menuProjects } from './projects-menus'
 
-type Text = Record<Locale, string>
+export type Text = Record<Locale, string>
 type Picture = { src: StaticImageData; alt: Text }
+
+/** Kinds of project, in the order of the Pixel Development page. */
+export const projectGroups = ['web', 'app', 'software', 'menu', 'card'] as const
+export type ProjectGroup = (typeof projectGroups)[number]
 
 export type Project = {
   slug: string
   category: PortfolioCategory
+  group: ProjectGroup
   /** Series number, the same as on the Instagram post. */
   number: string
   client: string
+  /** Name on the small cards, when it is not the client's. */
+  label?: string
   year: string
   kind: Text
   title: Text
@@ -41,17 +50,22 @@ export type Project = {
   /** Latin text for the generated share card. */
   shareTitle: string
   cover: Picture
-  /** The delivered work, when it can be opened. Internal paths open in the same tab. */
-  link?: { href: string; label: Text }
+  /** The delivered work, when it can be opened. `plain`: a page outside the three-language site (menu, card). */
+  link?: { href: string; label: Text; plain?: boolean }
   facts: { label: Text; value: Text }[]
-  intro: { title: Text; text: Text; image: Picture }
-  screens: (Picture & { label: Text })[]
-  layers: Record<Locale, { design: StaticImageData; content: StaticImageData; structure: StaticImageData }>
-  figures: { value: string; label: Text }[]
-  colors: { name: string; hex: string }[]
-  fonts: { name: string; sample: string; family: string; use: Text }[]
-  stack: { title: Text; items: { name: string; icon?: TechIcon; benefit: Text }[] }[]
-  gallery: (Picture & { wide?: boolean })[]
+  intro?: { title: Text; text: Text; image: Picture }
+  /** The story, one photo at a time. */
+  chapters?: (Picture & { title: Text; text: Text; points?: Text[] })[]
+  /** A redesign: the same page in the old and the new version (same size), and what was measured. */
+  compares?: { title: Text; text: Text; before: StaticImageData; after: StaticImageData }[]
+  results?: { rows: { label: Text; before: Text; after: Text }[]; note: Text }
+  screens?: (Picture & { label: Text })[]
+  layers?: Record<Locale, { design: StaticImageData; content: StaticImageData; structure: StaticImageData }>
+  figures?: { value: string; label: Text }[]
+  colors?: { name: string; hex: string }[]
+  fonts?: { name: string; sample: string; family: string; use: Text }[]
+  stack?: { title: Text; items: { name: string; icon?: TechIcon; benefit: Text }[] }[]
+  gallery?: (Picture & { wide?: boolean })[]
   /** Where "a project like this one" starts. */
   quoteHref: string
 }
@@ -59,6 +73,7 @@ export type Project = {
 const pixelSite: Project = {
   slug: 'site-pixel-creative-agency',
   category: 'dev',
+  group: 'web',
   number: '001',
   client: 'Pixel Creative Agency',
   year: '2026',
@@ -174,7 +189,10 @@ const pixelSite: Project = {
   quoteHref: '/developpement/devis?offre=vitrine',
 }
 
-export const projects: Project[] = [pixelSite]
+export const projects: Project[] = [pixelSite, byLaFamille, waslaSite, pixelApp, waslaApp, azirErp, caissePos, ...menuProjects, pixelCard]
+
+/** Four for the pages that only show a taste. */
+export const featuredProjects = [pixelSite, azirErp, waslaApp, menuProjects[0]!]
 
 export const projectPath = (project: Project) => `/portfolio/${project.category}/${project.slug}`
 

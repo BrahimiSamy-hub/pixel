@@ -1,9 +1,10 @@
+import { ArrowRight } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
-import { ProjectCards } from '@/components/projects/project-cards'
+import { ProjectGroups, ProjectTiles } from '@/components/projects/project-cards'
 import { PageHero } from '@/components/sections/page-hero'
 import { Container } from '@/components/ui/container'
 import { portfolioCategories, type PortfolioCategory } from '@/data/portfolio'
-import { projects } from '@/data/projects'
+import { featuredProjects, projects } from '@/data/projects'
 import type { Locale } from '@/i18n/routing'
 import { getPortfolio } from '@/lib/content'
 import { Link } from '@/i18n/navigation'
@@ -25,13 +26,14 @@ function interleave<T extends { category: string }>(list: T[]) {
 
 /** Shared by /portfolio and /portfolio/[category]: the category is part of the URL so each view is indexable. */
 export async function PortfolioPage({ category, locale }: { category?: PortfolioCategory; locale: Locale }) {
-  const [t, tNav, portfolioItems] = await Promise.all([getTranslations('Portfolio'), getTranslations('Nav'), getPortfolio(locale)])
+  const [t, tStudy, tNav, portfolioItems] = await Promise.all([getTranslations('Portfolio'), getTranslations('CaseStudy'), getTranslations('Nav'), getPortfolio(locale)])
   const items = category ? portfolioItems.filter((i) => i.category === category) : interleave(portfolioItems)
   const studies = category ? projects.filter((p) => p.category === category) : projects
-  const portfolioCategoriesWithWork = portfolioCategories.filter((c) => portfolioItems.some((i) => i.category === c))
+  const countOf = (c?: PortfolioCategory) => [...portfolioItems, ...projects].filter((i) => !c || i.category === c).length
+  const portfolioCategoriesWithWork = portfolioCategories.filter((c) => countOf(c))
 
-  const chips = [{ key: 'all', href: '/portfolio', label: t('all'), count: portfolioItems.length }].concat(
-    portfolioCategoriesWithWork.map((c) => ({ key: c, href: `/portfolio/${c}`, label: t(`categories.${c}`), count: portfolioItems.filter((i) => i.category === c).length })),
+  const chips = [{ key: 'all', href: '/portfolio', label: t('all'), count: countOf() }].concat(
+    portfolioCategoriesWithWork.map((c) => ({ key: c, href: `/portfolio/${c}`, label: t(`categories.${c}`), count: countOf(c) })),
   )
 
   return (
@@ -40,7 +42,7 @@ export async function PortfolioPage({ category, locale }: { category?: Portfolio
         crumbs={category ? [{ label: tNav('portfolio'), href: '/portfolio' }, { label: t(`categories.${category}`) }] : [{ label: tNav('portfolio') }]}
         eyebrow={t('eyebrow')}
         eyebrowIndex={category ? t(`categories.${category}`) : tNav('portfolio')}
-        title={t('title', { count: items.length })}
+        title={t('title', { count: countOf(category) })}
         accent={t('titleAccent')}
       />
 
@@ -69,8 +71,22 @@ export async function PortfolioPage({ category, locale }: { category?: Portfolio
 
       <section className="pt-10 pb-6">
         <Container>
-          {studies.length ? <ProjectCards projects={studies} locale={locale} /> : null}
-          <PortfolioGrid key={category ?? 'all'} items={items} />
+          {category && studies.length ? <ProjectGroups projects={studies} locale={locale} /> : null}
+          {category ? null : (
+            <section aria-labelledby="case-studies" className="mb-14">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+                <h2 id="case-studies" className="text-h3">
+                  {tStudy('listTitle')}
+                </h2>
+                <Link href="/portfolio/dev" className="flex min-h-11 items-center gap-2.5 font-semibold text-orange">
+                  {tStudy('all', { count: projects.length })}
+                  <ArrowRight size={18} className="flip-rtl" aria-hidden />
+                </Link>
+              </div>
+              <ProjectTiles projects={featuredProjects} locale={locale} />
+            </section>
+          )}
+          {items.length ? <PortfolioGrid key={category ?? 'all'} items={items} /> : null}
         </Container>
       </section>
     </>
