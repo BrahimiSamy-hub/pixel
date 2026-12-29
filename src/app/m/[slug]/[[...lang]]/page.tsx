@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { after } from 'next/server'
 import { MenuPage } from '@/components/menu/menu-page'
@@ -6,7 +7,8 @@ import { menuView } from '@/components/menu/model'
 import { menuDict } from '@/lib/menu-i18n'
 import { menuDescription, menuHref, menuLanguages } from '@/lib/menu-seo'
 import { menuFonts, menuWorlds } from '@/lib/menu-types'
-import { pixelApi } from '@/lib/pixel-api'
+import { pixelApi, visitorIp } from '@/lib/pixel-api'
+import { isRobot } from '@/lib/robots'
 import { getPublicMenu, resolveMenuRequest } from './resolve'
 
 // Always fresh: a new price or a sold-out dish shows immediately, and views are counted.
@@ -67,9 +69,10 @@ export default async function ClientMenuPage({ params, searchParams }: PageProps
   const primary = color(query.primary)
   const accent = color(query.accent)
   // `?demo=1`: the menu shown on the site's own Menu digital page.
-  if (!world && !font && !primary && !accent && !query.demo) {
+  if (!world && !font && !primary && !accent && !query.demo && !isRobot((await headers()).get('user-agent'))) {
+    const clientIp = await visitorIp()
     // Counted after the response is sent so it never slows the page down; a failure is ignored.
-    after(() => pixelApi(`/v1/public/menus/${menu.username}/view`, { method: 'POST', cache: 'no-store' }).catch(() => undefined))
+    after(() => pixelApi(`/v1/public/menus/${menu.username}/view`, { method: 'POST', cache: 'no-store', clientIp }).catch(() => undefined))
   }
   const settings = {
     ...menu.settings,

@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from 'next'
+import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { after } from 'next/server'
 import { CardPage } from '@/components/card/card-page'
 import { cardVars } from '@/components/card/theme-vars'
 import { cardFonts, type CardData, iconColors, iconShapes } from '@/lib/card-types'
-import { pixelApi, pixelApiUrl } from '@/lib/pixel-api'
+import { pixelApi, pixelApiUrl, visitorIp } from '@/lib/pixel-api'
+import { isRobot } from '@/lib/robots'
 import { getPublicCard, resolveCardRequest } from './resolve'
 
 // Always fresh: clients see their edits immediately, and views are counted.
@@ -64,9 +66,10 @@ export default async function ClientCardPage({ params, searchParams }: PageProps
 
   // Counted after the response is sent so it never slows the page down; a failure is ignored.
   // The dashboard's preview is not a visit.
-  if (!query.preview) after(() =>
-    pixelApi(`/v1/public/cards/${page.username}/view`, { method: 'POST', cache: 'no-store' }).catch(() => undefined),
-  )
+  if (!query.preview && !isRobot((await headers()).get('user-agent'))) {
+    const clientIp = await visitorIp()
+    after(() => pixelApi(`/v1/public/cards/${page.username}/view`, { method: 'POST', cache: 'no-store', clientIp }).catch(() => undefined))
+  }
 
   return (
     <CardPage

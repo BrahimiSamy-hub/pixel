@@ -1,7 +1,7 @@
 import { after } from 'next/server'
 import { pixelApi, visitorIp } from '@/lib/pixel-api'
+import { isRobot } from '@/lib/robots'
 
-const BOTS = /bot|crawl|spider|slurp|lighthouse|pagespeed|headless|preview|facebookexternalhit|whatsapp\/|curl|wget|python|axios|monitor/i
 const MAX_BYTES = 4000
 
 /**
@@ -14,7 +14,7 @@ export async function POST(request: Request) {
   const origin = request.headers.get('origin')
   // Only pages of this site.
   if (!origin || !URL.canParse(origin) || new URL(origin).host !== host) return done
-  if (BOTS.test(request.headers.get('user-agent') ?? 'bot')) return done
+  if (isRobot(request.headers.get('user-agent'))) return done
 
   const text = await request.text()
   if (text.length > MAX_BYTES) return done
