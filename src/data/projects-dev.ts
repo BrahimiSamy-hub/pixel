@@ -14,6 +14,11 @@ import posChef from '@/assets/projects/caisse-pos/straight-to-the-chef.webp'
 import posCover from '@/assets/projects/caisse-pos/cover.webp'
 import posOffline from '@/assets/projects/caisse-pos/no-internet-no-stress.webp'
 import posTaps from '@/assets/projects/caisse-pos/three-taps.webp'
+import faimezCatalogue from '@/assets/projects/faimez/catalogue.webp'
+import faimezColors from '@/assets/projects/faimez/eight-colors.webp'
+import faimezCover from '@/assets/projects/faimez/cover.webp'
+import faimezFilters from '@/assets/projects/faimez/filters.webp'
+import faimezPhones from '@/assets/projects/faimez/phones.webp'
 import appCover from '@/assets/projects/pixel-app/cover.webp'
 import appHand from '@/assets/projects/pixel-app/hand-home.webp'
 import appScan from '@/assets/projects/pixel-app/qr-scan.webp'
@@ -46,6 +51,82 @@ const easyToExtend = l('Facile à faire évoluer', 'Easy to extend', 'سهل ا�
 const reactNative = l('Une seule app, pour iPhone et Android', 'One app for iPhone and Android', 'تطبيق واحد لـ iPhone وAndroid')
 const faster = l('Des nouveautés plus vite', 'New features sooner', 'ميزات جديدة بسرعة أكبر')
 const smooth = l('Des gestes et des animations fluides', 'Smooth gestures and animations', 'إيماءات وحركات سلسة')
+
+export const faimezSite: Project = {
+  slug: 'site-faimez',
+  category: 'dev',
+  group: 'web',
+  number: '020',
+  client: 'Faimez',
+  year: '2026',
+  kind: l('Site web', 'Website', 'موقع ويب'),
+  title: l('Un coffre-fort,', 'One safe,', 'خزنة واحدة،'),
+  accent: l('huit couleurs.', 'eight colours.', 'ثمانية ألوان.'),
+  lead: l('Faimez propose des coffres-forts et des portes blindées à Batna. Son site aide à choisir le bon modèle avant de se déplacer.', 'Faimez offers safes and armoured doors in Batna. Its website helps people choose the right model before they visit.', 'تقدّم Faimez الخزائن الحديدية والأبواب المصفّحة في باتنة. يساعد موقعها على اختيار الطراز المناسب قبل التنقّل.'),
+  meta: {
+    title: l('Site web Faimez : coffres-forts à Batna', 'Faimez website: safes in Batna, Algeria', 'موقع Faimez: خزائن حديدية في باتنة'),
+    description: l(
+      'Le site que Pixel a créé pour Faimez : un catalogue de 55 modèles de coffres-forts, huit couleurs à essayer à l’écran et une demande de devis, en trois langues.',
+      'The website Pixel built for Faimez: a catalogue of 55 safe models, eight colours to try on screen and a quote request, in three languages.',
+      'الموقع الذي أنجزته Pixel لـ Faimez: كتالوج من 55 طرازًا من الخزائن، وثمانية ألوان للتجربة على الشاشة، وطلب عرض سعر، بثلاث لغات.',
+    ),
+  },
+  shareTitle: 'Faimez website',
+  cover: { src: faimezCover, alt: l('Le site Faimez sur un MacBook et un iPhone, à côté de deux clés en laiton', 'The Faimez website on a MacBook and an iPhone, next to two brass keys', 'موقع Faimez على MacBook وiPhone بجانب مفتاحين نحاسيين') },
+  link: { href: 'https://faimez-drvm.vercel.app', label: l('Visiter le site', 'Visit the website', 'زيارة الموقع') },
+  facts: [client('Faimez'), mission('Design et développement', 'Design and development', 'التصميم والتطوير'), languages, year],
+  chapters: [
+    {
+      src: faimezCatalogue,
+      alt: l('Le catalogue Faimez sur un MacBook', 'The Faimez catalogue on a MacBook', 'كتالوج Faimez على MacBook'),
+      title: l('Choisir avant de se déplacer.', 'Choose before you visit.', 'اختر قبل أن تتنقّل.'),
+      text: l('Du coffre de bureau à la chambre forte, chaque gamme a sa page, avec ses dimensions et son poids.', 'From the office safe to the strongroom, each range has its own page, with its dimensions and weight.', 'من خزنة المكتب إلى الغرفة المحصّنة، لكل تشكيلة صفحتها مع الأبعاد والوزن.'),
+    },
+    {
+      src: faimezColors,
+      alt: l('Le même coffre-fort en blanc, gris clair, gris foncé, noir, rouge, bleu clair, bleu nuit et brun', 'The same safe in white, light grey, dark grey, black, red, light blue, midnight blue and brown', 'الخزنة نفسها بالأبيض والرمادي الفاتح والرمادي الداكن والأسود والأحمر والأزرق الفاتح والأزرق الليلي والبني'),
+      title: l('Touchez une couleur, le coffre change.', 'Tap a colour, the safe changes.', 'المس لونًا فتتغيّر الخزنة.'),
+      text: l('Pas besoin d’imaginer : la photo prend aussitôt la teinte choisie.', 'No need to imagine it: the photo takes the chosen colour straight away.', 'لا حاجة إلى التخيّل: تأخذ الصورة اللون المختار فورًا.'),
+      points: [
+        l('Huit couleurs, et d’autres sur demande', 'Eight colours, and others on request', 'ثمانية ألوان، وأخرى عند الطلب'),
+        l('Le coffre fermé, ouvert ou de côté', 'The safe closed, open or from the side', 'الخزنة مغلقة أو مفتوحة أو من الجانب'),
+        l('Une demande de devis qui part avec le bon modèle', 'A quote request that carries the right model', 'طلب عرض سعر يصل مع الطراز الصحيح'),
+      ],
+    },
+    {
+      src: faimezFilters,
+      alt: l('Les filtres et les gammes du catalogue Faimez', 'The filters and ranges of the Faimez catalogue', 'مرشّحات وتشكيلات كتالوج Faimez'),
+      title: l('55 modèles, sans s’y perdre.', '55 models, without getting lost.', '55 طرازًا دون أن تضيع بينها.'),
+      text: l('Le visiteur filtre par catégorie, par gamme ou par hauteur, ou tape directement le nom du modèle.', 'Visitors filter by category, range or height, or simply type the model name.', 'يرشّح الزائر حسب الفئة أو التشكيلة أو الارتفاع، أو يكتب اسم الطراز مباشرة.'),
+    },
+    {
+      src: faimezPhones,
+      alt: l('Trois pages du site Faimez sur iPhone, dont une en arabe', 'Three pages of the Faimez website on iPhone, one of them in Arabic', 'ثلاث صفحات من موقع Faimez على iPhone، إحداها بالعربية'),
+      title: l('Tout le catalogue dans la poche.', 'The whole catalogue in your pocket.', 'الكتالوج كاملًا في جيبك.'),
+      text: l('Les mêmes modèles et les mêmes informations, en français, en anglais et en arabe.', 'The same models and the same information, in French, English and Arabic.', 'الطرازات نفسها والمعلومات نفسها، بالفرنسية والإنجليزية والعربية.'),
+      points: [l('Rendez-vous et WhatsApp toujours à portée du pouce', 'Appointments and WhatsApp always within thumb’s reach', 'حجز موعد وواتساب دائمًا في متناول الإبهام')],
+    },
+  ],
+  colors: [
+    { name: 'Bronze', hex: '#8A6119' },
+    { name: 'Encre', hex: '#141414' },
+    { name: 'Coquille', hex: '#EDEBE6' },
+    { name: 'Acier', hex: '#DCDCD8' },
+    { name: 'Blanc', hex: '#FFFFFF' },
+  ],
+  stack: [
+    {
+      title: visible,
+      items: [
+        { name: 'Next.js 16', icon: 'nextjs', benefit: l('S’ouvre vite', 'Opens fast', 'يفتح بسرعة') },
+        { name: 'React 19', icon: 'react', benefit: l('Fluide à utiliser', 'Smooth to use', 'سلس في الاستعمال') },
+        { name: 'Tailwind CSS 4', icon: 'tailwind', benefit: l('Beau sur tous les écrans', 'Looks good on every screen', 'جميل على كل الشاشات') },
+        { name: 'TypeScript', icon: 'typescript', benefit: easyToExtend },
+      ],
+    },
+  ],
+  quoteHref: '/developpement/devis?offre=vitrine',
+}
 
 export const byLaFamille: Project = {
   slug: 'refonte-bylafamille',

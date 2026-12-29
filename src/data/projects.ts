@@ -22,7 +22,7 @@ import macbookSounds from '@/assets/projects/pixel-site/macbook-sounds.webp'
 import type { TechIcon } from '@/components/projects/tech-icons'
 import type { Locale } from '@/i18n/routing'
 import type { PortfolioCategory } from './portfolio'
-import { azirErp, byLaFamille, caissePos, pixelApp, pixelCard, waslaApp, waslaSite } from './projects-dev'
+import { azirErp, byLaFamille, caissePos, faimezSite, pixelApp, pixelCard, waslaApp, waslaSite } from './projects-dev'
 import { menuProjects } from './projects-menus'
 
 export type Text = Record<Locale, string>
@@ -112,9 +112,9 @@ const pixelSite: Project = {
   intro: {
     title: { fr: 'Tout Pixel, au même endroit.', en: 'All of Pixel, in one place.', ar: 'كل Pixel في مكان واحد.' },
     text: {
-      fr: 'Nous avons traité notre site comme un projet client. Chaque service a sa couleur et sa page, mais on reconnaît Pixel partout. Le visiteur découvre notre travail, calcule son prix, commande dans la boutique ou nous écrit, sans jamais changer de site.',
-      en: 'We treated our own site like a client project. Each service has its colour and its page, yet it always feels like Pixel. Visitors can see our work, estimate a price, order from the shop or write to us without ever leaving the site.',
-      ar: 'تعاملنا مع موقعنا كما نتعامل مع مشروع عميل. لكل خدمة لونها وصفحتها، ومع ذلك تبقى هوية Pixel واضحة في كل مكان. يكتشف الزائر أعمالنا، ويحسب السعر، ويطلب من المتجر أو يراسلنا، دون مغادرة الموقع.',
+      fr: 'Nous avons traité notre site comme un projet client. Chaque service a sa couleur et sa page, mais on reconnaît Pixel partout. Le visiteur découvre notre travail, demande un devis, commande dans la boutique ou nous écrit, sans jamais changer de site.',
+      en: 'We treated our own site like a client project. Each service has its colour and its page, yet it always feels like Pixel. Visitors can see our work, ask for a quote, order from the shop or write to us without ever leaving the site.',
+      ar: 'تعاملنا مع موقعنا كما نتعامل مع مشروع عميل. لكل خدمة لونها وصفحتها، ومع ذلك تبقى هوية Pixel واضحة في كل مكان. يكتشف الزائر أعمالنا، ويطلب عرض سعر، ويشتري من المتجر أو يراسلنا، دون مغادرة الموقع.',
     },
     image: {
       src: macbookShop,
@@ -189,7 +189,7 @@ const pixelSite: Project = {
   quoteHref: '/developpement/devis?offre=vitrine',
 }
 
-export const projects: Project[] = [pixelSite, byLaFamille, waslaSite, pixelApp, waslaApp, azirErp, caissePos, ...menuProjects, pixelCard]
+export const projects: Project[] = [pixelSite, byLaFamille, faimezSite, waslaSite, pixelApp, waslaApp, azirErp, caissePos, ...menuProjects, pixelCard]
 
 /** Four for the pages that only show a taste. */
 export const featuredProjects = [pixelSite, azirErp, waslaApp, menuProjects[0]!]
