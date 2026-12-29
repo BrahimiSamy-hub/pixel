@@ -135,11 +135,6 @@
     "close": "إغلاق",
     "starsLabel": "{count} نجوم من 5"
   },
-  "LocaleNames": {
-    "fr": "Français",
-    "en": "English",
-    "ar": "العربية"
-  },
   "Nav": {
     "main": "القائمة الرئيسية",
     "home": "الرئيسية",

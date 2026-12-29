@@ -6,7 +6,6 @@ import { ButtonLink } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
 import { site } from '@/lib/site'
 import { CartButton } from './cart-button'
-import { LocaleSwitcher } from './locale-switcher'
 import { MobileMenu } from './mobile-menu'
 import { NavLinks } from './nav-links'
 import { HeaderLogo } from './route-theme'
@@ -41,8 +40,6 @@ function TopBar({ contact }: { contact: Contact }) {
           <a href={site.socials.facebook.href} aria-label="Facebook" className="hover:text-white" target="_blank" rel="noopener noreferrer">
             <FacebookIcon size={16} />
           </a>
-          <span aria-hidden className="h-4 w-px bg-line-strong" />
-          <LocaleSwitcher />
         </div>
       </div>
     </div>

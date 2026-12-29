@@ -29,7 +29,7 @@ const barlow = Barlow_Condensed({ subsets: ['latin'], weight: ['500', '600', '70
 const readex = Readex_Pro({ subsets: ['arabic', 'latin'], variable: '--font-readex', display: 'swap', preload: false })
 
 /** Only these namespaces are serialised to the browser for client components. */
-const clientNamespaces = ['Common', 'Nav', 'LocaleNames', 'Cookie', 'Portfolio', 'Contact', 'Shop', 'Product', 'Checkout', 'Wedding', 'Ads', 'AppBar'] as const
+const clientNamespaces = ['Common', 'Nav', 'Cookie', 'Portfolio', 'Contact', 'Shop', 'Product', 'Checkout', 'Wedding', 'Ads', 'AppBar'] as const
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))

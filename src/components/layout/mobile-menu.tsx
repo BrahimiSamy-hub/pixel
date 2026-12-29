@@ -3,10 +3,11 @@
 import { Menu, X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef } from 'react'
+import logo from '@/assets/brand/pixel-lockup-dark.svg'
 import { ButtonLink } from '@/components/ui/button'
 import { usePathname } from '@/i18n/navigation'
-import { LocaleSwitcher } from './locale-switcher'
 import { NavLinks } from './nav-links'
+import { HeaderLogo } from './route-theme'
 import { useContact } from '@/components/providers/contact-provider'
 
 /** Full-screen menu built on <dialog>: focus trap, Esc to close and inert background for free. */
@@ -39,7 +40,7 @@ export function MobileMenu() {
         className="m-0 h-dvh max-h-none w-full max-w-none bg-ink p-0 text-white backdrop:bg-ink/80 open:flex open:flex-col"
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-4 sm:px-10">
-          <LocaleSwitcher />
+          <HeaderLogo pixel={logo} />
           <button
             type="button"
             onClick={close}

@@ -135,11 +135,6 @@
     "close": "Fermer",
     "starsLabel": "{count} étoiles sur 5"
   },
-  "LocaleNames": {
-    "fr": "Français",
-    "en": "English",
-    "ar": "العربية"
-  },
   "Nav": {
     "main": "Navigation principale",
     "home": "Accueil",

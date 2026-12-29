@@ -13,6 +13,7 @@ import { site } from '@/lib/site'
 import { studioList } from '@/lib/studios'
 import { OpenCartLink } from './cart-button'
 import { CookieSettingsButton } from './cookie-consent'
+import { LocaleSwitcher } from './locale-switcher'
 import { RouteLogo } from './route-theme'
 import type { Contact } from '@/lib/contact'
 
@@ -127,6 +128,7 @@ export function Footer({ contact }: { contact: Contact }) {
                 </li>
               ))}
             </ul>
+            <LocaleSwitcher />
           </div>
 
           <nav aria-labelledby="footer-studios" className="flex-[1_1_11rem]">
@@ -187,7 +189,7 @@ export function Footer({ contact }: { contact: Contact }) {
 
           <div className="flex flex-[1.3_1_14rem] flex-col gap-3 text-[0.9375rem] text-lavender">
             <FooterHeading>{t('contact')}</FooterHeading>
-            <a href={contact.phone.href} className="text-[1.375rem] font-extrabold tracking-[-0.02em] text-white [font-stretch:112%]" dir="ltr">
+            <a href={contact.phone.href} className="self-start text-[1.375rem] font-extrabold tracking-[-0.02em] text-white [font-stretch:112%]" dir="ltr">
               {contact.phone.display}
             </a>
             <a href={`mailto:${contact.email}`} className="hover:text-white">
