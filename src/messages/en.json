@@ -146,10 +146,22 @@
     "services": "Services",
     "sell": "Sell more",
     "solutions": {
-      "menu": { "title": "Digital menu", "text": "Your menu on every phone, by QR code" },
-      "pos": { "title": "POS system", "text": "The till for restaurants" },
-      "card": { "title": "Digital business card", "text": "Your contacts in one scan or tap" },
-      "qr": { "title": "Free QR code", "text": "Make yours, with your logo" }
+      "menu": {
+        "title": "Digital menu",
+        "text": "Your menu on every phone, by QR code"
+      },
+      "pos": {
+        "title": "POS system",
+        "text": "The till for restaurants"
+      },
+      "card": {
+        "title": "Digital business card",
+        "text": "Your contacts in one scan or tap"
+      },
+      "qr": {
+        "title": "Free QR code",
+        "text": "Make yours, with your logo"
+      }
     },
     "portfolio": "Portfolio",
     "shop": "Shop",
@@ -254,11 +266,26 @@
   },
   "Timeline": {
     "ongoing": "in progress",
-    "y2018": { "title": "Founded", "text": "Pixel Creative Agency opens its doors in Batna." },
-    "y2021": { "title": "Photo & video studio", "text": "A fully equipped studio for product shoots, portraits and video productions." },
-    "y2023": { "title": "Online shop", "text": "Posters, games and neon to order directly on the website." },
-    "y2024": { "title": "Regional expansion", "text": "Local partnerships and nationwide delivery." },
-    "y2025": { "title": "Mobile app", "text": "Track your orders and work with the team in real time." }
+    "y2018": {
+      "title": "Founded",
+      "text": "Pixel Creative Agency opens its doors in Batna."
+    },
+    "y2021": {
+      "title": "Photo & video studio",
+      "text": "A fully equipped studio for product shoots, portraits and video productions."
+    },
+    "y2023": {
+      "title": "Online shop",
+      "text": "Posters, games and neon to order directly on the website."
+    },
+    "y2024": {
+      "title": "Regional expansion",
+      "text": "Local partnerships and nationwide delivery."
+    },
+    "y2025": {
+      "title": "Mobile app",
+      "text": "Track your orders and work with the team in real time."
+    }
   },
   "Reviews": {
     "source": "Google review"
@@ -328,10 +355,22 @@
     "process": {
       "eyebrow": "Method",
       "title": "Four steps, no surprises.",
-      "listen": { "title": "Listen", "text": "Tell us about your project, your timeline and your budget. Free quote within 24 hours." },
-      "concept": { "title": "Concept", "text": "Moodboard, mock-ups, art direction: we sign off together before producing anything." },
-      "production": { "title": "Production", "text": "Shoot, design, development or print — it all happens in our Algiers and Batna studios." },
-      "delivery": { "title": "Delivery", "text": "HD files, a live website or printed media delivered anywhere in Algeria." }
+      "listen": {
+        "title": "Listen",
+        "text": "Tell us about your project, your timeline and your budget. Free quote within 24 hours."
+      },
+      "concept": {
+        "title": "Concept",
+        "text": "Moodboard, mock-ups, art direction: we sign off together before producing anything."
+      },
+      "production": {
+        "title": "Production",
+        "text": "Shoot, design, development or print — it all happens in our Algiers and Batna studios."
+      },
+      "delivery": {
+        "title": "Delivery",
+        "text": "HD files, a live website or printed media delivered anywhere in Algeria."
+      }
     },
     "story": {
       "eyebrow": "Our story",
@@ -397,23 +436,48 @@
     "hostingIncluded": "1 year of hosting included",
     "photo": {
       "lead": "Striking images that captivate your audience and strengthen your brand message — in our Batna studio or on location.",
-      "features": ["Portrait & artistic shoots", "Product / commercial shoots", "Commercials, music videos, reels", "Social media management"]
+      "features": [
+        "Portrait & artistic shoots",
+        "Product / commercial shoots",
+        "Commercials, music videos, reels",
+        "Social media management"
+      ]
     },
     "design": {
       "lead": "Our designers bring your concepts to life: a consistent identity, from the logo to the shop window.",
-      "features": ["Logo & brand identity", "Packaging & labels", "Flyers, menus, business cards", "Social media package"]
+      "features": [
+        "Logo & brand identity",
+        "Packaging & labels",
+        "Flyers, menus, business cards",
+        "Social media package"
+      ]
     },
     "wedding": {
       "lead": "Six packages, from essential coverage to a 6K short film — with photobook, frames and drone.",
-      "features": ["2 to 6 photographers", "FHD, 4K or 6K video editing", "Bride & groom preparation", "Photobook & 60×40 frames"]
+      "features": [
+        "2 to 6 photographers",
+        "FHD, 4K or 6K video editing",
+        "Bride & groom preparation",
+        "Photobook & 60×40 frames"
+      ]
     },
     "dev": {
       "lead": "Fast, responsive websites and apps designed for the Algerian market.",
-      "features": ["Business website & landing page", "Online store", "Mobile app & PWA", "API & backend"]
+      "features": [
+        "Business website & landing page",
+        "Online store",
+        "Mobile app & PWA",
+        "API & backend"
+      ]
     },
     "sound": {
       "lead": "Custom voices, effects and music to give your productions a sound identity.",
-      "features": ["Custom sound effects", "Male or female voice-over", "Original composition", "Mixing & mastering included"]
+      "features": [
+        "Custom sound effects",
+        "Male or female voice-over",
+        "Original composition",
+        "Mixing & mastering included"
+      ]
     },
     "tapini": {
       "lead": "NFC business cards, Google review cards, connected menus and stickers: one tap of a phone is enough.",
@@ -426,7 +490,12 @@
     },
     "ads": {
       "lead": "Signs, event displays and prints with outstanding results.",
-      "features": ["LED neon & light boxes", "PVC banners, roll-ups, flags", "Alucobond, dilphane, MDF", "Textile printing & bags"]
+      "features": [
+        "LED neon & light boxes",
+        "PVC banners, roll-ups, flags",
+        "Alucobond, dilphane, MDF",
+        "Textile printing & bags"
+      ]
     }
   },
   "About": {
@@ -443,9 +512,18 @@
     "values": {
       "eyebrow": "What guides us",
       "title": "Three commitments.",
-      "quality": { "title": "Quality first", "text": "Excellence in every detail we deliver — from the HD file to the installed neon sign." },
-      "support": { "title": "24/7 support", "text": "Always there when you need us most, before and after delivery." },
-      "proximity": { "title": "Close to you", "text": "Two studios, in Algiers and Batna, to serve you better, and active across Algeria." }
+      "quality": {
+        "title": "Quality first",
+        "text": "Excellence in every detail we deliver — from the HD file to the installed neon sign."
+      },
+      "support": {
+        "title": "24/7 support",
+        "text": "Always there when you need us most, before and after delivery."
+      },
+      "proximity": {
+        "title": "Close to you",
+        "text": "Two studios, in Algiers and Batna, to serve you better, and active across Algeria."
+      }
     },
     "timeline": {
       "eyebrow": "Milestones",
@@ -694,22 +772,46 @@
     "photo": {
       "title": "Photo",
       "text": "We're here for your professional shoots, in the studio or outdoors.",
-      "features": ["Portrait", "Professional shoot", "Artistic shoot", "Product / commercial shoot", "Photo editing and restoration"]
+      "features": [
+        "Portrait",
+        "Professional shoot",
+        "Artistic shoot",
+        "Product / commercial shoot",
+        "Photo editing and restoration"
+      ]
     },
     "video": {
       "title": "Video",
       "text": "Striking images that captivate your audience and strengthen your brand message.",
-      "features": ["Commercials", "Music video / teaser", "Short film & documentary", "Reels & video editing", "Interview / podcast"]
+      "features": [
+        "Commercials",
+        "Music video / teaser",
+        "Short film & documentary",
+        "Reels & video editing",
+        "Interview / podcast"
+      ]
     },
     "social": {
       "title": "Social media package",
       "text": "A strong, engaging presence on every platform to grow your visibility.",
-      "features": ["Content creation (photo & video)", "Facebook, Instagram, TikTok management", "Monthly editorial strategy", "Scheduling and publishing", "Monthly performance report"],
+      "features": [
+        "Content creation (photo & video)",
+        "Facebook, Instagram, TikTok management",
+        "Monthly editorial strategy",
+        "Scheduling and publishing",
+        "Monthly performance report"
+      ],
       "cta": "Start my package"
     },
     "gallery": {
       "title": "Fresh from the studio.",
-      "tags": ["Portrait", "Product", "Food", "Fashion", "Kids"]
+      "tags": [
+        "Portrait",
+        "Product",
+        "Food",
+        "Fashion",
+        "Kids"
+      ]
     },
     "faq": {
       "eyebrow": "FAQ",
@@ -737,7 +839,19 @@
     "deliverables": {
       "eyebrow": "What we design",
       "title": "Eleven media, one signature.",
-      "items": ["Logo & brand identity", "Packaging", "Social media posts", "Business cards, flyers, leaflets", "Invitations, medical cards, calendars", "Menus", "Photo books", "Stickers", "Banners & flags", "Posters, canvases, frames", "Shop-window graphics"]
+      "items": [
+        "Logo & brand identity",
+        "Packaging",
+        "Social media posts",
+        "Business cards, flyers, leaflets",
+        "Invitations, medical cards, calendars",
+        "Menus",
+        "Photo books",
+        "Stickers",
+        "Banners & flags",
+        "Posters, canvases, frames",
+        "Shop-window graphics"
+      ]
     },
     "pricing": {
       "eyebrow": "Prices",
@@ -950,24 +1064,41 @@
       "tag": "01 / SFX",
       "title": "Sound effect",
       "text": "High-quality effects that add an immersive dimension to your audiovisual productions.",
-      "features": ["Custom sound effects", "High-quality WAV / MP3", "Fast delivery"]
+      "features": [
+        "Custom sound effects",
+        "High-quality WAV / MP3",
+        "Fast delivery"
+      ]
     },
     "voice": {
       "tag": "02 / VOICE",
       "title": "Voice-over",
       "text": "Our talented voices deliver your message with clarity and impact.",
-      "features": ["Male or female voice", "Professional studio recording", "Editing and mixing included"]
+      "features": [
+        "Male or female voice",
+        "Professional studio recording",
+        "Editing and mixing included"
+      ]
     },
     "music": {
       "tag": "03 / MUSIC",
       "title": "Original music production",
       "text": "A creative, collaborative approach to music made for your needs.",
-      "features": ["Original composition", "Full arrangements", "Mixing and mastering included"]
+      "features": [
+        "Original composition",
+        "Full arrangements",
+        "Mixing and mastering included"
+      ]
     },
     "uses": {
       "eyebrow": "What for?",
       "title": "The sound people recognise before they see the logo.",
-      "items": ["Radio & TV commercials", "Brand jingles", "Reels & social videos", "Podcasts & interviews"]
+      "items": [
+        "Radio & TV commercials",
+        "Brand jingles",
+        "Reels & social videos",
+        "Podcasts & interviews"
+      ]
     },
     "micAlt": "Studio microphone",
     "faq": {
@@ -1007,12 +1138,29 @@
       "print": {
         "title": "Printing",
         "text": "Prints with outstanding results, from small to large format.",
-        "items": ["Packaging", "Business cards, flyers, leaflets", "Invitations, medical cards, calendars", "Menus", "Photo books", "Stickers", "Banners, flags", "Posters, canvases, frames", "Shop-window graphics"]
+        "items": [
+          "Packaging",
+          "Business cards, flyers, leaflets",
+          "Invitations, medical cards, calendars",
+          "Menus",
+          "Photo books",
+          "Stickers",
+          "Banners, flags",
+          "Posters, canvases, frames",
+          "Shop-window graphics"
+        ]
       },
       "works": {
         "title": "Advertising works",
         "text": "Signs, event displays, signage: our team delivers your projects with expertise.",
-        "items": ["Stickers, PVC banners, canvas", "Alucobond, dilphane, melamine, MDF", "T-shirt, cap and apron printing", "Plastic & kraft shopping bags", "Light boxes", "Indoor / outdoor LED neon"]
+        "items": [
+          "Stickers, PVC banners, canvas",
+          "Alucobond, dilphane, melamine, MDF",
+          "T-shirt, cap and apron printing",
+          "Plastic & kraft shopping bags",
+          "Light boxes",
+          "Indoor / outdoor LED neon"
+        ]
       }
     },
     "gallery": {
@@ -1085,9 +1233,18 @@
       "neons": "Your text, your logo, your colours: every LED neon is made to order."
     },
     "perks": {
-      "delivery": { "title": "2-day delivery", "text": "Pick-up point or home, anywhere in Algeria" },
-      "cod": { "title": "Cash on delivery", "text": "Pay when you receive it" },
-      "support": { "title": "24/7 support", "text": "A dedicated team at every step" }
+      "delivery": {
+        "title": "2-day delivery",
+        "text": "Pick-up point or home, anywhere in Algeria"
+      },
+      "cod": {
+        "title": "Cash on delivery",
+        "text": "Pay when you receive it"
+      },
+      "support": {
+        "title": "24/7 support",
+        "text": "A dedicated team at every step"
+      }
     },
     "allProducts": "All products",
     "all": "All",
@@ -1163,8 +1320,14 @@
     },
     "method": {
       "legend": "Delivery method",
-      "desk": { "label": "Pick-up point", "text": "Collect from the courier's office" },
-      "home": { "label": "Home", "text": "Delivered to your door" }
+      "desk": {
+        "label": "Pick-up point",
+        "text": "Collect from the courier's office"
+      },
+      "home": {
+        "label": "Home",
+        "text": "Delivered to your door"
+      }
     },
     "cod": {
       "title": "Cash on delivery",
@@ -1220,7 +1383,13 @@
     "instagram": {
       "eyebrow": "Behind the scenes",
       "title": "Our latest shoots, live on Instagram."
-    }
+    },
+    "answer": "In short",
+    "by": "By {name}",
+    "updated": "Updated on {date}",
+    "contents": "In this article",
+    "sources": "Sources",
+    "author": "The author"
   },
   "Testimonials": {
     "eyebrow": "Client stories",
@@ -1254,9 +1423,18 @@
     },
     "whyTitle": "Why choose Pixel for your project in {city}?",
     "why": {
-      "local": { "title": "Local experience", "text": "We know the Algerian market and what clients expect in {city} and across Algeria." },
-      "team": { "title": "Creative team", "text": "A professional photo studio, experienced developers and designers at your service." },
-      "quote": { "title": "Fast quote", "text": "A reply within 24 hours, with a free, tailored quote for your budget." }
+      "local": {
+        "title": "Local experience",
+        "text": "We know the Algerian market and what clients expect in {city} and across Algeria."
+      },
+      "team": {
+        "title": "Creative team",
+        "text": "A professional photo studio, experienced developers and designers at your service."
+      },
+      "quote": {
+        "title": "Fast quote",
+        "text": "A reply within 24 hours, with a free, tailored quote for your budget."
+      }
     },
     "names": {
       "batna": "Batna",
@@ -1473,12 +1651,22 @@
       "collected": {
         "title": "Data we collect",
         "text": "We collect the information you give us directly through our contact forms or when you place an order:",
-        "items": ["First and last name", "Email address", "Phone number", "Details of your project or order", "With a request: the page it was sent from and, unless you refused statistics, the site that brought you here"]
+        "items": [
+          "First and last name",
+          "Email address",
+          "Phone number",
+          "Details of your project or order",
+          "With a request: the page it was sent from and, unless you refused statistics, the site that brought you here"
+        ]
       },
       "usage": {
         "title": "How we use data",
         "text": "Your data is used exclusively to:",
-        "items": ["Reply to your quote or information requests", "Manage your orders and the delivery of our services", "Improve our services and your experience on our website"]
+        "items": [
+          "Reply to your quote or information requests",
+          "Manage your orders and the delivery of our services",
+          "Improve our services and your experience on our website"
+        ]
       },
       "stats": {
         "title": "Visit statistics",
@@ -1521,17 +1709,39 @@
     "eyebrow": "Card game · Pixel shop",
     "title": "The Werewolves of Millers Hollow",
     "boxAlt": "Box of The Werewolves of Millers Hollow card game",
-    "chips": ["50 waterproof cards", "38 different roles", "One narrator + your friends"],
+    "chips": [
+      "50 waterproof cards",
+      "38 different roles",
+      "One narrator + your friends"
+    ],
     "readRules": "Read the rules",
     "rules": {
       "eyebrow": "How to play",
       "title": "One night, one day, one vote.",
-      "setup": { "title": "Setup", "text": "A narrator, who doesn't play, deals one random card to each player. Everyone secretly discovers their identity: villager or werewolf." },
-      "night": { "title": "Night", "text": "Everyone closes their eyes. The werewolves wake up and silently point at their victim together. Special roles then use their powers." },
-      "day": { "title": "Day", "text": "The village wakes up and the narrator reveals the victims. Debate: villagers hunt for the wolves, who try to deflect suspicion." },
-      "vote": { "title": "Vote", "text": "Everyone points at a suspect. The player chosen by the majority is eliminated and their identity revealed. Night falls again." },
-      "mayor": { "title": "The mayor", "text": "Elected on the first day — even a wolf can run. Their vote counts twice. When eliminated, they name a successor with their last breath." },
-      "end": { "title": "End of the game", "text": "The game ends when only villagers… or only werewolves remain." }
+      "setup": {
+        "title": "Setup",
+        "text": "A narrator, who doesn't play, deals one random card to each player. Everyone secretly discovers their identity: villager or werewolf."
+      },
+      "night": {
+        "title": "Night",
+        "text": "Everyone closes their eyes. The werewolves wake up and silently point at their victim together. Special roles then use their powers."
+      },
+      "day": {
+        "title": "Day",
+        "text": "The village wakes up and the narrator reveals the victims. Debate: villagers hunt for the wolves, who try to deflect suspicion."
+      },
+      "vote": {
+        "title": "Vote",
+        "text": "Everyone points at a suspect. The player chosen by the majority is eliminated and their identity revealed. Night falls again."
+      },
+      "mayor": {
+        "title": "The mayor",
+        "text": "Elected on the first day — even a wolf can run. Their vote counts twice. When eliminated, they name a successor with their last breath."
+      },
+      "end": {
+        "title": "End of the game",
+        "text": "The game ends when only villagers… or only werewolves remain."
+      }
     },
     "roles": {
       "eyebrow": "The roles",
@@ -1550,26 +1760,86 @@
       },
       "more": "… and many more roles in the box: Actor, Lawyer, Executioner, Shaman, Time Master, Magician, Ghost, Revenant, Joker…",
       "list": {
-        "villager": { "name": "Villager", "text": "No power: uses their voice and vote during the day to eliminate the werewolves." },
-        "seer": { "name": "Seer", "text": "Every night, she secretly discovers one player's identity." },
-        "witch": { "name": "Witch", "text": "Two potions — one to heal, one to poison — each usable only once." },
-        "guardian": { "name": "Guardian", "text": "Every night, he protects one player from the werewolves' attack." },
-        "hunter": { "name": "Hunter", "text": "When he dies, he immediately eliminates a player of his choice." },
-        "cupid": { "name": "Cupid", "text": "On the first night, he names two lovers bound together until the end of the game." },
-        "littleGirl": { "name": "Little Girl", "text": "She can peek during the night to unmask the wolves." },
-        "knight": { "name": "Knight", "text": "His armour protects him from the werewolves' first attack." },
-        "fox": { "name": "Fox", "text": "He points at three neighbours: the narrator tells him whether a wolf is among them." },
-        "detective": { "name": "Detective", "text": "Once per round, he learns whether two players are on the same team." },
-        "raven": { "name": "Raven", "text": "He names a player who will start the next vote with two votes against them." },
-        "werewolf": { "name": "Werewolf", "text": "Every night, the wolves wake up to eliminate a villager." },
-        "alphaWolf": { "name": "Alpha Werewolf", "text": "Once per game, he can infect the victim and turn them into a wolf." },
-        "blueWolf": { "name": "Blue Wolf", "text": "He fools the Seer, who sees him as a simple villager." },
-        "redWolf": { "name": "Red Werewolf", "text": "Before the attack, he learns whether a player is a simple villager or a VIP role." },
-        "mysticWolf": { "name": "Mystic Werewolf", "text": "He takes the card of a wolves' victim and gains its powers." },
-        "whiteWolf": { "name": "White Werewolf", "text": "He hunts with the pack… but his goal is to be the last one standing." },
-        "piper": { "name": "Pied Piper", "text": "Everyone's enemy, he charms two new players every night." },
-        "vampire": { "name": "Vampire", "text": "Everyone's enemy, he bites a player at the start of every night." },
-        "serialKiller": { "name": "Serial Killer", "text": "Every other night, he can kill the person of his choice." }
+        "villager": {
+          "name": "Villager",
+          "text": "No power: uses their voice and vote during the day to eliminate the werewolves."
+        },
+        "seer": {
+          "name": "Seer",
+          "text": "Every night, she secretly discovers one player's identity."
+        },
+        "witch": {
+          "name": "Witch",
+          "text": "Two potions — one to heal, one to poison — each usable only once."
+        },
+        "guardian": {
+          "name": "Guardian",
+          "text": "Every night, he protects one player from the werewolves' attack."
+        },
+        "hunter": {
+          "name": "Hunter",
+          "text": "When he dies, he immediately eliminates a player of his choice."
+        },
+        "cupid": {
+          "name": "Cupid",
+          "text": "On the first night, he names two lovers bound together until the end of the game."
+        },
+        "littleGirl": {
+          "name": "Little Girl",
+          "text": "She can peek during the night to unmask the wolves."
+        },
+        "knight": {
+          "name": "Knight",
+          "text": "His armour protects him from the werewolves' first attack."
+        },
+        "fox": {
+          "name": "Fox",
+          "text": "He points at three neighbours: the narrator tells him whether a wolf is among them."
+        },
+        "detective": {
+          "name": "Detective",
+          "text": "Once per round, he learns whether two players are on the same team."
+        },
+        "raven": {
+          "name": "Raven",
+          "text": "He names a player who will start the next vote with two votes against them."
+        },
+        "werewolf": {
+          "name": "Werewolf",
+          "text": "Every night, the wolves wake up to eliminate a villager."
+        },
+        "alphaWolf": {
+          "name": "Alpha Werewolf",
+          "text": "Once per game, he can infect the victim and turn them into a wolf."
+        },
+        "blueWolf": {
+          "name": "Blue Wolf",
+          "text": "He fools the Seer, who sees him as a simple villager."
+        },
+        "redWolf": {
+          "name": "Red Werewolf",
+          "text": "Before the attack, he learns whether a player is a simple villager or a VIP role."
+        },
+        "mysticWolf": {
+          "name": "Mystic Werewolf",
+          "text": "He takes the card of a wolves' victim and gains its powers."
+        },
+        "whiteWolf": {
+          "name": "White Werewolf",
+          "text": "He hunts with the pack… but his goal is to be the last one standing."
+        },
+        "piper": {
+          "name": "Pied Piper",
+          "text": "Everyone's enemy, he charms two new players every night."
+        },
+        "vampire": {
+          "name": "Vampire",
+          "text": "Everyone's enemy, he bites a player at the start of every night."
+        },
+        "serialKiller": {
+          "name": "Serial Killer",
+          "text": "Every other night, he can kill the person of his choice."
+        }
       }
     }
   },
@@ -1690,5 +1960,9 @@
       }
     }
   },
-  "AppBar": {"subtitle": "Free · on Google Play", "view": "View", "close": "Close"}
+  "AppBar": {
+    "subtitle": "Free · on Google Play",
+    "view": "View",
+    "close": "Close"
+  }
 }

@@ -146,10 +146,22 @@
     "services": "Services",
     "sell": "Vendez plus",
     "solutions": {
-      "menu": { "title": "Menu digital", "text": "Votre carte sur le téléphone, par QR code" },
-      "pos": { "title": "Caisse POS", "text": "La caisse pour restaurants" },
-      "card": { "title": "Carte de visite digitale", "text": "Vos contacts en un scan ou un geste" },
-      "qr": { "title": "QR code gratuit", "text": "Créez le vôtre, avec votre logo" }
+      "menu": {
+        "title": "Menu digital",
+        "text": "Votre carte sur le téléphone, par QR code"
+      },
+      "pos": {
+        "title": "Caisse POS",
+        "text": "La caisse pour restaurants"
+      },
+      "card": {
+        "title": "Carte de visite digitale",
+        "text": "Vos contacts en un scan ou un geste"
+      },
+      "qr": {
+        "title": "QR code gratuit",
+        "text": "Créez le vôtre, avec votre logo"
+      }
     },
     "portfolio": "Portfolio",
     "shop": "Boutique",
@@ -254,11 +266,26 @@
   },
   "Timeline": {
     "ongoing": "en cours",
-    "y2018": { "title": "Fondation", "text": "Pixel Creative Agency ouvre ses portes à Batna." },
-    "y2021": { "title": "Studio photo & vidéo", "text": "Un studio équipé pour les shootings produit, portraits et productions vidéo." },
-    "y2023": { "title": "Boutique en ligne", "text": "Posters, jeux et néons à commander directement sur le site." },
-    "y2024": { "title": "Expansion régionale", "text": "Partenariats locaux et livraison nationale." },
-    "y2025": { "title": "Application mobile", "text": "Suivre vos commandes et collaborer en temps réel avec l'équipe." }
+    "y2018": {
+      "title": "Fondation",
+      "text": "Pixel Creative Agency ouvre ses portes à Batna."
+    },
+    "y2021": {
+      "title": "Studio photo & vidéo",
+      "text": "Un studio équipé pour les shootings produit, portraits et productions vidéo."
+    },
+    "y2023": {
+      "title": "Boutique en ligne",
+      "text": "Posters, jeux et néons à commander directement sur le site."
+    },
+    "y2024": {
+      "title": "Expansion régionale",
+      "text": "Partenariats locaux et livraison nationale."
+    },
+    "y2025": {
+      "title": "Application mobile",
+      "text": "Suivre vos commandes et collaborer en temps réel avec l'équipe."
+    }
   },
   "Reviews": {
     "source": "Avis Google"
@@ -328,10 +355,22 @@
     "process": {
       "eyebrow": "Méthode",
       "title": "Quatre étapes, zéro surprise.",
-      "listen": { "title": "Écoute", "text": "Vous nous parlez de votre projet, de vos délais et de votre budget. Devis gratuit sous 24 h." },
-      "concept": { "title": "Concept", "text": "Moodboard, maquettes, direction artistique : on valide ensemble avant de produire." },
-      "production": { "title": "Production", "text": "Shooting, design, développement ou impression — tout se fait dans nos studios d'Alger et de Batna." },
-      "delivery": { "title": "Livraison", "text": "Fichiers HD, site en ligne ou supports imprimés livrés partout en Algérie." }
+      "listen": {
+        "title": "Écoute",
+        "text": "Vous nous parlez de votre projet, de vos délais et de votre budget. Devis gratuit sous 24 h."
+      },
+      "concept": {
+        "title": "Concept",
+        "text": "Moodboard, maquettes, direction artistique : on valide ensemble avant de produire."
+      },
+      "production": {
+        "title": "Production",
+        "text": "Shooting, design, développement ou impression — tout se fait dans nos studios d'Alger et de Batna."
+      },
+      "delivery": {
+        "title": "Livraison",
+        "text": "Fichiers HD, site en ligne ou supports imprimés livrés partout en Algérie."
+      }
     },
     "story": {
       "eyebrow": "Notre histoire",
@@ -397,23 +436,48 @@
     "hostingIncluded": "hébergement 1 an inclus",
     "photo": {
       "lead": "Des images percutantes qui captivent votre audience et renforcent votre message de marque — en studio à Batna ou sur site.",
-      "features": ["Portrait & shooting artistique", "Shooting produit / commercial", "Spot publicitaire, clip, réels", "Gestion des réseaux sociaux"]
+      "features": [
+        "Portrait & shooting artistique",
+        "Shooting produit / commercial",
+        "Spot publicitaire, clip, réels",
+        "Gestion des réseaux sociaux"
+      ]
     },
     "design": {
       "lead": "Nos designers donnent vie à vos concepts : une identité cohérente, du logo à la vitrine.",
-      "features": ["Logo & identité visuelle", "Packaging & étiquettes", "Flyers, menus, cartes de visite", "Pack réseaux sociaux"]
+      "features": [
+        "Logo & identité visuelle",
+        "Packaging & étiquettes",
+        "Flyers, menus, cartes de visite",
+        "Pack réseaux sociaux"
+      ]
     },
     "wedding": {
       "lead": "Six formules, de la couverture essentielle au court métrage 6K — avec photobook, cadres et drone.",
-      "features": ["2 à 6 photographes", "Montage vidéo FHD, 4K ou 6K", "Préparation homme & femme", "Photobook & cadres 60×40"]
+      "features": [
+        "2 à 6 photographes",
+        "Montage vidéo FHD, 4K ou 6K",
+        "Préparation homme & femme",
+        "Photobook & cadres 60×40"
+      ]
     },
     "dev": {
       "lead": "Des sites et applications rapides, responsives et pensés pour le marché algérien.",
-      "features": ["Site vitrine & landing page", "Boutique e-commerce", "Application mobile & PWA", "API & backend"]
+      "features": [
+        "Site vitrine & landing page",
+        "Boutique e-commerce",
+        "Application mobile & PWA",
+        "API & backend"
+      ]
     },
     "sound": {
       "lead": "Voix, effets et musique sur mesure pour donner une identité sonore à vos productions.",
-      "features": ["Effets sonores sur mesure", "Voix off masculine ou féminine", "Composition originale", "Mixage & mastering inclus"]
+      "features": [
+        "Effets sonores sur mesure",
+        "Voix off masculine ou féminine",
+        "Composition originale",
+        "Mixage & mastering inclus"
+      ]
     },
     "tapini": {
       "lead": "Cartes de visite NFC, cartes avis Google, menus et stickers connectés : un geste du téléphone suffit.",
@@ -426,7 +490,12 @@
     },
     "ads": {
       "lead": "Panneaux, supports événementiels et impressions aux résultats exceptionnels.",
-      "features": ["Néon LED & boîtier lumineux", "Bâche PVC, roll-up, drapeaux", "Alucobond, dilphane, MDF", "Flocage textile & sacs"]
+      "features": [
+        "Néon LED & boîtier lumineux",
+        "Bâche PVC, roll-up, drapeaux",
+        "Alucobond, dilphane, MDF",
+        "Flocage textile & sacs"
+      ]
     }
   },
   "About": {
@@ -443,9 +512,18 @@
     "values": {
       "eyebrow": "Ce qui nous guide",
       "title": "Trois engagements.",
-      "quality": { "title": "Qualité d'abord", "text": "L'excellence dans chaque détail que nous livrons — du fichier HD au néon posé." },
-      "support": { "title": "Support 24/7", "text": "Toujours là quand vous avez le plus besoin de nous, avant comme après la livraison." },
-      "proximity": { "title": "Proximité", "text": "Deux studios, à Alger et à Batna, pour mieux vous servir, et présents dans toute l'Algérie." }
+      "quality": {
+        "title": "Qualité d'abord",
+        "text": "L'excellence dans chaque détail que nous livrons — du fichier HD au néon posé."
+      },
+      "support": {
+        "title": "Support 24/7",
+        "text": "Toujours là quand vous avez le plus besoin de nous, avant comme après la livraison."
+      },
+      "proximity": {
+        "title": "Proximité",
+        "text": "Deux studios, à Alger et à Batna, pour mieux vous servir, et présents dans toute l'Algérie."
+      }
     },
     "timeline": {
       "eyebrow": "Les grandes étapes",
@@ -694,22 +772,46 @@
     "photo": {
       "title": "Photo",
       "text": "Nous sommes là pour assurer vos shootings professionnels, en studio ou en extérieur.",
-      "features": ["Portrait", "Shooting professionnel", "Shooting artistique", "Shooting produit / commercial", "Traitement et restauration de photos"]
+      "features": [
+        "Portrait",
+        "Shooting professionnel",
+        "Shooting artistique",
+        "Shooting produit / commercial",
+        "Traitement et restauration de photos"
+      ]
     },
     "video": {
       "title": "Vidéo",
       "text": "Des images percutantes qui captivent votre audience et renforcent votre message de marque.",
-      "features": ["Spot publicitaire", "Clip vidéo / teaser", "Court métrage & documentaire", "Réels & montage vidéo", "Interview / podcast"]
+      "features": [
+        "Spot publicitaire",
+        "Clip vidéo / teaser",
+        "Court métrage & documentaire",
+        "Réels & montage vidéo",
+        "Interview / podcast"
+      ]
     },
     "social": {
       "title": "Pack réseaux sociaux",
       "text": "Une présence forte et engageante sur les plateformes pour accroître votre visibilité.",
-      "features": ["Création de contenu (photos & vidéos)", "Gestion Facebook, Instagram, TikTok", "Stratégie éditoriale mensuelle", "Planification et publication", "Rapport de performance mensuel"],
+      "features": [
+        "Création de contenu (photos & vidéos)",
+        "Gestion Facebook, Instagram, TikTok",
+        "Stratégie éditoriale mensuelle",
+        "Planification et publication",
+        "Rapport de performance mensuel"
+      ],
       "cta": "Lancer mon pack"
     },
     "gallery": {
       "title": "Sortis du studio.",
-      "tags": ["Portrait", "Produit", "Food", "Mode", "Enfants"]
+      "tags": [
+        "Portrait",
+        "Produit",
+        "Food",
+        "Mode",
+        "Enfants"
+      ]
     },
     "faq": {
       "eyebrow": "FAQ",
@@ -737,7 +839,19 @@
     "deliverables": {
       "eyebrow": "Ce qu'on conçoit",
       "title": "Onze supports, une seule signature.",
-      "items": ["Logo & identité visuelle", "Packaging", "Publications réseaux sociaux", "Cartes de visite, flyers, dépliants", "Invitations, cartes médicales, calendriers", "Menus", "Photo books", "Stickers", "Bannières & drapeaux", "Affiches, tableaux, cadres", "Habillage de vitrines"]
+      "items": [
+        "Logo & identité visuelle",
+        "Packaging",
+        "Publications réseaux sociaux",
+        "Cartes de visite, flyers, dépliants",
+        "Invitations, cartes médicales, calendriers",
+        "Menus",
+        "Photo books",
+        "Stickers",
+        "Bannières & drapeaux",
+        "Affiches, tableaux, cadres",
+        "Habillage de vitrines"
+      ]
     },
     "pricing": {
       "eyebrow": "Tarifs",
@@ -950,24 +1064,41 @@
       "tag": "01 / SFX",
       "title": "Effet sonore",
       "text": "Des effets de haute qualité qui ajoutent une dimension immersive à vos productions audiovisuelles.",
-      "features": ["Effets sonores sur mesure", "Formats WAV / MP3 haute qualité", "Livraison rapide"]
+      "features": [
+        "Effets sonores sur mesure",
+        "Formats WAV / MP3 haute qualité",
+        "Livraison rapide"
+      ]
     },
     "voice": {
       "tag": "02 / VOIX",
       "title": "Voix off",
       "text": "Nos voix talentueuses transmettent votre message avec clarté et impact.",
-      "features": ["Voix masculine ou féminine", "Enregistrement studio professionnel", "Retouche et mixage inclus"]
+      "features": [
+        "Voix masculine ou féminine",
+        "Enregistrement studio professionnel",
+        "Retouche et mixage inclus"
+      ]
     },
     "music": {
       "tag": "03 / MUSIQUE",
       "title": "Production musicale originale",
       "text": "Une approche créative et collaborative pour une musique adaptée à vos besoins.",
-      "features": ["Composition originale", "Arrangements complets", "Mixage et mastering inclus"]
+      "features": [
+        "Composition originale",
+        "Arrangements complets",
+        "Mixage et mastering inclus"
+      ]
     },
     "uses": {
       "eyebrow": "Pour quoi faire ?",
       "title": "Le son qu'on reconnaît avant de voir le logo.",
-      "items": ["Spots publicitaires radio & TV", "Jingles de marque", "Réels & vidéos réseaux sociaux", "Podcasts & interviews"]
+      "items": [
+        "Spots publicitaires radio & TV",
+        "Jingles de marque",
+        "Réels & vidéos réseaux sociaux",
+        "Podcasts & interviews"
+      ]
     },
     "micAlt": "Microphone de studio",
     "faq": {
@@ -1007,12 +1138,29 @@
       "print": {
         "title": "Impression",
         "text": "Des impressions aux résultats exceptionnels, du petit format au grand.",
-        "items": ["Packaging", "Cartes de visite, flyers, dépliants", "Invitations, cartes médicales, calendriers", "Menus", "Photo books", "Stickers", "Bannières, drapeaux", "Affiches, tableaux, cadres", "Habillage vitrine"]
+        "items": [
+          "Packaging",
+          "Cartes de visite, flyers, dépliants",
+          "Invitations, cartes médicales, calendriers",
+          "Menus",
+          "Photo books",
+          "Stickers",
+          "Bannières, drapeaux",
+          "Affiches, tableaux, cadres",
+          "Habillage vitrine"
+        ]
       },
       "works": {
         "title": "Travaux publicitaires",
         "text": "Panneaux, supports événementiels, enseignes : notre équipe réalise vos projets avec expertise.",
-        "items": ["Autocollant, bâche PVC, toile", "Alucobond, dilphane, mélamine, MDF", "Flocage t-shirt, casquette, tablier", "Sacs shopping plastique & kraft", "Boîtier lumineux", "Néon LED intérieur / extérieur"]
+        "items": [
+          "Autocollant, bâche PVC, toile",
+          "Alucobond, dilphane, mélamine, MDF",
+          "Flocage t-shirt, casquette, tablier",
+          "Sacs shopping plastique & kraft",
+          "Boîtier lumineux",
+          "Néon LED intérieur / extérieur"
+        ]
       }
     },
     "gallery": {
@@ -1085,9 +1233,18 @@
       "neons": "Votre texte, votre logo, vos couleurs : chaque néon LED est conçu à la demande."
     },
     "perks": {
-      "delivery": { "title": "Livraison en 2 jours", "text": "Bureau ou domicile, partout en Algérie" },
-      "cod": { "title": "Paiement à la livraison", "text": "Vous payez à réception" },
-      "support": { "title": "Support 24/7", "text": "Une équipe dédiée à chaque étape" }
+      "delivery": {
+        "title": "Livraison en 2 jours",
+        "text": "Bureau ou domicile, partout en Algérie"
+      },
+      "cod": {
+        "title": "Paiement à la livraison",
+        "text": "Vous payez à réception"
+      },
+      "support": {
+        "title": "Support 24/7",
+        "text": "Une équipe dédiée à chaque étape"
+      }
     },
     "allProducts": "Tous les produits",
     "all": "Tout",
@@ -1163,8 +1320,14 @@
     },
     "method": {
       "legend": "Méthode de livraison",
-      "desk": { "label": "Bureau", "text": "Retrait au bureau du transporteur" },
-      "home": { "label": "Domicile", "text": "Livré à votre porte" }
+      "desk": {
+        "label": "Bureau",
+        "text": "Retrait au bureau du transporteur"
+      },
+      "home": {
+        "label": "Domicile",
+        "text": "Livré à votre porte"
+      }
     },
     "cod": {
       "title": "Paiement à la livraison",
@@ -1220,7 +1383,13 @@
     "instagram": {
       "eyebrow": "Coulisses",
       "title": "Les shootings du moment, en direct sur Instagram."
-    }
+    },
+    "answer": "En bref",
+    "by": "Par {name}",
+    "updated": "Mis à jour le {date}",
+    "contents": "Dans cet article",
+    "sources": "Sources",
+    "author": "L’auteur"
   },
   "Testimonials": {
     "eyebrow": "Retours d'expérience",
@@ -1254,9 +1423,18 @@
     },
     "whyTitle": "Pourquoi choisir Pixel pour votre projet à {city} ?",
     "why": {
-      "local": { "title": "Expérience locale", "text": "Nous connaissons le marché algérien et les attentes des clients à {city} et dans toute l'Algérie." },
-      "team": { "title": "Équipe créative", "text": "Studio photo professionnel, développeurs expérimentés et designers à votre service." },
-      "quote": { "title": "Devis rapide", "text": "Réponse sous 24 h, devis gratuit et sur mesure adapté à votre budget." }
+      "local": {
+        "title": "Expérience locale",
+        "text": "Nous connaissons le marché algérien et les attentes des clients à {city} et dans toute l'Algérie."
+      },
+      "team": {
+        "title": "Équipe créative",
+        "text": "Studio photo professionnel, développeurs expérimentés et designers à votre service."
+      },
+      "quote": {
+        "title": "Devis rapide",
+        "text": "Réponse sous 24 h, devis gratuit et sur mesure adapté à votre budget."
+      }
     },
     "names": {
       "batna": "Batna",
@@ -1473,12 +1651,22 @@
       "collected": {
         "title": "Données collectées",
         "text": "Nous collectons les informations que vous nous fournissez directement via nos formulaires de contact ou lors de vos commandes :",
-        "items": ["Nom et prénom", "Adresse e-mail", "Numéro de téléphone", "Détails de votre projet ou commande", "Avec une demande : la page d’où elle est envoyée et, sauf refus des statistiques, le site qui vous a amené"]
+        "items": [
+          "Nom et prénom",
+          "Adresse e-mail",
+          "Numéro de téléphone",
+          "Détails de votre projet ou commande",
+          "Avec une demande : la page d’où elle est envoyée et, sauf refus des statistiques, le site qui vous a amené"
+        ]
       },
       "usage": {
         "title": "Utilisation des données",
         "text": "Vos données sont utilisées exclusivement pour :",
-        "items": ["Répondre à vos demandes de devis ou d'informations", "Gérer vos commandes et la livraison de nos services", "Améliorer nos services et votre expérience sur notre site"]
+        "items": [
+          "Répondre à vos demandes de devis ou d'informations",
+          "Gérer vos commandes et la livraison de nos services",
+          "Améliorer nos services et votre expérience sur notre site"
+        ]
       },
       "stats": {
         "title": "Statistiques de visite",
@@ -1521,17 +1709,39 @@
     "eyebrow": "Jeu de cartes · Boutique Pixel",
     "title": "Les Loups-Garous de Thiercelieux",
     "boxAlt": "Boîte du jeu Les Loups-Garous de Thiercelieux",
-    "chips": ["50 cartes waterproof", "38 rôles différents", "Un meneur + vos amis"],
+    "chips": [
+      "50 cartes waterproof",
+      "38 rôles différents",
+      "Un meneur + vos amis"
+    ],
     "readRules": "Lire les règles",
     "rules": {
       "eyebrow": "Les règles du jeu",
       "title": "Une nuit, un jour, un vote.",
-      "setup": { "title": "Mise en place", "text": "Un meneur, qui ne joue pas, distribue une carte au hasard à chaque joueur. Chacun découvre secrètement son identité : villageois ou loup-garou." },
-      "night": { "title": "La nuit", "text": "Tout le monde ferme les yeux. Les loups-garous se réveillent et désignent ensemble, par gestes, leur victime. Les rôles spéciaux utilisent ensuite leurs pouvoirs." },
-      "day": { "title": "Le jour", "text": "Le village se réveille, le meneur révèle les victimes. Débat : les villageois cherchent les loups, qui détournent les soupçons." },
-      "vote": { "title": "Le vote", "text": "Chacun désigne un suspect. Le joueur désigné par la majorité est éliminé et son identité révélée. La nuit retombe." },
-      "mayor": { "title": "Le maire", "text": "Élu le premier jour — même un loup peut se présenter. Sa voix compte double. Éliminé, il désigne son successeur dans son dernier souffle." },
-      "end": { "title": "Fin de partie", "text": "Le jeu s'arrête quand il ne reste plus que des villageois… ou plus que des loups-garous." }
+      "setup": {
+        "title": "Mise en place",
+        "text": "Un meneur, qui ne joue pas, distribue une carte au hasard à chaque joueur. Chacun découvre secrètement son identité : villageois ou loup-garou."
+      },
+      "night": {
+        "title": "La nuit",
+        "text": "Tout le monde ferme les yeux. Les loups-garous se réveillent et désignent ensemble, par gestes, leur victime. Les rôles spéciaux utilisent ensuite leurs pouvoirs."
+      },
+      "day": {
+        "title": "Le jour",
+        "text": "Le village se réveille, le meneur révèle les victimes. Débat : les villageois cherchent les loups, qui détournent les soupçons."
+      },
+      "vote": {
+        "title": "Le vote",
+        "text": "Chacun désigne un suspect. Le joueur désigné par la majorité est éliminé et son identité révélée. La nuit retombe."
+      },
+      "mayor": {
+        "title": "Le maire",
+        "text": "Élu le premier jour — même un loup peut se présenter. Sa voix compte double. Éliminé, il désigne son successeur dans son dernier souffle."
+      },
+      "end": {
+        "title": "Fin de partie",
+        "text": "Le jeu s'arrête quand il ne reste plus que des villageois… ou plus que des loups-garous."
+      }
     },
     "roles": {
       "eyebrow": "Les rôles",
@@ -1550,26 +1760,86 @@
       },
       "more": "… et bien d'autres rôles dans la boîte : Comédien, Avocat, Bourreau, Chaman, Maître du temps, Magicien, Fantôme, Revenant, Joker…",
       "list": {
-        "villager": { "name": "Villageois", "text": "Aucun pouvoir : il use de sa voix et de son vote en journée pour éliminer les loups-garous." },
-        "seer": { "name": "Voyante", "text": "Chaque nuit, elle découvre secrètement l'identité d'un joueur." },
-        "witch": { "name": "Sorcière", "text": "Deux potions — une de guérison, une d'empoisonnement — utilisables une seule fois chacune." },
-        "guardian": { "name": "Salvateur", "text": "Chaque nuit, il protège un joueur de l'attaque des loups-garous." },
-        "hunter": { "name": "Chasseur", "text": "À sa mort, il élimine immédiatement un joueur de son choix." },
-        "cupid": { "name": "Cupidon", "text": "La première nuit, il désigne deux amoureux liés jusqu'à la fin du jeu." },
-        "littleGirl": { "name": "Petite fille", "text": "Elle peut entrouvrir les yeux pendant la nuit pour démasquer les loups." },
-        "knight": { "name": "Chevalier", "text": "Son armure le protège de la première attaque des loups-garous." },
-        "fox": { "name": "Renard", "text": "Il désigne trois voisins : le meneur lui dit si un loup se cache parmi eux." },
-        "detective": { "name": "Détective", "text": "Une fois par tour, il apprend si deux joueurs sont du même camp." },
-        "raven": { "name": "Corbeau", "text": "Il désigne un joueur qui aura deux voix contre lui au prochain vote." },
-        "werewolf": { "name": "Loup-Garou", "text": "Chaque nuit, les loups se réveillent pour éliminer un villageois." },
-        "alphaWolf": { "name": "Loup-Garou Alpha", "text": "Une fois par partie, il peut infecter la victime et la transformer en loup." },
-        "blueWolf": { "name": "Loup Bleu", "text": "Il échappe à la Voyante, qui ne voit en lui qu'un simple villageois." },
-        "redWolf": { "name": "Loup-Garou Rouge", "text": "Avant l'attaque, il apprend si un joueur est un simple villageois ou un rôle VIP." },
-        "mysticWolf": { "name": "Loup-Garou Mystique", "text": "Il reprend la carte d'une victime des loups et s'attribue ses pouvoirs." },
-        "whiteWolf": { "name": "Loup-Garou Blanc", "text": "Il chasse avec la meute… mais son but est d'être le dernier survivant." },
-        "piper": { "name": "Joueur de flûte", "text": "Ennemi de tous, il charme deux nouveaux joueurs chaque nuit." },
-        "vampire": { "name": "Vampire", "text": "Ennemi de tous, il mord un joueur au début de chaque nuit." },
-        "serialKiller": { "name": "Tueur en série", "text": "Une nuit sur deux, il peut tuer la personne de son choix." }
+        "villager": {
+          "name": "Villageois",
+          "text": "Aucun pouvoir : il use de sa voix et de son vote en journée pour éliminer les loups-garous."
+        },
+        "seer": {
+          "name": "Voyante",
+          "text": "Chaque nuit, elle découvre secrètement l'identité d'un joueur."
+        },
+        "witch": {
+          "name": "Sorcière",
+          "text": "Deux potions — une de guérison, une d'empoisonnement — utilisables une seule fois chacune."
+        },
+        "guardian": {
+          "name": "Salvateur",
+          "text": "Chaque nuit, il protège un joueur de l'attaque des loups-garous."
+        },
+        "hunter": {
+          "name": "Chasseur",
+          "text": "À sa mort, il élimine immédiatement un joueur de son choix."
+        },
+        "cupid": {
+          "name": "Cupidon",
+          "text": "La première nuit, il désigne deux amoureux liés jusqu'à la fin du jeu."
+        },
+        "littleGirl": {
+          "name": "Petite fille",
+          "text": "Elle peut entrouvrir les yeux pendant la nuit pour démasquer les loups."
+        },
+        "knight": {
+          "name": "Chevalier",
+          "text": "Son armure le protège de la première attaque des loups-garous."
+        },
+        "fox": {
+          "name": "Renard",
+          "text": "Il désigne trois voisins : le meneur lui dit si un loup se cache parmi eux."
+        },
+        "detective": {
+          "name": "Détective",
+          "text": "Une fois par tour, il apprend si deux joueurs sont du même camp."
+        },
+        "raven": {
+          "name": "Corbeau",
+          "text": "Il désigne un joueur qui aura deux voix contre lui au prochain vote."
+        },
+        "werewolf": {
+          "name": "Loup-Garou",
+          "text": "Chaque nuit, les loups se réveillent pour éliminer un villageois."
+        },
+        "alphaWolf": {
+          "name": "Loup-Garou Alpha",
+          "text": "Une fois par partie, il peut infecter la victime et la transformer en loup."
+        },
+        "blueWolf": {
+          "name": "Loup Bleu",
+          "text": "Il échappe à la Voyante, qui ne voit en lui qu'un simple villageois."
+        },
+        "redWolf": {
+          "name": "Loup-Garou Rouge",
+          "text": "Avant l'attaque, il apprend si un joueur est un simple villageois ou un rôle VIP."
+        },
+        "mysticWolf": {
+          "name": "Loup-Garou Mystique",
+          "text": "Il reprend la carte d'une victime des loups et s'attribue ses pouvoirs."
+        },
+        "whiteWolf": {
+          "name": "Loup-Garou Blanc",
+          "text": "Il chasse avec la meute… mais son but est d'être le dernier survivant."
+        },
+        "piper": {
+          "name": "Joueur de flûte",
+          "text": "Ennemi de tous, il charme deux nouveaux joueurs chaque nuit."
+        },
+        "vampire": {
+          "name": "Vampire",
+          "text": "Ennemi de tous, il mord un joueur au début de chaque nuit."
+        },
+        "serialKiller": {
+          "name": "Tueur en série",
+          "text": "Une nuit sur deux, il peut tuer la personne de son choix."
+        }
       }
     }
   },
@@ -1690,5 +1960,9 @@
       }
     }
   },
-  "AppBar": {"subtitle": "Gratuit · sur Google Play", "view": "Voir", "close": "Fermer"}
+  "AppBar": {
+    "subtitle": "Gratuit · sur Google Play",
+    "view": "Voir",
+    "close": "Fermer"
+  }
 }

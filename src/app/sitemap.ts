@@ -43,7 +43,7 @@ const staticPaths: Array<{ path: string; priority: number; changeFrequency: Meta
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [categories, products, portfolioCategories, menus] = await Promise.all([getCategories(), getProducts(), getPortfolioCategoriesWithWork(), getMenuList()])
   // A real date or none: a lastmod that is always 'now' teaches Google to ignore it.
-  const postDates = new Map(posts.map((p) => [`/blog/${p.slug}`, new Date(p.date)]))
+  const postDates = new Map(posts.map((p) => [`/blog/${p.slug}`, new Date(p.updated ?? p.date)]))
 
   const paths: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; lastModified?: Date }> = [
     ...staticPaths.map((p) => ({ ...p, lastModified: postDates.get(p.path) })),
