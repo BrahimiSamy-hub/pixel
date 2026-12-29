@@ -408,3 +408,30 @@
     transparent 100%
   );
 }
+
+/* Drawings of the P (components/ui/logo-art.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-pour {
+    animation: logo-pour 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  }
+  .logo-tick {
+    stroke-dasharray: 1;
+    animation: logo-tick 0.35s 0.75s ease-out both;
+  }
+}
+@keyframes logo-pour {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes logo-tick {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

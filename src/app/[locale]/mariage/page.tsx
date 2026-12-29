@@ -18,8 +18,8 @@ import { SectionHeader } from '@/components/ui/section-header'
 import type { Locale } from '@/i18n/routing'
 import { staticPageMetadata } from '@/lib/seo'
 import { serviceJsonLd } from '@/lib/structured-data'
-import { EventsBuilder } from '@/components/quote/events-builder'
-import { PriceSheets } from '@/components/quote/price-sheets'
+import { WeddingPacks } from '@/components/quote/price-lists'
+import { QuoteSection } from '@/components/quote/quote-section'
 import { getPriceSheets } from '@/lib/price-sheets'
 import { packs } from '@/shared/catalog/events'
 import { FaqSection } from '@/components/sections/faq-section'
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/mariage'
 }
 
 export default async function WeddingPage({ params }: PageProps<'/[locale]/mariage'>) {
-  const prices = await getPriceSheets()
+  await getPriceSheets()
   const { locale: raw } = await params
   const locale = raw as Locale
   setRequestLocale(locale)
@@ -72,9 +72,11 @@ export default async function WeddingPage({ params }: PageProps<'/[locale]/maria
       <section id="packs" className="section-y scroll-mt-6">
         <Container>
           <SectionHeader index="01" tone="red" eyebrow={t('packs.eyebrow')} title={t('packs.title')} />
-          <PriceSheets {...prices}><EventsBuilder /></PriceSheets>
+          <WeddingPacks locale={locale as Locale} />
         </Container>
       </section>
+
+      <QuoteSection index="02" locale={locale as Locale} service="Pixel Events" />
 
       <section className="section-y border-y border-line bg-ink-2">
         <Container>

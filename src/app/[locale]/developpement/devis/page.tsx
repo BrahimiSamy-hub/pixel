@@ -1,26 +1,27 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { DevWizard } from '@/components/quote/dev-wizard'
+import { QuoteForm } from '@/components/quote/quote-form'
 import { Breadcrumbs } from '@/components/ui/breadcrumbs'
 import { Container } from '@/components/ui/container'
 import { HexDot } from '@/components/ui/hex'
 import type { Locale } from '@/i18n/routing'
 import { staticPageMetadata } from '@/lib/seo'
-import { PriceSheets } from '@/components/quote/price-sheets'
 import { getPriceSheets } from '@/lib/price-sheets'
+import { devProjects } from '@/shared/catalog/dev'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/developpement/devis'>) {
   const { locale } = await params
   return staticPageMetadata(locale as Locale, 'devQuote', '/developpement/devis')
 }
 
-/** Pixel Development quote request, step by step. `?offre=<id>` pre-ticks an offer. */
+/** Pixel Development quote request, name, phone and message. `?offre=<id>` starts the message with that offer. */
 export default async function DevQuotePage({ params, searchParams }: PageProps<'/[locale]/developpement/devis'>) {
-  const prices = await getPriceSheets()
+  await getPriceSheets()
   const { locale: raw } = await params
   const locale = raw as Locale
   setRequestLocale(locale)
   const { offre } = await searchParams
   const [t, tNav, tStudios] = await Promise.all([getTranslations('Dev.quote'), getTranslations('Nav'), getTranslations('Studios')])
+  const offer = devProjects.find((project) => project.id === offre)
 
   return (
     <section className="section-y">
@@ -34,7 +35,7 @@ export default async function DevQuotePage({ params, searchParams }: PageProps<'
           <h1 className="text-balance text-h1">{t('title')}</h1>
           <p className="max-w-2xl text-lead text-lavender">{t('lead')}</p>
         </div>
-        <PriceSheets {...prices}><DevWizard initialOffer={typeof offre === 'string' ? offre : undefined} /></PriceSheets>
+        <QuoteForm key={offer?.id} service="Pixel Development" initialMessage={offer ? `${t('about', { offer: offer.label[locale] })}\n` : ''} />
       </Container>
     </section>
   )

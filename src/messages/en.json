@@ -54,7 +54,7 @@
     },
     "wedding": {
       "title": "Wedding photographer & videographer in Algiers & Batna",
-      "description": "Six wedding packages from 29,000 to 130,000 DA: 2 to 6 photographers, FHD, 4K or 6K editing, photobook, frames and drone. Build your package online."
+      "description": "Six wedding packages from 29,000 to 130,000 DA: 2 to 6 photographers, FHD, 4K or 6K editing, photobook, frames and drone. Free quote within 24 hours."
     },
     "dev": {
       "title": "Website & mobile app development in Algeria",
@@ -62,7 +62,7 @@
     },
     "devQuote": {
       "title": "Website, e-commerce & mobile app quote in Algeria",
-      "description": "Build your quote request in 4 steps: showcase website, online store, mobile app, POS, ERP or AI. Reply within 24 hours."
+      "description": "Ask for your quote in one minute: showcase website, online store, mobile app, POS, ERP or AI. Reply within 24 hours."
     },
     "sound": {
       "title": "Voice-over in Darija, Arabic & French, jingles",
@@ -70,7 +70,7 @@
     },
     "ads": {
       "title": "Illuminated signs, LED neon & printing in Algeria",
-      "description": "Illuminated signs, cut-out letters, LED neon, banners, roll-ups and window graphics. Estimate your sign online: Forex, Alucobond, PMMA, LEDs."
+      "description": "Illuminated signs, cut-out letters, LED neon, banners, roll-ups and window graphics. Prices per m² shown: Forex, Alucobond, PMMA, LEDs."
     },
     "shop": {
       "title": "Shop — posters, games & neon",
@@ -190,7 +190,6 @@
     "terms": "Terms of use",
     "werewolf": "Werewolf rules",
     "cookies": "Manage cookies",
-    "mascotAlt": "Pixel's astronaut mascot",
     "hours": "Sat–Thu · 9am–6pm",
     "appStore": "Download on the App Store",
     "appBanner": {
@@ -530,7 +529,7 @@
       "back": "See the other projects",
       "web": {
         "title": "Your website could be next.",
-        "text": "Describe your business, choose your package and get a free quote."
+        "text": "Describe your business and get a free quote."
       },
       "app": {
         "title": "Your app could be next.",
@@ -884,7 +883,7 @@
     "offers": {
       "eyebrow": "Offers & pricing",
       "title": "Clear prices, from showcase site to ERP.",
-      "lead": "Prices shown are our starting rates. Everything else is priced to measure: pick an offer and build your quote below.",
+      "lead": "Prices shown are our starting rates. Everything else is priced to measure: tell us what you need and we reply within 24 hours.",
       "pick": "I want this offer"
     },
     "faq": {
@@ -925,8 +924,9 @@
     },
     "quote": {
       "eyebrow": "Pixel Development · Quote",
-      "title": "Your quote in 4 steps.",
-      "lead": "Pick your offer, describe your project, leave your details: we reply within 24 hours with a detailed quote.",
+      "title": "Your free quote.",
+      "lead": "Your name, your number and a few words about your project: we reply within 24 hours with a detailed quote.",
+      "about": "Hello, I’d like a quote for: {offer}.",
       "crumb": "Quote"
     },
     "work": {
@@ -1473,7 +1473,7 @@
       "collected": {
         "title": "Data we collect",
         "text": "We collect the information you give us directly through our contact forms or when you place an order:",
-        "items": ["First and last name", "Email address", "Phone number", "Details of your project or order"]
+        "items": ["First and last name", "Email address", "Phone number", "Details of your project or order", "With a request: the page it was sent from and, unless you refused statistics, the site that brought you here"]
       },
       "usage": {
         "title": "How we use data",
@@ -1575,12 +1575,12 @@
   },
   "NotFound": {
     "label": "Error 404",
-    "title": "Houston, we have a problem.",
-    "text": "This page has drifted out of our orbit. It may have moved, or it never existed.",
+    "title": "A pixel is missing.",
+    "text": "This page has scattered. It may have moved, or never existed.",
     "home": "Back to home",
     "contact": "Write to us",
     "popular": "Or head to:",
-    "mascotAlt": "Pixel's astronaut mascot, lost in space"
+    "logoAlt": "The Pixel logo scattering into small squares"
   },
   "AppPage": {
     "label": "App",

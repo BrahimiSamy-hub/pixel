@@ -423,11 +423,11 @@ export const posts: Post[] = [
             h: 'Exemple : un site vitrine la première année',
             p: [
               'Un site vitrine avec tableau de bord coûte 39 000 + 16 000 = 55 000 DA la première année, domaine, hébergement et trois mois de maintenance compris. Les années suivantes, il reste 8 000 DA par an (5 000 DA d\'hébergement et 3 000 DA de domaine).',
-              'Pour votre projet, le plus simple est de composer votre devis en ligne : choisissez une offre et ses options, le prix s\'affiche et nous vous répondons sous 24 h.',
+              'Pour votre projet, le plus simple est de nous écrire : votre nom, votre numéro et quelques mots suffisent, nous vous répondons sous 24 h avec un devis détaillé.',
             ],
           },
         ],
-        cta: 'Composer mon devis site web',
+        cta: 'Demander mon devis site web',
       },
       en: {
         title: 'How much does a website cost in Algeria in 2026?',
@@ -479,11 +479,11 @@ export const posts: Post[] = [
             h: 'Example: a showcase site in its first year',
             p: [
               'A showcase site with an admin dashboard costs 39,000 + 16,000 = 55,000 DA in the first year, with the domain, hosting and three months of maintenance included. In the following years it is 8,000 DA a year (5,000 DA hosting and 3,000 DA domain).',
-              'For your own project, the easiest way is to build your quote online: pick an offer and its options, the price appears, and we reply within 24 hours.',
+              'For your own project, the easiest way is to write to us: your name, your number and a few words are enough, and we reply within 24 hours with a detailed quote.',
             ],
           },
         ],
-        cta: 'Build my website quote',
+        cta: 'Get my website quote',
       },
       ar: {
         title: 'كم تكلفة موقع إلكتروني في الجزائر سنة 2026؟',
@@ -535,11 +535,11 @@ export const posts: Post[] = [
             h: 'مثال: موقع تعريفي في سنته الأولى',
             p: [
               'موقع تعريفي مع لوحة تحكم يكلف 39 000 + 16 000 = 55 000 دج في السنة الأولى، مع النطاق والاستضافة وثلاثة أشهر من الصيانة. في السنوات التالية يبقى 8 000 دج سنويًا (5 000 دج للاستضافة و3 000 دج للنطاق).',
-              'لمشروعك، الأسهل أن تُركّب عرض سعرك عبر الإنترنت: اختر العرض وخياراته، يظهر السعر، ونرد عليك خلال 24 ساعة.',
+              'لمشروعك، الأسهل أن تراسلنا: يكفي اسمك ورقم هاتفك وبضع كلمات، ونرد عليك خلال 24 ساعة بعرض سعر مفصل.',
             ],
           },
         ],
-        cta: 'ركّب عرض سعر موقعي',
+        cta: 'اطلب عرض سعر موقعي',
       },
     },
   },

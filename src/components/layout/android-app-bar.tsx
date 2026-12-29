@@ -45,7 +45,7 @@ export function AndroidAppBar() {
   if (!show) return null
 
   return (
-    <div className="flex items-center gap-3 border-b border-line bg-ink-2 px-3 py-2.5 text-white">
+    <div data-app-place="header" className="flex items-center gap-3 border-b border-line bg-ink-2 px-3 py-2.5 text-white">
       <button
         type="button"
         onClick={close}

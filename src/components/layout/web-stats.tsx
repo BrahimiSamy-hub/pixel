@@ -3,7 +3,7 @@
 import { useLocale } from 'next-intl'
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
-import { applyStatsSwitch, sendLeave, sendView, trackStat } from '@/lib/web-stats'
+import { appEvent, applyStatsSwitch, sendLeave, sendView, trackStat } from '@/lib/web-stats'
 
 /** Counts the page being read: how long it is really on screen and how far down the visitor goes. */
 export function WebStats() {
@@ -75,8 +75,11 @@ export function WebStats() {
       trackStat(`${form}_start` as 'contact_start')
     }
     const onClick = (event: Event) => {
-      const href = event.target instanceof Element ? event.target.closest('a')?.getAttribute('href') : null
-      if (!href) return
+      const link = event.target instanceof Element ? event.target.closest('a') : null
+      const href = link?.getAttribute('href')
+      if (!link || !href) return
+      const app = appEvent(link, href)
+      if (app) return trackStat(app)
       if (href.startsWith('tel:')) trackStat('call')
       else if (href.startsWith('mailto:')) trackStat('email')
       else if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) trackStat('whatsapp')

@@ -61,7 +61,7 @@ export default async function AppPage({ params }: PageProps<'/[locale]/applicati
     <>
       <PageHero crumbs={[{ label: t('label') }]} eyebrow={t('eyebrow')} title={t('title')} accent={t('accent')} lead={t('lead')}>
         <div className="flex flex-col gap-4">
-          <div className="flex flex-wrap gap-3">
+          <div data-app-place="page" className="flex flex-wrap gap-3">
             <StoreBadge href={site.apps.ios.url} small={tBanner('appStoreSmall')} store="App Store" Icon={AppleIcon} />
             <StoreBadge href={site.apps.android.url} small={tBanner('googlePlaySmall')} store="Google Play" Icon={GooglePlayIcon} />
           </div>

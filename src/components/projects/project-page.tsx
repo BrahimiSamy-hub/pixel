@@ -61,7 +61,7 @@ export async function ProjectPage({ project, locale }: { project: Project; local
               {project.title[locale]} <span className="text-orange">{project.accent[locale]}</span>
             </h1>
             <p className="max-w-xl text-lead text-lavender">{project.lead[locale]}</p>
-            <div className="flex flex-wrap gap-3.5">
+            <div data-app-place="project" className="flex flex-wrap gap-3.5">
               <ButtonLink href={project.quoteHref}>{t('cta')}</ButtonLink>
               {project.link?.plain ? (
                 <a href={project.link.href} target="_blank" className={buttonClass({ variant: 'secondary' })}>
@@ -294,7 +294,7 @@ export async function ProjectPage({ project, locale }: { project: Project; local
         <Container className="flex flex-col items-start gap-7">
           <h2 className="max-w-4xl text-h2">{t(`end.${project.group}.title`)}</h2>
           <p className="max-w-xl text-lead text-lavender">{t(`end.${project.group}.text`)}</p>
-          <div className="flex flex-wrap gap-3.5">
+          <div data-app-place="project" className="flex flex-wrap gap-3.5">
             <ButtonLink href={project.quoteHref}>{t('cta')}</ButtonLink>
             <ButtonLink href={`/portfolio/${project.category}`} variant="secondary">
               {t('end.back')}

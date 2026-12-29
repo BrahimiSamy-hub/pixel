@@ -8,13 +8,13 @@ import { useActionState, useEffect, useRef, useState, useSyncExternalStore } fro
 import { placeOrder, type OrderField } from '@/app/actions/order'
 import { describedBy, Field, FormStatusMessage, inputClass, TextInput } from '@/components/forms/field'
 import { Button, ButtonLink } from '@/components/ui/button'
+import { LogoFill } from '@/components/ui/logo-art'
 import { usePriceFormatter } from '@/components/ui/price'
 import { findWilaya, wilayaLabel, type DeliveryMethod, type Wilaya } from '@/lib/wilayas'
 import { trackPurchase } from '@/lib/analytics'
 import { selectCount, selectSubtotal, useCart } from '@/lib/cart-store'
 import { cn } from '@/lib/cn'
 import type { FormState } from '@/lib/validation'
-import astronaut from '@/assets/astro.png'
 
 const initial: FormState<OrderField> = { status: 'idle' }
 /** Matches the slide duration below. */
@@ -190,7 +190,7 @@ function DrawerBody({
   if (done) {
     return (
       <div role="status" className="flex flex-1 flex-col items-center justify-center gap-5 overflow-y-auto p-8 text-center">
-        <Image src={astronaut} alt="" sizes="160px" className="h-auto w-40" />
+        <LogoFill full className="h-auto w-28" />
         <h3 className="text-h3">{t('success.title')}</h3>
         <p className="leading-relaxed text-lavender">{t('success.text')}</p>
         <ButtonLink href="/boutique" size="sm" onClick={close}>
@@ -203,6 +203,7 @@ function DrawerBody({
   if (hydrated && items.length === 0) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
+        <LogoFill className="mb-2 h-auto w-28" />
         <h3 className="text-h3">{t('empty.title')}</h3>
         <p className="text-mist">{t('empty.text')}</p>
         <ButtonLink href="/boutique" size="sm" onClick={close}>

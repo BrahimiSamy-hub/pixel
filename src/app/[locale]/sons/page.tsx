@@ -10,9 +10,8 @@ import { Eyebrow } from '@/components/ui/section-header'
 import type { Locale } from '@/i18n/routing'
 import { staticPageMetadata } from '@/lib/seo'
 import { serviceJsonLd } from '@/lib/structured-data'
-import { SoundsBuilder } from '@/components/quote/small-builders'
+import { PriceSection, SoundPrices } from '@/components/quote/price-lists'
 import { QuoteSection } from '@/components/quote/quote-section'
-import { PriceSheets } from '@/components/quote/price-sheets'
 import { getPriceSheets } from '@/lib/price-sheets'
 import { soundsFrom } from '@/lib/studios'
 import { FaqSection } from '@/components/sections/faq-section'
@@ -26,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/sons'>) 
 const bars = Array.from({ length: 96 }, (_, i) => Math.min(70, Math.round(18 + 50 * Math.abs(Math.sin(i * 0.37) * Math.cos(i * 0.11)) + (i % 5) * 2)))
 
 export default async function SoundPage({ params }: PageProps<'/[locale]/sons'>) {
-  const prices = await getPriceSheets()
+  await getPriceSheets()
   const { locale: raw } = await params
   const locale = raw as Locale
   setRequestLocale(locale)
@@ -66,9 +65,10 @@ export default async function SoundPage({ params }: PageProps<'/[locale]/sons'>)
         </Container>
       </section>
 
-      <QuoteSection index="01">
-        <PriceSheets {...prices}><SoundsBuilder /></PriceSheets>
-      </QuoteSection>
+      <PriceSection index="01" locale={locale as Locale}>
+        <SoundPrices locale={locale as Locale} />
+      </PriceSection>
+      <QuoteSection index="02" locale={locale as Locale} service="Pixel Sounds" />
 
       <section className="section-y border-y border-line bg-ink-2">
         <Container className="flex flex-wrap items-center gap-x-16 gap-y-12">

@@ -1,24 +1,20 @@
-'use client'
-
-import type { ReactNode } from 'react'
-import type { L10n } from '@/shared/catalog/core'
+import { type L10n, l, type Lang } from '@/shared/catalog/core'
 import { Container } from '@/components/ui/container'
 import { SectionHeader } from '@/components/ui/section-header'
-import { useL } from './kit'
+import { QuoteForm } from './quote-form'
 
 const text = {
-  eyebrow: { fr: 'Devis en ligne', en: 'Online quote', ar: 'عرض سعر عبر الإنترنت' },
-  title: { fr: 'Composez votre demande, voyez le prix.', en: 'Build your request, see the price.', ar: 'كوّن طلبك وشاهد السعر.' },
+  eyebrow: l('Devis gratuit', 'Free quote', 'عرض سعر مجاني'),
+  title: l('Parlez-nous de votre projet.', 'Tell us about your project.', 'حدّثنا عن مشروعك.'),
 } satisfies Record<string, L10n>
 
-/** Page section holding a quote builder, anchored at #devis. */
-export function QuoteSection({ index, children, title }: { index: string; children: ReactNode; title?: L10n }) {
-  const L = useL()
+/** Page section holding the quote form (name, phone, message), anchored at #devis. */
+export function QuoteSection({ index, locale, service }: { index: string; locale: Lang; service: string }) {
   return (
     <section id="devis" className="section-y scroll-mt-6 border-t border-line">
       <Container>
-        <SectionHeader index={index} eyebrow={L(text.eyebrow)} title={L(title ?? text.title)} />
-        {children}
+        <SectionHeader index={index} eyebrow={text.eyebrow[locale]} title={text.title[locale]} />
+        <QuoteForm service={service} />
       </Container>
     </section>
   )

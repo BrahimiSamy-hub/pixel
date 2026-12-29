@@ -54,7 +54,7 @@
     },
     "wedding": {
       "title": "Photographe & vidéaste de mariage à Alger et Batna",
-      "description": "Six packs mariage de 29 000 à 130 000 DA : 2 à 6 photographes, montage FHD, 4K ou 6K, photobook, cadres et drone. Composez votre pack en ligne."
+      "description": "Six packs mariage de 29 000 à 130 000 DA : 2 à 6 photographes, montage FHD, 4K ou 6K, photobook, cadres et drone. Devis gratuit sous 24 h."
     },
     "dev": {
       "title": "Création de site web & application mobile en Algérie",
@@ -62,7 +62,7 @@
     },
     "devQuote": {
       "title": "Devis site web & application mobile en Algérie",
-      "description": "Composez votre demande de devis en 4 étapes : site vitrine, boutique e-commerce, application mobile, caisse POS, ERP ou IA. Réponse sous 24 h."
+      "description": "Demandez votre devis en une minute : site vitrine, boutique e-commerce, application mobile, caisse POS, ERP ou IA. Réponse sous 24 h."
     },
     "sound": {
       "title": "Voix off en darija, arabe et français & jingles",
@@ -70,7 +70,7 @@
     },
     "ads": {
       "title": "Enseignes lumineuses, néon LED & impression Algérie",
-      "description": "Enseignes lumineuses, lettres découpées, néon LED, bâches, roll-ups et vitrophanie. Estimez votre enseigne en ligne : Forex, Alucobond, PMMA, LED."
+      "description": "Enseignes lumineuses, lettres découpées, néon LED, bâches, roll-ups et vitrophanie. Prix au m² affichés : Forex, Alucobond, PMMA, LED."
     },
     "shop": {
       "title": "Boutique — posters, jeux & néons",
@@ -170,7 +170,7 @@
   "Footer": {
     "app": "L’application",
     "eyebrow": "Devis gratuit sous 24 h",
-    "title": "Un projet en tête ?",
+    "title": "Un projet en tête ?",
     "titleAccent": "Parlons-en.",
     "lead": "Discutons ensemble de votre prochain succès — shooting, identité visuelle, site web ou enseigne lumineuse.",
     "cta": "Demander un devis",
@@ -190,7 +190,6 @@
     "terms": "Conditions d'utilisation",
     "werewolf": "Règles Loup-Garou",
     "cookies": "Gérer les cookies",
-    "mascotAlt": "La mascotte astronaute de Pixel",
     "hours": "Sam–Jeu · 9h–18h",
     "appStore": "Télécharger sur l’App Store",
     "appBanner": {
@@ -530,7 +529,7 @@
       "back": "Voir les autres projets",
       "web": {
         "title": "Votre site peut être le prochain.",
-        "text": "Décrivez votre activité, choisissez votre formule et recevez votre devis gratuit."
+        "text": "Décrivez votre activité et recevez votre devis gratuit."
       },
       "app": {
         "title": "Votre application peut être la prochaine.",
@@ -884,7 +883,7 @@
     "offers": {
       "eyebrow": "Offres & tarifs",
       "title": "Des prix clairs, du site vitrine à l’ERP.",
-      "lead": "Les prix affichés sont nos tarifs de départ. Le reste est chiffré sur mesure : choisissez une offre, le devis se compose plus bas.",
+      "lead": "Les prix affichés sont nos tarifs de départ. Le reste est chiffré sur mesure : dites-nous ce qu’il vous faut, nous répondons sous 24 h.",
       "pick": "Je veux cette offre"
     },
     "faq": {
@@ -925,8 +924,9 @@
     },
     "quote": {
       "eyebrow": "Pixel Development · Devis",
-      "title": "Votre devis en 4 étapes.",
-      "lead": "Choisissez votre offre, décrivez votre projet, laissez vos coordonnées : nous vous répondons sous 24 h avec un devis détaillé.",
+      "title": "Votre devis gratuit.",
+      "lead": "Votre nom, votre numéro et quelques mots sur votre projet : nous vous répondons sous 24 h avec un devis détaillé.",
+      "about": "Bonjour, je souhaite un devis pour : {offer}.",
       "crumb": "Devis"
     },
     "work": {
@@ -1473,7 +1473,7 @@
       "collected": {
         "title": "Données collectées",
         "text": "Nous collectons les informations que vous nous fournissez directement via nos formulaires de contact ou lors de vos commandes :",
-        "items": ["Nom et prénom", "Adresse e-mail", "Numéro de téléphone", "Détails de votre projet ou commande"]
+        "items": ["Nom et prénom", "Adresse e-mail", "Numéro de téléphone", "Détails de votre projet ou commande", "Avec une demande : la page d’où elle est envoyée et, sauf refus des statistiques, le site qui vous a amené"]
       },
       "usage": {
         "title": "Utilisation des données",
@@ -1575,12 +1575,12 @@
   },
   "NotFound": {
     "label": "Erreur 404",
-    "title": "Houston, on a un problème.",
-    "text": "Cette page a dérivé hors de notre orbite. Elle a peut-être été déplacée, ou n'a jamais existé.",
+    "title": "Il manque un pixel.",
+    "text": "Cette page s’est éparpillée. Elle a peut-être été déplacée, ou n’a jamais existé.",
     "home": "Retour à l'accueil",
     "contact": "Nous écrire",
     "popular": "Ou filez vers :",
-    "mascotAlt": "La mascotte astronaute de Pixel, perdue dans l'espace"
+    "logoAlt": "Le logo Pixel qui s’éparpille en petits carrés"
   },
   "AppPage": {
     "label": "Application",

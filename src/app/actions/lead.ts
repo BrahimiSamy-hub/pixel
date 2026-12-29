@@ -1,37 +1,28 @@
 'use server'
 
 import { z } from 'zod'
+import { formOriginSchema, withSiteHost } from '@/lib/form-origin'
 import { pixelApi, visitorIp } from '@/lib/pixel-api'
 
-/** A quote builder's request (components/quote/kit.tsx `QuoteRequest`), sent to the ERP inbox. */
+/** A service page's quote request (components/quote/quote-form.tsx), sent to the ERP inbox. */
 const leadSchema = z.object({
-  service: z.string().trim().max(60),
+  service: z.string().trim().max(40),
   lang: z.enum(['fr', 'en', 'ar']),
-  answers: z.array(z.object({ label: z.string().max(200), value: z.string().max(2000) })).max(80),
-  lines: z
-    .array(z.object({ label: z.string().max(300), detail: z.string().max(500).optional(), amount: z.number().nullable() }))
-    .max(80),
-  notes: z.string().max(5000).optional(),
-  contact: z.object({
-    name: z.string().max(120),
-    phone: z.string().max(40),
-    city: z.string().max(120),
-    company: z.string().max(160),
-    email: z.string().max(200),
-    date: z.string().max(120),
-    budget: z.string().max(120),
-  }),
+  name: z.string().trim().min(2).max(120),
+  phone: z.string().trim().min(8).max(40),
+  message: z.string().trim().min(10).max(5000),
+  origin: formOriginSchema.optional().catch(undefined),
 })
 export type LeadPayload = z.input<typeof leadSchema>
 
 /**
- * Stores the request in the Pixel ERP ("Demandes") and returns its reference (DEM-00012) for the
- * WhatsApp message. Never throws: if the API is down the visitor still reaches WhatsApp.
+ * Stores the request in the Pixel ERP ("Demandes") and returns its reference (DEM-00012), or null
+ * when it could not be saved: the form then asks the visitor to try again.
  */
 export async function sendLead(payload: LeadPayload): Promise<{ reference: string | null }> {
   const parsed = leadSchema.safeParse(payload)
   if (!parsed.success) return { reference: null }
-  const { contact, ...rest } = parsed.data
+  const { name, phone, origin, ...rest } = parsed.data
   try {
     return await pixelApi<{ reference: string | null }>('/v1/public/leads', {
       method: 'POST',
@@ -41,8 +32,8 @@ export async function sendLead(payload: LeadPayload): Promise<{ reference: strin
         source: 'WEBSITE',
         kind: 'QUOTE',
         ...rest,
-        // The API refuses empty optional fields' bad formats, so empty strings are dropped.
-        contact: Object.fromEntries(Object.entries(contact).filter(([, value]) => value.trim())),
+        contact: { name, phone },
+        origin: await withSiteHost(origin),
       }),
     })
   } catch (error) {

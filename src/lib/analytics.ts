@@ -18,6 +18,6 @@ export function trackPurchase(transactionId: string, value: number) {
   send('event', 'purchase', { transaction_id: transactionId, value, currency: 'DZD' })
 }
 
-export function trackLead(form: 'contact' | 'ads-quote') {
+export function trackLead(form: 'contact' | 'quote' | 'ads-quote') {
   send('event', 'generate_lead', { form })
 }

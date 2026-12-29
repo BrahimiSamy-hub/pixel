@@ -21,9 +21,8 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { staticPageMetadata } from '@/lib/seo'
 import { serviceJsonLd } from '@/lib/structured-data'
-import { CreativeBuilder } from '@/components/quote/creative-builder'
+import { PriceSection, CreativePrices } from '@/components/quote/price-lists'
 import { QuoteSection } from '@/components/quote/quote-section'
-import { PriceSheets } from '@/components/quote/price-sheets'
 import { getPriceSheets } from '@/lib/price-sheets'
 import { FaqSection } from '@/components/sections/faq-section'
 
@@ -42,7 +41,7 @@ const work = [
 ] as const
 
 export default async function DesignPage({ params }: PageProps<'/[locale]/design-graphique'>) {
-  const prices = await getPriceSheets()
+  await getPriceSheets()
   const { locale: raw } = await params
   const locale = raw as Locale
   setRequestLocale(locale)
@@ -169,9 +168,10 @@ export default async function DesignPage({ params }: PageProps<'/[locale]/design
         </Container>
       </section>
 
-      <QuoteSection index="05">
-        <PriceSheets {...prices}><CreativeBuilder /></PriceSheets>
-      </QuoteSection>
+      <PriceSection index="05" locale={locale as Locale}>
+        <CreativePrices locale={locale as Locale} />
+      </PriceSection>
+      <QuoteSection index="06" locale={locale as Locale} service="Pixel Creative" />
 
       <FaqSection
         tone="yellow"

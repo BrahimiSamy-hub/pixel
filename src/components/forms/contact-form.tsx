@@ -3,7 +3,7 @@
 import { ArrowRight } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useActionState, useEffect, useRef } from 'react'
-import { trackStat } from '@/lib/web-stats'
+import { formOrigin, trackStat } from '@/lib/web-stats'
 import { sendContact, type ContactField } from '@/app/actions/contact'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
@@ -37,7 +37,10 @@ export function ContactForm() {
     <form
       data-stats-form="contact"
       ref={form}
-      action={action}
+      action={(data) => {
+        data.set('origin', JSON.stringify(formOrigin()))
+        action(data)
+      }}
       noValidate
       className="relative flex min-w-0 flex-[1.5_1_35rem] flex-col gap-6 rounded-block border border-line bg-ink-2 p-7 sm:p-12"
     >
@@ -50,9 +53,6 @@ export function ContactForm() {
           <TextInput id="c-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" dir="ltr" required defaultValue={v?.phone} placeholder={t('fields.phonePlaceholder')} invalid={!!err('phone')} aria-describedby={describedBy('c-phone', err('phone'))} className="rtl:text-end" />
         </Field>
       </div>
-      <Field id="c-mail" label={t('fields.email')} required requiredLabel={t('required')} error={err('email')}>
-        <TextInput id="c-mail" name="email" type="email" autoComplete="email" dir="ltr" required defaultValue={v?.email} placeholder={t('fields.emailPlaceholder')} invalid={!!err('email')} aria-describedby={describedBy('c-mail', err('email'))} className="rtl:text-end" />
-      </Field>
       <Field id="c-msg" label={t('fields.message')} required requiredLabel={t('required')} error={err('message')} hint={t('fields.messageHelp')}>
         <textarea
           id="c-msg"

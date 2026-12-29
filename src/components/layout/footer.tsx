@@ -2,7 +2,6 @@ import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import appIcon from '@/assets/brand/pixel-app-icon.png'
-import astronaut from '@/assets/astro.png'
 import logo from '@/assets/brand/pixel-logo-dark.svg'
 import { AppleIcon, FacebookIcon, GooglePlayIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from '@/components/ui/brand-icons'
 import { ButtonLink } from '@/components/ui/button'
@@ -48,7 +47,7 @@ export function StoreBadge({ href, small, store, Icon }: { href: string; small: 
 function AppBanner() {
   const t = useTranslations('Footer.appBanner')
   return (
-    <div className="on-dark flex flex-wrap items-center gap-x-5 gap-y-6 border border-line bg-ink-2 p-5 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)] sm:p-6 md:gap-x-8 md:p-8">
+    <div data-app-place="footer" className="on-dark flex flex-wrap items-center gap-x-5 gap-y-6 border border-line bg-ink-2 p-5 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)] sm:p-6 md:gap-x-8 md:p-8">
       <Image src={appIcon} alt={t('iconAlt')} sizes="80px" className="size-16 shrink-0 rounded-2xl md:size-20" />
       <div className="flex min-w-0 flex-[1_1_11rem] flex-col gap-1.5 md:flex-[1_1_16rem]">
         <p className="text-label text-orange">{t('eyebrow')}</p>
@@ -75,13 +74,13 @@ export function Footer({ contact }: { contact: Contact }) {
     <footer className="mt-auto">
       {/* CTA band: a full flame aplat (the sub-brand gradient on service pages), with an amber P symbol bleeding off the edge. The app box lies on it, so one background runs behind both. */}
       <section className="brand-fill relative overflow-hidden bg-orange text-ink">
-        {/* Behind the astronaut, clear of the words and of the app box. */}
-        <div aria-hidden className="absolute -inset-e-14 -bottom-16 aspect-[0.886] w-72 bg-amber clip-mark lg:w-96" />
+        {/* Clear of the words and of the app box: on phones it has its own room under the buttons. */}
+        <div aria-hidden className="absolute -inset-e-12 -bottom-12 aspect-[0.886] w-88 bg-amber clip-mark md:-inset-e-28 md:-bottom-8 lg:-inset-e-18 lg:-bottom-20 lg:w-[32rem] xl:-inset-e-22 xl:-bottom-52 xl:w-[46rem] min-[112rem]:-inset-e-12 min-[112rem]:-bottom-68 min-[112rem]:w-[52rem]" />
         <Container className="relative pt-4 sm:pt-10">
           <AppBanner />
         </Container>
-        <Container className="relative flex flex-wrap items-center justify-between gap-10 pt-12 pb-10 md:pt-16 lg:pt-20 lg:pb-28">
-          <div className="flex min-w-0 flex-[1_1_32rem] flex-col gap-6">
+        <Container className="relative flex flex-wrap items-center justify-between gap-10 pt-12 pb-84 rtl:pb-92 md:pt-16 md:pb-20 md:rtl:pb-20 lg:pt-20 lg:pb-28 lg:rtl:pb-28">
+          <div className="flex min-w-0 flex-[1_1_32rem] flex-col gap-6 md:max-w-[62.5vw] lg:max-w-xl min-[90rem]:max-w-2xl">
             <p className="text-label font-bold">{t('eyebrow')}</p>
             <h2 className="text-h1">
               {t('title')}
@@ -105,12 +104,6 @@ export function Footer({ contact }: { contact: Contact }) {
               </a>
             </div>
           </div>
-          <Image
-            src={astronaut}
-            alt={t('mascotAlt')}
-            sizes="(min-width: 1024px) 320px, 220px"
-            className="relative ms-auto h-auto w-52 lg:mx-auto lg:w-72 xl:w-80"
-          />
         </Container>
       </section>
 
@@ -175,7 +168,7 @@ export function Footer({ contact }: { contact: Contact }) {
               <li><Link href="/portfolio" className="text-lavender hover:text-white">{tNav('portfolio')}</Link></li>
               <li><Link href="/temoignages" className="text-lavender hover:text-white">{t('testimonials')}</Link></li>
               <li><Link href="/blog" className="text-lavender hover:text-white">{tNav('blog')}</Link></li>
-              <li><Link href="/application" className="text-lavender hover:text-white">{t('app')}</Link></li>
+              <li><Link href="/application" data-app-place="footer" className="text-lavender hover:text-white">{t('app')}</Link></li>
               <li><Link href="/contact" className="text-lavender hover:text-white">{tNav('contact')}</Link></li>
             </ul>
           </nav>

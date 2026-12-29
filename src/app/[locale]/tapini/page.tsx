@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { TapiniBuilder } from '@/components/quote/small-builders'
+import { PriceSection, TapiniPrices } from '@/components/quote/price-lists'
 import { QuoteSection } from '@/components/quote/quote-section'
 import { Breadcrumbs } from '@/components/ui/breadcrumbs'
 import { Container } from '@/components/ui/container'
@@ -8,7 +8,6 @@ import type { Locale } from '@/i18n/routing'
 import { pageMetadata } from '@/lib/seo'
 import { serviceJsonLd } from '@/lib/structured-data'
 import { servicesText } from '@/shared/catalog/text'
-import { PriceSheets } from '@/components/quote/price-sheets'
 import { getPriceSheets } from '@/lib/price-sheets'
 import { tapiniFrom } from '@/lib/studios'
 
@@ -23,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/tapini'>
 
 /** Tapini: Pixel's NFC cards and connected supports, with their quote builder. */
 export default async function TapiniPage({ params }: PageProps<'/[locale]/tapini'>) {
-  const prices = await getPriceSheets()
+  await getPriceSheets()
   const { locale: raw } = await params
   const locale = raw as Locale
   setRequestLocale(locale)
@@ -40,9 +39,10 @@ export default async function TapiniPage({ params }: PageProps<'/[locale]/tapini
           <p className="max-w-160 text-lead text-lavender">{tapini.desc[locale]}</p>
         </Container>
       </section>
-      <QuoteSection index="01">
-        <PriceSheets {...prices}><TapiniBuilder /></PriceSheets>
-      </QuoteSection>
+      <PriceSection index="01" locale={locale as Locale}>
+        <TapiniPrices locale={locale as Locale} />
+      </PriceSection>
+      <QuoteSection index="02" locale={locale as Locale} service="Tapini" />
     </>
   )
 }
