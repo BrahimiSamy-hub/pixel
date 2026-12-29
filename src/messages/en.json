@@ -204,7 +204,7 @@
   },
   "Cookie": {
     "title": "Cookies",
-    "text": "We use analytics cookies (Google Analytics) and anonymous visit statistics to improve the site. You can accept or decline at any time.",
+    "text": "Google Analytics and anonymous statistics help us improve the site. You can decline.",
     "accept": "Accept",
     "decline": "Decline",
     "policy": "Learn more"
@@ -479,6 +479,45 @@
       "directions": "Directions",
       "mapLabel": "Location of the Pixel studio in {city}",
       "mapToggle": "Choose a studio"
+    }
+  },
+  "CaseStudy": {
+    "listTitle": "Projects in detail",
+    "open": "See the project",
+    "number": "Portfolio {number}",
+    "cta": "I want a project like this",
+    "intro": "The project",
+    "screens": {
+      "eyebrow": "On every screen",
+      "title": "The same care, from desk to pocket."
+    },
+    "behind": {
+      "eyebrow": "Behind the site",
+      "title": "One page, three layers.",
+      "lead": "Structure first, then words, then design. In that order, a site is clear before it is beautiful.",
+      "alt": "The home page opened into three layers: design, content and structure",
+      "design": "Design",
+      "content": "Content",
+      "structure": "Structure"
+    },
+    "identity": {
+      "eyebrow": "Identity",
+      "title": "Five colours, three typefaces.",
+      "colors": "Colours",
+      "fonts": "Typefaces"
+    },
+    "stack": {
+      "eyebrow": "Technology",
+      "title": "Under the hood, in plain words."
+    },
+    "more": {
+      "eyebrow": "More pages",
+      "title": "A colour for each service."
+    },
+    "end": {
+      "title": "Your website could be next.",
+      "text": "Describe your business, choose your package and get a free quote.",
+      "back": "See the other websites"
     }
   },
   "Portfolio": {

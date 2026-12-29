@@ -204,7 +204,7 @@
   },
   "Cookie": {
     "title": "Cookies",
-    "text": "Nous utilisons des cookies analytiques (Google Analytics) et des statistiques de visite anonymes pour améliorer le site. Vous pouvez accepter ou refuser à tout moment.",
+    "text": "Google Analytics et des statistiques anonymes nous aident à améliorer le site. Vous pouvez refuser.",
     "accept": "Accepter",
     "decline": "Refuser",
     "policy": "En savoir plus"
@@ -479,6 +479,45 @@
       "directions": "Itinéraire",
       "mapLabel": "Emplacement du studio Pixel à {city}",
       "mapToggle": "Choisir le studio"
+    }
+  },
+  "CaseStudy": {
+    "listTitle": "Projets en détail",
+    "open": "Voir le projet",
+    "number": "Portfolio {number}",
+    "cta": "Je veux un projet comme ça",
+    "intro": "Le projet",
+    "screens": {
+      "eyebrow": "Sur tous les écrans",
+      "title": "Le même soin, du bureau à la poche."
+    },
+    "behind": {
+      "eyebrow": "Derrière le site",
+      "title": "Une page, trois couches.",
+      "lead": "D’abord la structure, puis les mots, puis le design. Dans cet ordre, un site reste clair avant d’être beau.",
+      "alt": "La page d’accueil ouverte en trois couches : design, contenu et structure",
+      "design": "Design",
+      "content": "Contenu",
+      "structure": "Structure"
+    },
+    "identity": {
+      "eyebrow": "Identité",
+      "title": "Cinq couleurs, trois polices.",
+      "colors": "Couleurs",
+      "fonts": "Polices"
+    },
+    "stack": {
+      "eyebrow": "Technologies",
+      "title": "Sous le capot, en mots simples."
+    },
+    "more": {
+      "eyebrow": "D’autres pages",
+      "title": "Une couleur par service."
+    },
+    "end": {
+      "title": "Votre site peut être le prochain.",
+      "text": "Décrivez votre activité, choisissez votre formule et recevez votre devis gratuit.",
+      "back": "Voir les autres sites"
     }
   },
   "Portfolio": {

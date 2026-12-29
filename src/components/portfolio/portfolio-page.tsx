@@ -1,7 +1,9 @@
 import { getTranslations } from 'next-intl/server'
+import { ProjectCards } from '@/components/projects/project-cards'
 import { PageHero } from '@/components/sections/page-hero'
 import { Container } from '@/components/ui/container'
 import { portfolioCategories, type PortfolioCategory } from '@/data/portfolio'
+import { projects } from '@/data/projects'
 import type { Locale } from '@/i18n/routing'
 import { getPortfolio } from '@/lib/content'
 import { Link } from '@/i18n/navigation'
@@ -25,6 +27,7 @@ function interleave<T extends { category: string }>(list: T[]) {
 export async function PortfolioPage({ category, locale }: { category?: PortfolioCategory; locale: Locale }) {
   const [t, tNav, portfolioItems] = await Promise.all([getTranslations('Portfolio'), getTranslations('Nav'), getPortfolio(locale)])
   const items = category ? portfolioItems.filter((i) => i.category === category) : interleave(portfolioItems)
+  const studies = category ? projects.filter((p) => p.category === category) : projects
   const portfolioCategoriesWithWork = portfolioCategories.filter((c) => portfolioItems.some((i) => i.category === c))
 
   const chips = [{ key: 'all', href: '/portfolio', label: t('all'), count: portfolioItems.length }].concat(
@@ -66,6 +69,7 @@ export async function PortfolioPage({ category, locale }: { category?: Portfolio
 
       <section className="pt-10 pb-6">
         <Container>
+          {studies.length ? <ProjectCards projects={studies} locale={locale} /> : null}
           <PortfolioGrid key={category ?? 'all'} items={items} />
         </Container>
       </section>

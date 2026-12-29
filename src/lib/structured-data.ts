@@ -89,3 +89,19 @@ export function productJsonLd({
       : {}),
   }
 }
+
+/** schema.org/CreativeWork for a case study. */
+export function projectJsonLd({ locale, path, name, description, image, year, client }: { locale: Locale; path: string; name: string; description: string; image: string; year: string; client: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name,
+    description,
+    url: localizedUrl(locale, path),
+    image: `${site.url}${image}`,
+    inLanguage: locale,
+    dateCreated: year,
+    creator: provider,
+    about: { '@type': 'Organization', name: client },
+  }
+}

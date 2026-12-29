@@ -1,0 +1,88 @@
+.figure {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 1.18;
+  perspective: 2400px;
+  /* The sheets are tilted: what sticks out must not widen the page. */
+  overflow: clip;
+}
+
+.layer {
+  --open: 1;
+  position: absolute;
+  inset-inline: 13%;
+  top: 27%;
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.55);
+  transform: translateY(calc(var(--open) * var(--shift))) rotateX(54deg) rotateZ(-28deg);
+}
+
+.layer[data-layer='design'] {
+  --shift: -52%;
+  z-index: 3;
+}
+
+.layer[data-layer='content'] {
+  --shift: 0%;
+  z-index: 2;
+}
+
+.layer[data-layer='structure'] {
+  --shift: 52%;
+  z-index: 1;
+}
+
+@property --open {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .figure {
+      view-timeline: --sheets block;
+    }
+    .layer {
+      animation: open linear both;
+      animation-timeline: --sheets;
+      animation-range: entry 45% cover 52%;
+    }
+  }
+}
+
+@keyframes open {
+  from {
+    --open: 0.1;
+  }
+  to {
+    --open: 1;
+  }
+}
+
+.names {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  font-weight: 600;
+  color: var(--color-orange);
+}
+
+@media (min-width: 640px) {
+  .figure {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  /* Each name sits level with its sheet. */
+  .names {
+    flex-direction: column;
+    gap: clamp(4rem, 9vw, 8rem);
+    font-size: 1.125rem;
+  }
+}

@@ -35,6 +35,7 @@ It works across Algeria in French, Arabic and English, through seven studios.
 - [Free QR code generator](https://pixelcreativeagency.net/fr/generateur-qr-code)
 - [NFC cards (Tapini)](https://pixelcreativeagency.net/fr/tapini)
 - [Portfolio](https://pixelcreativeagency.net/fr/portfolio)
+- [Case study: the Pixel Creative Agency website](https://pixelcreativeagency.net/fr/portfolio/dev/site-pixel-creative-agency)
 - [Agency in Batna](https://pixelcreativeagency.net/fr/agence-batna)
 - [Contact](https://pixelcreativeagency.net/fr/contact)
 

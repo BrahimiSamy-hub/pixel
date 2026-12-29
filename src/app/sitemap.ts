@@ -4,6 +4,7 @@ import { routing } from '@/i18n/routing'
 import { getCategories, getProducts } from '@/lib/api'
 import { landings } from '@/data/landings'
 import { posts } from '@/data/posts'
+import { projectPath, projects } from '@/data/projects'
 import { solutionPaths } from '@/data/solution-paths'
 import { getMenuList, menuHref, menuLanguages } from '@/lib/menu-seo'
 import { cities } from '@/lib/nav'
@@ -47,6 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; lastModified?: Date }> = [
     ...staticPaths.map((p) => ({ ...p, lastModified: postDates.get(p.path) })),
     ...portfolioCategories.map((c) => ({ path: `/portfolio/${c}`, priority: 0.6, changeFrequency: 'monthly' as const })),
+    ...projects.map((p) => ({ path: projectPath(p), priority: 0.7, changeFrequency: 'yearly' as const })),
     ...categories.map((c) => ({ path: `/boutique/${c._id}`, priority: 0.6, changeFrequency: 'weekly' as const })),
     ...products.map((p) => ({
       path: `/product/${p._id}`,

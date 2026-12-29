@@ -25,7 +25,9 @@ const routes: Record<string, ServiceId> = {
 }
 
 export function useRouteService(): ServiceId | undefined {
-  return routes[usePathname()]
+  const path = usePathname()
+  // A case study (/portfolio/dev/…) keeps the colours of its category.
+  return routes[path] ?? (path.startsWith('/portfolio/') ? routes[path.split('/').slice(0, 3).join('/')] : undefined)
 }
 
 /** Wraps the header, page and footer in the current service's theme (see `.service-*` in globals.css). */
