@@ -366,6 +366,13 @@
 [dir='rtl'] :where(.service-creative, .service-photo, .service-dev, .service-events, .service-sounds, .service-enseigne, .service-tapini) .brand-fill {
   background-image: linear-gradient(to bottom left, var(--svc-from), var(--svc-to));
 }
+/* A dark box lying on a brand surface (the app box in the footer): the page's own colours again. */
+.brand-fill .on-dark {
+  --color-ink: #0f1010;
+  --color-white: #f0efef;
+  --color-charcoal: #151515;
+  color: var(--color-white);
+}
 /* The P mark in the footer band: a lighter shade of the brand over its gradient. */
 :where(.service-creative, .service-photo, .service-dev, .service-events, .service-sounds, .service-enseigne, .service-tapini) .brand-fill {
   --color-amber: color-mix(in srgb, var(--svc-to), white 18%);

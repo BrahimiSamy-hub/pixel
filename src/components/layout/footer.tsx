@@ -48,7 +48,7 @@ export function StoreBadge({ href, small, store, Icon }: { href: string; small: 
 function AppBanner() {
   const t = useTranslations('Footer.appBanner')
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-6 border border-line bg-ink-2 p-5 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)] sm:p-6 md:gap-x-8 md:p-8">
+    <div className="on-dark flex flex-wrap items-center gap-x-5 gap-y-6 border border-line bg-ink-2 p-5 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)] sm:p-6 md:gap-x-8 md:p-8">
       <Image src={appIcon} alt={t('iconAlt')} sizes="80px" className="size-16 shrink-0 rounded-2xl md:size-20" />
       <div className="flex min-w-0 flex-[1_1_11rem] flex-col gap-1.5 md:flex-[1_1_16rem]">
         <p className="text-label text-orange">{t('eyebrow')}</p>
@@ -73,18 +73,14 @@ export function Footer({ contact }: { contact: Contact }) {
 
   return (
     <footer className="mt-auto">
-      {/* App banner: straddles the top edge of the footer, half over the page and half over the CTA band. */}
-      <div className="relative">
-        <div aria-hidden className="brand-fill absolute inset-x-0 top-1/2 bottom-0 bg-orange" />
-        <Container className="relative">
+      {/* CTA band: a full flame aplat (the sub-brand gradient on service pages), with an amber P symbol bleeding off the edge. The app box lies on it, so one background runs behind both. */}
+      <section className="brand-fill relative overflow-hidden bg-orange text-ink">
+        {/* Behind the astronaut, clear of the words and of the app box. */}
+        <div aria-hidden className="absolute -inset-e-14 -bottom-16 aspect-[0.886] w-72 bg-amber clip-mark lg:w-96" />
+        <Container className="relative pt-4 sm:pt-10">
           <AppBanner />
         </Container>
-      </div>
-      {/* CTA band: a full flame aplat (the sub-brand gradient on service pages), with an amber P symbol bleeding off the edge. */}
-      <section className="brand-fill relative overflow-hidden bg-orange text-ink">
-        {/* Beside the text only where there is room for it; below that it sits behind the astronaut, clear of the words. */}
-        <div aria-hidden className="absolute -inset-e-14 -bottom-16 aspect-[0.886] w-72 bg-amber clip-mark lg:-inset-e-16 lg:-top-24 lg:bottom-auto lg:w-[26rem] xl:w-[34rem]" />
-        <Container className="relative flex flex-wrap items-center justify-between gap-10 pt-16 pb-10 md:pt-20 lg:py-28">
+        <Container className="relative flex flex-wrap items-center justify-between gap-10 pt-12 pb-10 md:pt-16 lg:pt-20 lg:pb-28">
           <div className="flex min-w-0 flex-[1_1_32rem] flex-col gap-6">
             <p className="text-label font-bold">{t('eyebrow')}</p>
             <h2 className="text-h1">
